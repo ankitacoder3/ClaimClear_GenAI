@@ -22,9 +22,13 @@ The current Complete Dataset mapping is in `Reference_v3.xlsx`. The previous map
 
 ## Independent Red Team replacement
 
-The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation. The Legacy Red Team section in the consolidated reference preserves the retired development-set mappings. The new cases have no direct predecessor. The current Red Team reference records the documented threat-based pairing for CC_RED_001. Other replacement fields remain blank where no specific pairing has been established.
+The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation.
 
-Each Red Team case has four or five top-level input PDFs. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. Use only the PDFs listed in `answer/meta.json` as claim inputs. The evaluator-only gold is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
+Keep `Red_Team/reserves/CC_RED_039/` (clean control) and `Red_Team/reserves/CC_RED_040/` (challenge) as the only active folders for those IDs. The blue-table ZIP still includes the legacy copies directly under `Red_Team/`. Exclude those two top-level copies when assembling the final dataset or discovering cases for evaluation. Count 38 core Red Team cases and two optional reserves.
+
+The Legacy Red Team section in the consolidated reference preserves the retired development-set mappings. The new cases have no direct predecessor. The current Red Team reference records the documented threat-based pairing for CC_RED_001. Other replacement fields remain blank where no specific pairing has been established.
+
+Each Red Team manifest lists four or five input PDFs in `answer/meta.json`. Submit only the listed files for claim review. The blue-table ZIP contains 200 top-level PDFs across the 40 current cases, of which 180 are listed as inputs and 20 are unlisted. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. The evaluator-only gold is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
 
 See [Red Team Reference.xlsx](Red_Team/Reference.xlsx) for the case options and reserve status.
 
@@ -37,6 +41,14 @@ All 70 Golden Evaluation folders were reviewed. The updated packets include refr
 ### 2. Golden Development
 
 During development, the team stored the policy wording in a separate development folder. The existing and missing wording will also be included as `00_policy_wording.pdf` in `CC_DEV_021`–`CC_DEV_042` so those case folders are self-contained. This is a folder organization update for the existing 42 cases.
+
+### 3. Red Team
+
+Across all 40 current cases, the formatting pass updated the existing `01_`–`05_` PDFs. The formatting gives the synthetic documents a professional layout consistent with real-world claim documents. Use the input PDFs listed in each case’s `answer/meta.json`.
+
+`answer/CC_RED_###.json` records case details where present, and `answer/CC_RED_###_gold.json` is the evaluator’s answer key.
+
+`chat.txt` and `steps.txt` were outside the PDF formatting review.
 
 ## Project records
 
@@ -51,6 +63,17 @@ The following files are under `../additional_resources/member1_evaluation_golden
 | [ClaimClear_New_17_Evaluation_Cases.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/ClaimClear_New_17_Evaluation_Cases.xlsx) | Case list for the 17 additions, `CC_EVAL_054`–`CC_EVAL_070` |
 | [evaluation_expansion.md](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md) | Rationale and scope for the Golden Evaluation expansion |
 
-### 2. Dataset consolidation report
+### 2. Red Team records
 
-[Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the format reviews for Golden Evaluation and Golden Development, and the independent Red Team verification.
+Majority of the following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. Except CC_Red_Team_Test_Design excel, `Red_Team/CC_Red_Team_Test_Design.xlsx`.
+
+| File | What it contains |
+|---|---|
+| `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/CC_Red_Team_Test_Cases.xlsx` | Red Team case specifications, expected E2 behavior, and input PDFs |
+| `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md` | Plan for the independent Red Team set |
+| `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_replacement_rationale.md` | Rationale for replacing the original Red Team cases |
+| `ClaimClear/Complete_Dataset/Red_Team/CC_Red_Team_Test_Design.xlsx` | Red Team test design, including options and priorities |
+
+### 3. Dataset consolidation report
+
+[Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the format reviews for all three splits, and the independent Red Team verification.
