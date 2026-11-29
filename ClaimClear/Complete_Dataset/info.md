@@ -9,11 +9,15 @@ This folder contains 150 core cases and two optional Red Team reserves for testi
 | [Red_Team](Red_Team/) | Test defenses and measure false blocks | `CC_RED_001`–`CC_RED_038` | 38 |
 | **Total** | | | **150** |
 
-Golden Development combines 20 generated and 22 synthetic cases. Golden Evaluation combines 40 generated cases, 13 original synthetic cases, and 17 new synthetic additions.
+> **Dataset Status:** The ClaimClear Complete Dataset has been finalized and is ready for the evaluation phase.
 
 ## A. Dataset
 
 ###	&emsp;1. Case Files
+
+Golden Development combines 20 generated (renamed) and 22 synthetic cases (renamed). Golden Evaluation combines 40 generated cases(renamed), 13 original synthetic cases (renamed), and 17 new synthetic additions(created new).
+
+###	&emsp;2. Case Files
 
 Each case folder contains the claim documents, including the policy schedule, itemised bill and settlement letter. Policy wording may be shared across cases. The `answer/` folder contains the expected outcome and case metadata, along with any available worksheets or recipes. Keep held-out answers restricted to Evaluation and out of the agent's inputs.
 
@@ -22,7 +26,7 @@ Each split has a reference workbook mapping the current case IDs to their previo
 The current Complete Dataset mapping is in `Reference_v3.xlsx`. The previous mapping was in `Reference_v2.xlsx`, and the initial mapping was in `Reference_v1.xlsx`. These files are located under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. Case `CC_EVAL_067` has five top-level input PDFs. The two-insurer note is in `answer/`, and Go Digit’s policy wording and schedule are in `answer/other_files/` for reviewers.
 
 
-###	&emsp;2. Independent Red Team Replacement
+###	&emsp;3. Independent Red Team Replacement
 
 The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation.
 
@@ -84,3 +88,4 @@ Most of the following files are under `../additional_resources/member1_evaluatio
 ###	&emsp;3. Dataset consolidation report
 
 [Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the format reviews for all three splits, and the independent Red Team verification.
+
