@@ -31,6 +31,10 @@ All 70 Golden Evaluation folders were reviewed for settlement-letter layout, pol
 
 The archive passed its ZIP integrity check and retains the original case-file paths. Extracted text from the PDFs, Markdown, and JSON was checked for obsolete branding. Insurance review and E2 replay are tracked under **Dataset verification**.
 
+## Reviewing the structure and format of all development cases
+
+The review covered all 42 Golden Development folders. Every case already had a policy schedule and settlement letter with a structured layout. This update copies the existing policy wording (Go Digit Arogya Sanjeevani Policy, UIN `GODHLIP24179V022324`) from `development/dev_data/wordings/` into the 22 case folders that lacked a local copy. The original documents, including the image-based bills, are preserved as supplied.
+
 ## Dataset verification
 
 ### Baseline consolidation verification

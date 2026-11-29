@@ -28,15 +28,21 @@ Each Red Team case has four or five top-level input PDFs. The IFFCO-Tokio and Go
 
 See [Red Team Reference.xlsx](Red_Team/Reference.xlsx) for the case options and reserve status.
 
-## Golden Evaluation format review
+## Folder structure and format review
+
+### 1. Golden Evaluation
 
 All 70 Golden Evaluation folders were reviewed. The updated packets include refreshed settlement letters for `CC_EVAL_041`–`CC_EVAL_070`, Go Digit policy wording for `CC_EVAL_041`–`CC_EVAL_054`, and the missing policy schedule for `CC_EVAL_054`.
+
+### 2. Golden Development
+
+During development, the team stored the policy wording in a separate development folder. The existing and missing wording will also be included as `00_policy_wording.pdf` in `CC_DEV_021`–`CC_DEV_042` so those case folders are self-contained. This is a folder organization update for the existing 42 cases.
 
 ## Project records
 
 The current dataset contains **150 core cases and two Red Team reserves**. The initial project guidelines required at least 90 cases.
 
-### Golden Evaluation records
+### 1. Golden Evaluation records
 
 The following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`.
 
@@ -45,4 +51,6 @@ The following files are under `../additional_resources/member1_evaluation_golden
 | [ClaimClear_New_17_Evaluation_Cases.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/ClaimClear_New_17_Evaluation_Cases.xlsx) | Case list for the 17 additions, `CC_EVAL_054`–`CC_EVAL_070` |
 | [evaluation_expansion.md](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md) | Rationale and scope for the Golden Evaluation expansion |
 
-[Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the review of all 70 Golden Evaluation folders, and the independent Red Team verification.
+### 2. Dataset consolidation report
+
+[Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the format reviews for Golden Evaluation and Golden Development, and the independent Red Team verification.
