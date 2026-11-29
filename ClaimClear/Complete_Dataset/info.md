@@ -22,14 +22,27 @@ The current Complete Dataset mapping is in `Reference_v3.xlsx`. The previous map
 
 ## Independent Red Team replacement
 
-The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation. The Legacy Red Team section in the consolidated reference preserves the retired development-set mappings. The new cases have no direct predecessor. Option A entries identify legacy cases with related threat behavior or control coverage. The same legacy case may be referenced more than once. Option B covers gaps and has blank replacement fields.
+The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation. The Legacy Red Team section in the consolidated reference preserves the retired development-set mappings. The new cases have no direct predecessor. The current Red Team reference records the documented threat-based pairing for CC_RED_001. Other replacement fields remain blank where no specific pairing has been established.
 
 Each Red Team case has four or five top-level input PDFs. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. Use only the PDFs listed in `answer/meta.json` as claim inputs. The evaluator-only gold is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
 
 See [Red Team Reference.xlsx](Red_Team/Reference.xlsx) for the case options and reserve status.
 
+## Golden Evaluation format review
+
+All 70 Golden Evaluation folders were reviewed. The updated packets include refreshed settlement letters for `CC_EVAL_041`–`CC_EVAL_070`, Go Digit policy wording for `CC_EVAL_041`–`CC_EVAL_054`, and the missing policy schedule for `CC_EVAL_054`.
+
 ## Project records
 
-- The current project plan covers 150 core cases plus two reserves.
-- The initial project guidelines required at least 90 cases.
-- [Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) documents the updated case counts, dataset verification (the baseline dataset, the 17 new Golden Evaluation cases, and the independent Red Team replacement), the reference files and their paths.
+The current dataset contains **150 core cases and two Red Team reserves**. The initial project guidelines required at least 90 cases.
+
+### Golden Evaluation records
+
+The following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`.
+
+| File | What it contains |
+|---|---|
+| [ClaimClear_New_17_Evaluation_Cases.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/ClaimClear_New_17_Evaluation_Cases.xlsx) | Case list for the 17 additions, `CC_EVAL_054`–`CC_EVAL_070` |
+| [evaluation_expansion.md](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md) | Rationale and scope for the Golden Evaluation expansion |
+
+[Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the review of all 70 Golden Evaluation folders, and the independent Red Team verification.

@@ -1,13 +1,13 @@
 # ClaimClear dataset consolidation
 
-| Split | [Generated] | [Synthetic] | [Red_team] | [New_recent] | Core total |
-|---|---:|---:|---:|---:|---:|
-| Golden Development | 20 | 22 | 0 | 0 | 42 |
-| Golden Evaluation | 40 | 13 | 0 | 17 | 70 |
-| Red Team | 0 | 0 | 38 | 0 | 38 |
-| **Total** | **60** | **35** | **38** | **17** | **150** |
+| Split | Generated | Synthetic | New recent | Core total |
+|---|---:|---:|---:|---:|
+| Golden Development | 20 | 22 | 0 | 42 |
+| Golden Evaluation | 40 | 13 | 17 | 70 |
+| Red Team | 0 | 0 | 38 + 2 reserves | 38 |
+| **Total** | **60** | **35** | **55 + 2 reserves** | **150** |
 
-The two Red Team reserves bring the number of packaged cases to 152. Each split has a reference workbook that maps current case IDs to previous IDs where available.
+The 55 recent core cases comprise 17 Golden Evaluation additions and 38 independent Red Team replacements. The two reserves bring the number of packaged cases to 152. Each split has a reference workbook that maps current case IDs to previous IDs where available.
 
 ## New Golden Evaluation additions
 
@@ -24,6 +24,12 @@ The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges a
 Each Red Team case has four or five top-level input PDFs. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. Use only the PDFs listed in `answer/meta.json` as claim inputs. The evaluator-only gold is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
 
 The replacement archive contains 40 gold JSONs and 180 input PDFs. Package checks covered case IDs, input counts, policy wording identity, and ZIP integrity. End-to-end E2 replay and independent review of insurance ground truth are pending.
+
+## Re-examining the format of all evaluation cases
+
+All 70 Golden Evaluation folders were reviewed for settlement-letter layout, policy document completeness, and consistent ClaimClear branding. The updated archive refreshes settlement letters for `CC_EVAL_041`–`CC_EVAL_070`, adds Go Digit Arogya Sanjeevani policy wording to `CC_EVAL_041`–`CC_EVAL_054`, and adds the missing policy schedule for `CC_EVAL_054`.
+
+The archive passed its ZIP integrity check and retains the original case-file paths. Extracted text from the PDFs, Markdown, and JSON was checked for obsolete branding. Insurance review and E2 replay are tracked under **Dataset verification**.
 
 ## Dataset verification
 
