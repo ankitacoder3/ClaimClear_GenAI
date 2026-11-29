@@ -1,6 +1,6 @@
 # ClaimClear v2: Member 2's work (knowledge, memory and tools)
 
-> Moved here from the repository root when Member 3's orchestration was merged in. Links are relative to `docs/`. The combined system's entry point is the [main guide, `info.md`](../../info.md).
+> Moved here from the repository root when Member 3's orchestration was merged in. Links are relative to `additional_resources/`. The combined system's entry point is the [main guide, `info.md`](../../info.md).
 
 
 This branch holds **only Member 2's part** of ClaimClear, the post-settlement assistant for health-insurance policyholders. Its history has one commit per part: the dataset first, then each server, the libraries, the evaluation, CI and the docs.
@@ -36,7 +36,7 @@ All of it is exposed through MCP tools and small Python APIs that Member 3's age
 
 | Part | Folder | Port | What it does | Used by |
 |---|---|---|---|---|
-| **settlement-engine** MCP server | [`servers/settlement_engine`](settlement_engine.md) | 8101 | The policy-correct settlement in tested `Decimal` code, a library of 41 documented calculation methods, and a matcher that finds which one the insurer used for each letter row | Settlement auditor, critic |
+| **settlement-engine** MCP server | [`servers/settlement_engine`](settlement_engine.md) | 8101 | The policy-correct settlement in tested `Decimal` code, a library of 51 documented calculation methods, and a matcher that finds which one the insurer used for each letter row | Settlement auditor, critic |
 | **case-records** MCP server | [`servers/case_records`](case_records.md) | 8102 | One claim's uploaded documents under neutral IDs, their text (through the document reader), the policy schedule and claim history | Document reader, policy analyst |
 | **policy-kb** MCP server | [`servers/policy_kb`](policy_kb.md) | 8103 | The policy wording split one chunk per clause; hybrid search (BM25 + vectors + RRF), query rewriting, optional reranker, Recall@k evaluation; clause lookup by engine rule | Policy analyst, critic, explainer |
 | **insurer-portal** MCP interface | [`servers/insurer_portal`](../../servers/insurer_portal) | 8104 | `file_grievance` (write, behind the approval gate) and `grievance_status`, with a dry-run store; Member 4 builds the mock portal behind it | Grievance agent only |
@@ -94,8 +94,8 @@ Two Python environments, because `langchain-mcp-adapters` needs mcp 1.x while th
 
 | Environment | Python | For | Install |
 |---|---|---|---|
-| `.venv` | 3.12+ (3.15 used) | Servers, document reader, memory, contracts, tests | `python -m venv .venv` then `.venv/Scripts/python.exe -m pip install -r requirements-servers.txt` |
-| `.venv-agents` | 3.14 | The toolkit and Member 3's agents | `py -3.14 -m venv .venv-agents` then `.venv-agents/Scripts/python.exe -m pip install -r requirements-agents.txt` |
+| `.venv` | 3.12–3.13 | Servers, document reader, memory, contracts, tests | `python -m venv .venv` then `.venv/Scripts/python.exe -m pip install -r requirements-servers.txt` |
+| `.venv-agents` | 3.12–3.13 (`chainlit>=2.12` requires `<3.14`) | The toolkit, UI, and Member 3's agents | `python -m venv .venv-agents` then `.venv-agents/Scripts/python.exe -m pip install -r requirements-agents.txt` |
 
 On macOS / Linux use `.venv/bin/python`. Then:
 

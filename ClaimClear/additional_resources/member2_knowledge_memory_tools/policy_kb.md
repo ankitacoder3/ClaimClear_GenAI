@@ -6,7 +6,7 @@ The agents reach it through the **`policy-kb` MCP server** (`search_clauses`, `g
 
 | | |
 |---|---|
-| Status | Library, **MCP server**, tools, CLI and evaluation harness done. **Go Digit's real wording ingested** (127 clauses) with a reviewed engine-rule map; `start.py` builds the index offline (hashing embedder); `--embedder openrouter` (bge-m3) or `fastembed` (local bge-small) give semantic vectors, draft Recall@5 0.933 (hybrid + glossary). Member 1's labels are next (see [Next steps](#next-steps)) |
+| Status | Library, **MCP server**, tools, CLI and evaluation harness done. **Go Digit's real wording ingested** (127 clauses) with a reviewed engine-rule map; `start.py` builds the index offline (hashing embedder); `--embedder openrouter` (default `baai/bge-m3`, or override via `CLAIMCLEAR_EMBEDDING_MODEL`, e.g. `qwen/qwen3-embedding-8b`) or `fastembed` (local bge-small) give semantic vectors, draft Recall@5 0.933 (hybrid + glossary). Member 1's labels are next (see [Next steps](#next-steps)) |
 | Tests | 117 in all: 113 pass in the servers' venv, 4 skip there (3 pgvector tests need PostgreSQL; the LangChain test runs in `.venv-agents`). OpenRouter is tested against a fake HTTP layer. See [How to test it](#how-to-test-it) |
 | Dependencies | None required. **Real embeddings and LLM rewriting go through OpenRouter** (`OPENROUTER_API_KEY`), using only the standard library. Optional: `pymupdf` (PDF input), `langchain-core` (tools), `fastembed` (local models instead of OpenRouter) |
 | Runs on | Python 3.10+, both environments |
@@ -59,6 +59,16 @@ python -m policy_kb --index ../../var/policy_kb/sample.json search "why did they
 ```bash
 python -m policy_kb --index ../../var/policy_kb/sample.json evaluate tests/fixtures/sample_queries.jsonl
 ```
+32 queries on Aarohan General Insurance Ltd. SYNHLIP00000V000000 (SYNTHETIC wording), embedder hashing-1024, reranker none
+
+| Configuration | Recall@5 | Precision@5 | MAP@5 | Hit@5 | MRR | Missed |
+|---|---|---|---|---|---|---|
+| bm25, no rewrite | 0.828 | 0.206 | 0.661 | 0.844 | 0.691 | q01, q11, q12, q16, q18 |
+| vector, no rewrite | 0.844 | 0.206 | 0.644 | 0.906 | 0.701 | q01, q12, q18 |
+| hybrid, no rewrite | 0.844 | 0.206 | 0.668 | 0.875 | 0.710 | q01, q11, q12, q18 |
+| bm25, rewrite:glossary | 0.984 | 0.244 | 0.867 | 1.000 | 0.891 | - |
+| vector, rewrite:glossary | 0.984 | 0.244 | 0.847 | 1.000 | 0.871 | - |
+| hybrid, rewrite:glossary | 0.984 | 0.244 | 0.872 | 1.000 | 0.896 | - |
 
 From Python:
 

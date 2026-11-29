@@ -77,22 +77,25 @@ ClaimClear_GenAI/
 └── ClaimClear/                     the application
     ├── start.bat / start.sh / start.py   one command: install, start the servers, open the chat (UI2)
     ├── start_llm.bat / .sh / .py         start a local LLM and choose its model
+    ├── ui_chainlit/                      Chainlit web UI (welcome checklist, bill row-by-row comparison, agent steps)
     ├── agents/
     │   ├── orchestration/          the LangGraph multi-agent system (supervisor, six specialists, critic loop, approval gate, web UI)
     │   └── toolkit/                one client for every MCP server
     ├── servers/                    the five MCP servers (ports 8101-8105)
     │   ├── settlement_engine/      every rupee: expected settlement, 51 calculation methods, matcher, integrity checks
     │   ├── case_records/           a case's documents, policy schedule, claim history
-    │   ├── policy_kb/              clause search: BM25 + vectors + RRF, clause IDs, rule maps
+    │   ├── policy_kb/              clause search: BM25 + vectors + RRF, reranker, clause IDs, rule maps
     │   ├── insurer_portal/         file_grievance (gated write) and grievance_status, dry-run backend
     │   └── document_reader/        PDF/JPG/PNG to text with spans, Tesseract OCR, hidden-text channels
     ├── contracts/                  shared state, hand-offs, tool schemas
     ├── memory/                     long-term and episodic memory (with consent)
+    ├── security/                   input guards, consistency checks, streaming figure check
+    ├── tests/                      smoke tests (run_smoke.py) and CI eval gate
     ├── development/dev_data/                   42 dev cases with answers, the Arogya Sanjeevani wording, policy rules
     ├── development/dev_eval/                   dev cases (fixed workflow), the same cases through the graph, memory on/off, retrieval
     ├── scripts/ and deploy/        helper scripts; PostgreSQL + pgvector + MinIO for production backends
-    ├── Golden_Dataset/             the golden dataset (info.txt: Dev 20, Eval 40, RedTeam 30 = 90 cases)
-    └── additional_resources/                       all documentation: setup/, member2_knowledge_memory_tools/, member3_orchestration/, shared/
+    ├── Complete_Dataset/           golden development & evaluation dataset (info.txt)
+    └── additional_resources/       all documentation: setup/, member1_evaluation_golden_dataset/, member2_knowledge_memory_tools/, member3_orchestration/, member4_ui_security_deployment/, shared/
 ```
 
 <br>
@@ -163,8 +166,8 @@ cd ClaimClear
 | System | Command |
 |---|---|
 | Windows (CMD) | `start.bat` |
-| macOS / Linux | `./start.sh` |
-| Any | `python start.py` |
+| macOS / Linux | `sh start.sh` (or `chmod +x start.sh && ./start.sh`) |
+| Any | `python3 start.py` (add `--download-python` if your system Python is 3.14+, as `chainlit>=2.12` requires Python `<3.14`) |
 
 The first run takes a few minutes: it creates both Python environments, installs everything, tries to install Tesseract OCR, loads the development cases and builds the policy index. Later runs start in a few seconds. It then starts the five MCP servers and opens **UI2, the Chainlit chat** (http://localhost, port 80), the default UI. Another port: `--port 8001` or `CLAIMCLEAR_CHAT_PORT`; if port 80 is taken it falls back to 8001 by itself. UI1, the earlier web UI, is not started (`python start.py --ui1` opens it instead).
 
@@ -231,7 +234,18 @@ Full instructions, options and troubleshooting: [ClaimClear/info.md](ClaimClear/
 
 <a id="a5"></a>
 
-## Screenshots :-
+## Architecture & Screenshots :-
+
+### Multi-Agent Architecture
+![ClaimClear architecture: agents and orchestration](ClaimClear/additional_resources/shared/diagrams/architecture_agents_orchestration.png)
+
+### Chainlit Chat UI (UI2) & Agent Review
+
+| Chainlit UI: Audit & row verdicts | Chainlit UI: Security check & policy terms |
+|---|---|
+| ![Chainlit audit result](ClaimClear/additional_resources/member1_evaluation_golden_dataset/handover_minimal_doc/img/tm4_review_result.jpg) | ![Chainlit security notice](ClaimClear/additional_resources/member1_evaluation_golden_dataset/handover_minimal_doc/img/tm4_security_notice.jpg) |
+
+### Earlier UI (UI1) Walkthrough
 
 | Start | Audit and result |
 |---|---|
@@ -254,9 +268,12 @@ Full instructions, options and troubleshooting: [ClaimClear/info.md](ClaimClear/
 
 ## Usage :-
 
-1. **Start ClaimClear** (`start.bat`, `./start.sh` or `python start.py`). The browser opens on the chat page.
-2. **Add your documents**: attach the hospital bill, discharge summary, settlement letter and policy schedule with the paperclip button or drop them on the page. Or click a sample case.
-3. **Watch the agents work** in the "Checking your claim..." block. You get what was found (what the insurer paid, what the policy allows, what may be disputable, row by row with the policy clause), and any question the engine needs answered.
+1. **Start ClaimClear** (`start.bat`, `sh start.sh`, or `python3 start.py`). The browser opens on the chat page (port `8001` on non-root Linux).
+2. **Add your documents**: attach your hospital bill, insurer's settlement letter, and policy schedule with the paperclip button (or click a sample case). Uploading a policy wording PDF is optional — if none is provided, ClaimClear defaults to **Go Digit General Insurance Limited — Arogya Sanjeevani Policy (`GODHLIP24179V022324`)**.
+3. **Watch the agents work** in the **Agents at work** block — each agent step shows *what this agent does*, *how it works*, and its *task result*. You then get:
+   - A clear **settlement comparison** (insurer paid vs. what you should get paid per policy),
+   - A **row-by-row comparison of your uploaded bill** showing when deductions apply and the exact calculation methods/formulas used,
+   - Plain-language explanations of **proportionate deduction**, **sub-limit**, and **co-pay** whenever applied, plus any question the engine needs answered.
 4. **Review the grievance** (only when something may be disputable): edit it, approve it or decline it. Nothing is filed without your approval.
 5. **Ask anything** about your records, the settlement or the policy ("Why was R3 deducted?", "Is cataract surgery covered?"). Answers stream in, and every rupee amount is checked as it streams.
 6. **Close the page** when you are done: the web UI and the servers stop, and your uploaded documents and chats are deleted (use `--keep-data` to keep them; the sample cases are synthetic).

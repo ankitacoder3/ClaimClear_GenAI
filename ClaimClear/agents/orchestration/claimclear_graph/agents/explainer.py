@@ -32,6 +32,35 @@ from .common import DISCLAIMER, cite
 log = logging.getLogger("claimclear.graph")
 
 
+def _rule_guides_for_rows(rows: list[dict]) -> list[str]:
+    """Return plain-language explanations for insurance terms (proportionate deduction, sub-limit, co-pay)
+    only when those rules actually appear in the audited rows."""
+    seen: set[str] = set()
+    guides: list[str] = []
+    for row in rows:
+        haystack = f"{row.get('rule_ref') or ''} {row.get('particulars') or ''}".lower()
+        if "proportionate" in haystack and "proportionate" not in seen:
+            seen.add("proportionate")
+            guides.append(
+                "How proportionate deduction works: If you chose a hospital room more expensive than your "
+                "policy's room-rent limit, the insurer can reduce other linked hospital charges (such as doctor "
+                "fees or surgery charges) in the same ratio — not just the room rent."
+            )
+        if ("sub_limit" in haystack or "sub-limit" in haystack or "sublimit" in haystack) and "sub_limit" not in seen:
+            seen.add("sub_limit")
+            guides.append(
+                "How a sub-limit works: A sub-limit is a fixed maximum cap in your policy for a specific "
+                "treatment, room type, or expense. Even if your total cover is higher, the policy only pays up to that cap."
+            )
+        if ("copay" in haystack or "co-pay" in haystack or "co_pay" in haystack) and "copay" not in seen:
+            seen.add("copay")
+            guides.append(
+                "How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay "
+                "yourself, while the insurer pays the rest."
+            )
+    return guides
+
+
 def make(services: Services) -> dict:
     async def explainer(state: GraphState) -> dict:
         tk = services.tools_for(EXPLAINER)
@@ -65,24 +94,27 @@ def make(services: Services) -> dict:
         disputable, unverified = letter_audit.get("disputable_amount"), letter_audit.get("unverified_amount")
         if payable is not None:
             sentences.append(ExplanationSentence(
-                text=f"The insurer paid {checks.inr(paid)}. Checked against your policy, the amount payable "
-                     f"works out to {checks.inr(payable)}.", fact_ids=["F-PAYABLE"]))
-        table = ["| Row | Particulars | Insurer deducted | Policy allows | Verdict | Policy clause |",
+                text=f"Summary: The insurer paid you {checks.inr(paid)}. Based on your policy wording, "
+                     f"the amount you should get paid is {checks.inr(payable)}.", fact_ids=["F-PAYABLE"]))
+        table = ["| Row | Item / Particulars | Insurer deducted | Policy allows (deduction) | What this means | Policy clause |",
                  "|---|---|---|---|---|---|"]
         for row in letter_audit.get("rows", []):
             clause = rule_clause.get(row.get("rule_ref") or "")
             wording = wording_for(row)
             part = (row.get("particulars") or row["row_id"])[:200]
             allowed_txt = "" if row.get("policy_amount") is None else \
-                f"; your policy allows {checks.inr(row['policy_amount'])}"
+                f", whereas your policy allows a deduction of {checks.inr(row['policy_amount'])}"
             c = f" (see {cite(clause)})" if clause and attempt == 1 else ""
             sentences.append(ExplanationSentence(
-                text=f"{row['row_id']}, {part}: the insurer deducted {checks.inr(row.get('insurer_amount'))}"
-                     f"{allowed_txt}. Verdict: {wording}{c}.",
+                text=f"Row {row['row_id']} ({part}): The insurer deducted {checks.inr(row.get('insurer_amount'))}"
+                     f"{allowed_txt}. What this means: {wording}{c}.",
                 row_ids=[row["row_id"]], clause_ids=[clause["clause_id"]] if c else []))
             table.append(f"| {row['row_id']} | {part.replace('|', '/')} | {checks.inr(row.get('insurer_amount'))} | "
                          f"{checks.inr(row.get('policy_amount'))} | {wording} | "
                          f"{clause['clause_id'] if clause else '-'} |")
+        if attempt == 1:
+            for guide in _rule_guides_for_rows(letter_audit.get("rows", [])):
+                sentences.append(ExplanationSentence(text=guide))
         if disputable and disputable > 0 and signals.disputable_rows(letter_audit.get("rows", [])):
             sentences.append(ExplanationSentence(text=f"In total, {checks.inr(disputable)} may be disputable. If you "
                                                       "approve, ClaimClear drafts a grievance for these rows only."))

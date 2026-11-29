@@ -181,9 +181,17 @@ async def start() -> None:
         from security import model_access
         note = "\n\n" + model_access.guard_message(model_id, access)
     await cl.Message(
-        content="**ClaimClear** checks your health-insurance claim settlement.\n\n"
-                "Upload your hospital bill, the insurer's settlement letter, your policy schedule and policy wording "
-                "with the 📎, and ask me anything about them. Or run a sample review below."
+        content="### Welcome to **ClaimClear**\n"
+                "ClaimClear checks your health-insurance settlement against your policy wording and compares your hospital bill row by row.\n\n"
+                "**1. What to upload (using 📎 below):**\n"
+                "- **Required:** Hospital bill, Insurer's settlement letter, Policy schedule\n"
+                "- **Policy wording (optional):** Upload your own insurer's policy wording PDF. "
+                f"If no policy wording is provided, ClaimClear automatically uses the default **{findings.DEFAULT_POLICY_LABEL}**.\n\n"
+                "**2. How our agents review your claim:**\n"
+                "- **Document Reader** extracts bill rows & letter deductions → **Policy Analyst** finds matching clauses → "
+                "**Settlement Auditor** checks every rupee with deterministic math → **Critic** independently verifies every figure → "
+                "**Explainer** writes a simple row-by-row guide → **Grievance Agent** drafts a dispute letter only if you approve.\n\n"
+                "Or run a sample case below to see it in action."
                 f"\n\n_Model: {model}_" + note,
         actions=actions).send()
 
@@ -319,7 +327,11 @@ async def start_review(case: dict) -> None:
         await store_docs.set_policy(meta["case_id"], case["policy_no"], key)
     meta["review_case"] = meta["case_id"]
     log("review_start", case_id=meta["case_id"], policy_no=case.get("policy_no"), reference_key=key or None)
+    own_wording = any((d.get("role") or "") == "policy_wording" for d in case.get("documents", []))
+    wording_note = ("**Policy wording:** Using your uploaded insurer policy wording." if own_wording else
+                    f"**Policy wording:** No policy wording uploaded — using default {findings.DEFAULT_POLICY_LABEL}.")
     await cl.Message(content="I have your bill, settlement letter and policy, so I'm checking the settlement now.\n\n"
+                             + wording_note + "\n\n"
                              + store_docs.policy_source_note(case.get("policy_no") or "", schedule or None)).send()
     cl.user_session.set("thread_id", f"cl-{uuid.uuid4().hex[:12]}")
     cl.user_session.set("shown", False)
@@ -405,8 +417,9 @@ async def advance(inp) -> None:
                     for line in change.get("trace", []):
                         log("review_step", node=node, line=line)
                         who, _, text = line.partition(":")
-                        async with cl.Step(name=who.strip() or node, parent_id=run.id) as step:
-                            step.output = text.strip()
+                        step_name, step_output = findings.format_agent_step(node, who, text)
+                        async with cl.Step(name=step_name, parent_id=run.id) as step:
+                            step.output = step_output
     await report()
 
 
@@ -439,6 +452,9 @@ async def report() -> None:
             disputable=audit.get("disputable_amount"), rows={r["row_id"]: r.get("verdict") for r in audit.get("rows", [])})
         message, rows = findings.render(st)
         await cl.Message(content=message).send()
+        bill_comparison = findings.render_bill_comparison(st)
+        if bill_comparison:
+            await cl.Message(content=bill_comparison).send()
         if rows:
             async with cl.Step(name="Row by row", type="tool") as step:
                 step.output = "\n".join(f"- {r}" for r in rows)

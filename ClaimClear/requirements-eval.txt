@@ -1,0 +1,6 @@
+# Optional evaluation dependencies for official RAGAS metrics (kept separate from runtime venvs).
+# Install into a dedicated eval venv or .venv-agents:
+#   pip install -r requirements-eval.txt
+ragas>=0.2
+datasets>=2.18
+langchain-openai>=0.2

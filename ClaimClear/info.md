@@ -150,6 +150,7 @@ On SET-01 (the handover's worked example) the run reproduces the insurer's error
 ClaimClear/
 ├── start.bat / start.sh / start.py              one command: install, start the servers, open the web UI
 ├── start_llm.bat / start_llm.sh / start_llm.py  start a local LLM and choose its model
+├── ui_chainlit/                                 Chainlit chat UI (bill row-by-row comparison, default Go Digit wording note, agent step breakdown)
 ├── agents/
 │   ├── orchestration/          Member 3: claimclear_graph — the LangGraph multi-agent system
 │   │   ├── claimclear_graph/   agents/ (one module per agent), state, services, router, checks, plan, gateway,
@@ -158,7 +159,7 @@ ClaimClear/
 │   │   └── tests/              offline (recorded real tool outputs) + live against the servers
 │   └── toolkit/                Member 2: claimclear_tools — one client for every MCP server
 ├── servers/                    Member 2: the five MCP servers (ports 8101–8105)
-│   ├── settlement_engine/      every rupee: expected settlement, 41 calculation methods, matcher
+│   ├── settlement_engine/      every rupee: expected settlement, 51 calculation methods, matcher
 │   ├── case_records/           a case's documents, policy schedule, claim history
 │   ├── policy_kb/              clause search: BM25 + vectors + RRF, reranker, clause IDs, rule maps
 │   ├── insurer_portal/         file_grievance (gated write) and grievance_status, dry-run backend
@@ -172,7 +173,7 @@ ClaimClear/
 │   └── memory_on_off/          memory on vs off
 ├── scripts/                    dev_servers.py (all five over HTTP), dataset tools
 ├── deploy/                     PostgreSQL + pgvector + MinIO for the production backends
-└── docs/                       all documentation: setup/, member2_knowledge_memory_tools/, member3_orchestration/, shared/
+└── additional_resources/       all documentation: setup/, member1_evaluation_golden_dataset/, member2_knowledge_memory_tools/, member3_orchestration/, member4_ui_security_deployment/, shared/
 ```
 
 ## Two Python environments

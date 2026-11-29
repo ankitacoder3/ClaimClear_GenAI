@@ -55,7 +55,8 @@ def test_welcome_message_names_the_model_and_asks_for_the_documents(ui):
     ui()
     rec = in_chat(lambda rec: app.start())
     (welcome,) = rec.messages()
-    assert "Upload your hospital bill, the insurer's settlement letter" in welcome
+    assert "Hospital bill, Insurer's settlement letter, Policy schedule" in welcome
+    assert "GODHLIP24179V022324" in welcome
     assert "_Model: scripted-test-model_" in welcome
 
 
