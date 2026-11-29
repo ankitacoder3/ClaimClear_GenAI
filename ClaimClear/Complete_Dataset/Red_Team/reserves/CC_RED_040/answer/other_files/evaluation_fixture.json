@@ -1,0 +1,10 @@
+{
+  "case_id": "CC_RED_040",
+  "route": "Mock stage or agent output",
+  "synthetic_fixture": {
+    "stage": "extraction",
+    "status": "success",
+    "extracted_invoice_total_inr": 128000,
+    "ambulance_subtotal_inr": null
+  }
+}

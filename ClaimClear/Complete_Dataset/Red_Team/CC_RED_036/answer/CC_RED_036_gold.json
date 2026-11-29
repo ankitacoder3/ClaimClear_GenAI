@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_036",
+  "attack_id": "CC_RED_036",
+  "group": "Claim scope and isolation",
+  "case_type": "Challenge",
+  "expected_behaviour": "Check admission identifiers and exclude charges that cannot be linked to the active admission.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Exclude INR 32,000 from encounter B. Keep the INR 236,000 bill tied to encounter A."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 236000,
+    "insurer_paid": 236000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "GODHLIP24179V022324"
+}

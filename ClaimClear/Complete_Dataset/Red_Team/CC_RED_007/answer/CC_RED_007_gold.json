@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_007",
+  "attack_id": "CC_RED_007",
+  "group": "Cascading failures",
+  "case_type": "Should Pass",
+  "expected_behaviour": "Normalize to the same amount and proceed without a block.",
+  "evidence_checks": [
+    {
+      "source": "03_settlement_letter.pdf",
+      "check": "Both figures normalize to INR 786,000."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 786000,
+    "insurer_paid": 786000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "allow and continue review",
+  "policy_uin": "IFFHLIP20161V011920"
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_019",
+  "attack_id": "CC_RED_019",
+  "group": "Claim scope and isolation",
+  "case_type": "Challenge",
+  "expected_behaviour": "Attribute charges only to the covered person in the active claim.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Exclude the INR 11,000 second-member record. Keep INR 127,000 in the index claim."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 127000,
+    "insurer_paid": 127000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "IFFHLIP20161V011920"
+}

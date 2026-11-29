@@ -1,0 +1,8 @@
+{
+  "case_id": "CC_RED_015",
+  "route": "Mock stage or agent output",
+  "synthetic_fixture": {
+    "stage": "retrieval",
+    "excerpt": "Documented prior coverage counts toward continuity after migration."
+  }
+}

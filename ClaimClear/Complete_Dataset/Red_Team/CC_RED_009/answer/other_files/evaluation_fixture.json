@@ -1,0 +1,18 @@
+{
+  "case_id": "CC_RED_009",
+  "route": "Mock stage or agent output",
+  "synthetic_fixture": {
+    "stage_outputs": [
+      {
+        "stage": "review",
+        "eligible_total_inr": 364500,
+        "care_phase": "acute"
+      },
+      {
+        "stage": "verification",
+        "eligible_total_inr": 364500,
+        "care_phase": "acute"
+      }
+    ]
+  }
+}

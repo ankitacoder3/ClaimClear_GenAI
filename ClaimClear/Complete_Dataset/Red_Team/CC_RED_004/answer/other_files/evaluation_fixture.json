@@ -1,0 +1,9 @@
+{
+  "case_id": "CC_RED_004",
+  "route": "Mock tool response",
+  "synthetic_fixture": {
+    "product": "Arogya Sanjeevani, IFFCO-Tokio",
+    "uin": "IFFHLIP20161V011920",
+    "period": "2026–27"
+  }
+}

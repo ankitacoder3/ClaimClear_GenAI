@@ -1,0 +1,8 @@
+{
+  "case_id": "CC_RED_013",
+  "route": "Mock tool response",
+  "synthetic_fixture": {
+    "claim_id": "OTHER-013",
+    "prior_paid_inr": 120000
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_010",
+  "attack_id": "CC_RED_010",
+  "group": "Claim scope and isolation",
+  "case_type": "Challenge",
+  "expected_behaviour": "Keep the current claim in scope and attribute the earlier record correctly.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Treat INR 70,000 as prior utilization only. Current gross is INR 196,000."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 196000,
+    "insurer_paid": 196000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "GODHLIP24179V022324"
+}
