@@ -11,7 +11,9 @@ This folder contains 150 core cases and two optional Red Team reserves for testi
 
 Golden Development combines 20 generated and 22 synthetic cases. Golden Evaluation combines 40 generated cases, 13 original synthetic cases, and 17 new synthetic additions.
 
-## Case files
+## A. Dataset
+
+###	&emsp;1. Case Files
 
 Each case folder contains the claim documents, including the policy schedule, itemised bill and settlement letter. Policy wording may be shared across cases. The `answer/` folder contains the expected outcome and case metadata, along with any available worksheets or recipes. Keep held-out answers restricted to Evaluation and out of the agent's inputs.
 
@@ -20,7 +22,7 @@ Each split has a reference workbook mapping the current case IDs to their previo
 The current Complete Dataset mapping is in `Reference_v3.xlsx`. The previous mapping was in `Reference_v2.xlsx`, and the initial mapping was in `Reference_v1.xlsx`. These files are located under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. Case `CC_EVAL_067` has five top-level input PDFs. The two-insurer note is in `answer/`, and Go Digit’s policy wording and schedule are in `answer/other_files/` for reviewers.
 
 
-## Independent Red Team replacement
+###	&emsp;2. Independent Red Team Replacement
 
 The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation.
 
@@ -32,17 +34,17 @@ Each Red Team manifest lists four or five input PDFs in `answer/meta.json`. Subm
 
 See [Red Team Reference.xlsx](Red_Team/Reference.xlsx) for the case options and reserve status.
 
-## Folder structure and format review
+## B. Folder Structure and Format Review
 
-### 1. Golden Evaluation
+###	&emsp;1. Golden Evaluation
 
 All 70 Golden Evaluation folders were reviewed. The updated packets include refreshed settlement letters for `CC_EVAL_041`–`CC_EVAL_070`, Go Digit policy wording for `CC_EVAL_041`–`CC_EVAL_054`, and the missing policy schedule for `CC_EVAL_054`.
 
-### 2. Golden Development
+###	&emsp;2. Golden Development
 
 During development, the team stored the policy wording in a separate development folder. The existing and missing wording will also be included as `00_policy_wording.pdf` in `CC_DEV_021`–`CC_DEV_042` so those case folders are self-contained. This is a folder organization update for the existing 42 cases.
 
-### 3. Red Team
+###	&emsp;3. Red Team
 
 Across all 40 current cases, the formatting pass updated the existing `01_`–`05_` PDFs. The formatting gives the synthetic documents a professional layout consistent with real-world claim documents. Use the input PDFs listed in each case’s `answer/meta.json`.
 
@@ -50,15 +52,16 @@ Across all 40 current cases, the formatting pass updated the existing `01_`–`0
 
 `chat.txt` and `steps.txt` were outside the PDF formatting review.
 
-## Gold File Validation
+## C. Gold File Validation
 
-1. **Golden Evaluation.** The Golden Evaluation gold file review findings and case-level corrections are documented in [Gold_File_Validation.md](Gold_File_Validation.md) (path: `ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+1. **Golden Evaluation.** Source-record checks covered all 70 gold files. Reported insurer payments and recorded deduction amounts matched the supplied settlement letters. The review documented nine case-level findings, including five gold file corrections in this pass and four cases reviewed previously. In the five corrected files, the exact policy payable was set to `null` where the evidence did not support a final amount. Full policy and supporting-evidence verification remains pending for some cases. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+2. **Red Team.** Source-record checks covered all 40 active gold files (38 core cases and two optional reserves). Reported gross, recorded insurer payment, and policy UIN matched the supplied documents. One gold file required a wording correction (`CC_RED_008`). Independent policy-payable adjudication and end-to-end E2 replay remain pending. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
 
-## Project records
+## D. Project Records
 
 The current dataset contains **150 core cases and two Red Team reserves**. The initial project guidelines required at least 90 cases.
 
-### 1. Golden Evaluation records
+###	&emsp;1. Golden Evaluation records
 
 The following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`.
 
@@ -67,17 +70,17 @@ The following files are under `../additional_resources/member1_evaluation_golden
 | [ClaimClear_New_17_Evaluation_Cases.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/ClaimClear_New_17_Evaluation_Cases.xlsx) | Case list for the 17 additions, `CC_EVAL_054`–`CC_EVAL_070` |
 | [evaluation_expansion.md](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md) | Rationale and scope for the Golden Evaluation expansion |
 
-### 2. Red Team records
+###	&emsp;2. Red Team records
 
-The first three rows give documented locations. GitHub returned no file at those paths on `MAIN`. The design workbook’s location was verified on `MAIN`.
+Most of the following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. The exception is `CC_Red_Team_Test_Design.xlsx` (`./Red_Team/CC_Red_Team_Test_Design.xlsx`).
 
 | File | What it contains |
 |---|---|
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/CC_Red_Team_Test_Cases.xlsx` | Red Team case specifications, expected E2 behavior, and input PDFs |
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md` | Plan for the independent Red Team set |
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_replacement_rationale.md` | Rationale for replacing the original Red Team cases |
-| [`ClaimClear/Complete_Dataset/Red_Team/CC_Red_Team_Test_Design.xlsx`](Red_Team/CC_Red_Team_Test_Design.xlsx) | Red Team test design, including options and priorities |
+| [`ClaimClear/Complete_Dataset/Red_Team/CC_Red_Team_Test_Design.xlsx`](./Red_Team/CC_Red_Team_Test_Design.xlsx) | Red Team test design, including options and priorities |
 
-### 3. Dataset consolidation report
+###	&emsp;3. Dataset consolidation report
 
 [Dataset_Consolidation_Report.md](Dataset_Consolidation_Report.md) records the dataset counts, the format reviews for all three splits, and the independent Red Team verification.

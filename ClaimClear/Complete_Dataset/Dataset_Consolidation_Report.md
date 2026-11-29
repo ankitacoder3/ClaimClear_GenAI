@@ -9,7 +9,9 @@
 
 The 55 recent core cases comprise 17 Golden Evaluation additions and 38 independent Red Team replacements. The two reserves bring the number of packaged cases to 152. Each split has a reference workbook that maps current case IDs to previous IDs where available.
 
-## New Golden Evaluation additions
+## A. Creation of Dataset
+
+###	&emsp;1. New Golden Evaluation additions
 
 The 17 new synthetic cases, `CC_EVAL_054` through `CC_EVAL_070`, are counted separately from the original synthetic cases. Both applicable reference workbooks list their previous ID as `None (New addition)`. Ten packets contain the four core PDFs and seven also contain separate supporting evidence.
 
@@ -17,7 +19,7 @@ The archive checks covered case counts, reference mappings, packet file integrit
 
 The current Complete Dataset mapping is in `Reference_v3.xlsx`. The previous mapping was in `Reference_v2.xlsx`, and the initial mapping was in `Reference_v1.xlsx`. These files are located under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. Case `CC_EVAL_067` has five top-level input PDFs. The two-insurer note is in `answer/`, and Go Digit’s policy wording and schedule are in `answer/other_files/` for reviewers.
 
-## Independent Red Team replacement
+###	&emsp;2. Independent Red Team replacement
 
 The 38 core Red Team cases (`CC_RED_001`–`CC_RED_038`) include 30 challenges and eight clean controls. The two optional cases in `Red_Team/reserves/` are `CC_RED_039` (clean control) and `CC_RED_040` (challenge). The replacement cases were authored independently for final evaluation.
 
@@ -29,19 +31,19 @@ Each Red Team manifest lists four or five input PDFs in `answer/meta.json`. Subm
 
 The 40 current cases each have an evaluator-only gold file. Package checks covered case IDs, manifest-listed file presence, policy wording identity, and ZIP integrity. End-to-end E2 replay and independent review of insurance ground truth are pending.
 
-## Reviewing the structure and format
+## B. Reviewing the Structure and Format
 
-### 1. Reviewing the structure and format of all Evaluation cases
+###	&emsp;1. Reviewing the structure and format of all Evaluation cases
 
 All 70 Golden Evaluation folders were reviewed for settlement-letter layout, policy document completeness, and consistent ClaimClear branding. The updated archive refreshes settlement letters for `CC_EVAL_041`–`CC_EVAL_070`, adds Go Digit Arogya Sanjeevani policy wording to `CC_EVAL_041`–`CC_EVAL_054`, and adds the missing policy schedule for `CC_EVAL_054`.
 
 The archive passed its ZIP integrity check and retains the original case-file paths. Extracted text from the PDFs, Markdown, and JSON was checked for obsolete branding. Insurance review and E2 replay are tracked under **Dataset verification**.
 
-### 2. Reviewing the structure and format of all Development cases
+###	&emsp;2. Reviewing the structure and format of all Development cases
 
 The review covered all 42 Golden Development folders. Every case already had a policy schedule and settlement letter with a structured layout. This update copies the existing policy wording (Go Digit Arogya Sanjeevani Policy, UIN `GODHLIP24179V022324`) from `development/dev_data/wordings/` into the 22 case folders that lacked a local copy. The original documents, including the image-based bills, are preserved as supplied.
 
-### 3. Reviewing the structure and format of all Red Team cases
+###	&emsp;3. Reviewing the structure and format of all Red Team cases
 
 The PDF formatting was necessary to give the synthetic documents a professional layout consistent with real-world claim documents. Hospital bills use itemised charge tables, and settlement letters present payment details in a structured layout. Use the input PDFs listed in each case’s `answer/meta.json`.
 
@@ -57,9 +59,9 @@ Page 2 of `CC_RED_024/02_itemised_bill.pdf` was replaced with an image-only synt
 - `chat.txt` contains simulated user messages. See `CC_RED_013` for an example.
 - `steps.txt` lists workflow test actions. The sequence in `CC_RED_021` starts by requesting and approving a grievance draft.
 
-## Dataset verification
+## C. Dataset Verification
 
-### Baseline consolidation verification
+###	&emsp;1. Baseline consolidation verification
 
 - All 135 cases retained their split assignments. Case folders, answer files and case references use the current IDs.
 - The consolidation checks found no missing required case files, unreadable files or duplicate bundles of core claim documents.
@@ -67,7 +69,7 @@ Page 2 of `CC_RED_024/02_itemised_bill.pdf` was replaced with an image-only synt
 - Fifteen legacy Red Team development cases referenced held-out base cases. Keep held-out answers and related red-team material within the evaluation team.
 - The final archive passed ZIP integrity checks and matched every file hash in the updated manifest. Insurance ground-truth validation remains a separate task.
 
-### New Golden Evaluation case verification
+###	&emsp;2. New Golden Evaluation case verification
 
 - All 17 additions, `CC_EVAL_054` through `CC_EVAL_070`, have distinct case IDs. The duplicate review found no duplicate case packets among the additions or against the existing dataset. Cases can share policy wording or test related rules.
 - All 17 itemised bills reconcile to their stated gross totals and match the evaluation workbook. The gross bill and recorded insurer payment in each settlement letter match the corresponding answer records.
@@ -75,7 +77,7 @@ Page 2 of `CC_RED_024/02_itemised_bill.pdf` was replaced with an image-only synt
 - Ten packets have four input PDFs and seven have five. For `CC_EVAL_067`, Go Digit’s policy wording and schedule are kept in `answer/other_files/` for reviewers.
 - The archive passed its ZIP integrity check, and both reference workbooks list all 17 additions. Independent policy review and execution through ClaimClear are pending.
 
-### Independent Red Team verification
+###	&emsp;3. Independent Red Team verification
 
 - The replacement ZIP passed its integrity check. The current set comprises 38 core cases (30 challenges and eight clean controls) and two reserves (one challenge and one clean control).
 - All 180 manifest-listed input PDFs are present in the 40 current case folders. Twenty additional top-level PDFs are outside those manifest selections. Each case has a corresponding evaluator-only `answer/CC_RED_###_gold.json`.
@@ -85,6 +87,7 @@ Page 2 of `CC_RED_024/02_itemised_bill.pdf` was replaced with an image-only synt
 - `CC_RED_006` reconciles a single INR 8,000 credit against INR 246,000 gross. `CC_RED_035` reconciles INR 350,000 in combined insurer payments against INR 379,000 gross. The INR 29,000 difference is an unreimbursed gross balance, with any remaining payable amount subject to eligibility.
 - Full insurance ground-truth validation remains pending. The settlement gold file still needs a supported, disputable, or unresolved verdict with the applicable clause and corrected amount where the evidence permits. E2 replay and fixture integration also remain pending.
 
-## Gold File Validation
+## D. Gold File Validation
 
-1. **Golden Evaluation.** The Golden Evaluation gold file review findings and case-level corrections are documented in [Gold_File_Validation.md](Gold_File_Validation.md) (path: `ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+1. **Golden Evaluation.** Source-record checks covered all 70 gold files. Reported insurer payments and recorded deduction amounts matched the supplied settlement letters. The review documented nine case-level findings, including five gold file corrections in this pass and four cases reviewed previously. In the five corrected files, the exact policy payable was set to `null` where the evidence did not support a final amount. Full policy and supporting-evidence verification remains pending for some cases. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+2. **Red Team.** Source-record checks covered all 40 active gold files (38 core cases and two optional reserves). Reported gross, recorded insurer payment, and policy UIN matched the supplied documents. One gold file required a wording correction (`CC_RED_008`). Independent policy-payable adjudication and end-to-end E2 replay remain pending. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
