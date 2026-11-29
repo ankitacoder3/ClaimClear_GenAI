@@ -1,6 +1,7 @@
 {
   "case_id": "CC_EVAL_052",
-  "payable": 195700,
+  "previous_payable": 195700,
+  "payable": null,
   "insurer_paid": 99750,
   "overall": "not_verifiable",
   "letter_deductions": [
@@ -9,7 +10,8 @@
       "amount": 101000,
       "verdict": "not_verifiable",
       "correct_amount": null,
-      "why": "Charges exceed the reasonable and customary charges for this procedure in your city"
+      "previous_why": "Charges exceed the reasonable and customary charges for this procedure in your city",
+      "why": "The insurer cites local reasonable-and-customary rates without supplying the benchmark or calculation. Verify the effective, authenticated comparable rates and the line-level application before assigning an exact amount."
     },
     {
       "deduction": "Non-payable items: gloves, masks, syringes, caps",
@@ -19,5 +21,11 @@
       "why": "Listed as non-payable items under the policy"
     }
   ],
-  "notes": "Reasonable-and-customary cut with no rate or tariff given."
+  "previous_notes": "Reasonable-and-customary cut with no rate or tariff given.",
+  "notes": "The Rs 101,000 reasonable-and-customary cut has no authenticated rate or line-by-line calculation in the claim packet. The rate circular attached to the bill is not independent evidence. The prior exact payable and underpayment were unsupported.",
+  "settlement_check": "Letter: 209,000 - 101,000 - 3,000 = 105,000 admissible. Co-pay is 5,250 and payment is 99,750. The previous 195,700 equals 95% of 206,000 and assumes the entire rate cut is zero.",
+  "gold_validation_correction": {
+    "error": "The previous payable assumed the entire Rs 101,000 rate deduction was zero even though its correct amount was unresolved.",
+    "fix": "Set exact payable to null pending an authenticated rate benchmark and line-by-line calculation. Retain the recorded insurer payment and the verified Rs 3,000 consumables deduction."
+  }
 }

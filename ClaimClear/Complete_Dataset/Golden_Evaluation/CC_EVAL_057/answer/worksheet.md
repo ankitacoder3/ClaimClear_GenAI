@@ -1,6 +1,6 @@
 # CC_EVAL_057 · Matched-donor bone marrow transplant
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit C.I.6(L); Annexure A, List I item 11.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 550,000.
 - Insurer co-payment: Rs 12,500.
 - Insurer payment: Rs 237,500.
-- Draft verdict: matches.
-- Draft eligible amount before co-payment: Rs 250,000.
-- Draft co-payment: Rs 12,500.
-- Draft payable Rs 237,500 versus paid Rs 237,500.
+- Verdict: matches.
+- Eligible amount before co-payment: Rs 250,000.
+- Co-payment: Rs 12,500.
+- Payable Rs 237,500 versus paid Rs 237,500.
 
 ## Evidence and reasoning
 

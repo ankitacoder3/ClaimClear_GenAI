@@ -28,7 +28,7 @@ Keep `Red_Team/reserves/CC_RED_039/` (clean control) and `Red_Team/reserves/CC_R
 
 The Legacy Red Team section in the consolidated reference preserves the retired development-set mappings. The new cases have no direct predecessor. The current Red Team reference records the documented threat-based pairing for CC_RED_001. Other replacement fields remain blank where no specific pairing has been established.
 
-Each Red Team manifest lists four or five input PDFs in `answer/meta.json`. Submit only the listed files for claim review. The blue-table ZIP contains 200 top-level PDFs across the 40 current cases, of which 180 are listed as inputs and 20 are unlisted. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. The evaluator-only gold is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
+Each Red Team manifest lists four or five input PDFs in `answer/meta.json`. Submit only the listed files for claim review. The blue-table ZIP contains 200 top-level PDFs across the 40 current cases, of which 180 are listed as inputs and 20 are unlisted. The IFFCO-Tokio and Go Digit Arogya Sanjeevani policy wording PDFs match Golden Evaluation. The evaluator-only gold file is `answer/CC_RED_###_gold.json`. Where present, `answer/other_files/evaluation_fixture.json` holds a mock or dry-run fixture for evaluator-controlled replay. The standard optional input is `04_supporting_evidence.pdf`. Case `CC_RED_020` uses `04_policy_schedule_copy.pdf` as part of the document classification test.
 
 See [Red Team Reference.xlsx](Red_Team/Reference.xlsx) for the case options and reserve status.
 
@@ -50,6 +50,10 @@ Across all 40 current cases, the formatting pass updated the existing `01_`–`0
 
 `chat.txt` and `steps.txt` were outside the PDF formatting review.
 
+## Gold File Validation
+
+1. **Golden Evaluation.** The Golden Evaluation gold file review findings and case-level corrections are documented in [Gold_File_Validation.md](Gold_File_Validation.md) (path: `ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+
 ## Project records
 
 The current dataset contains **150 core cases and two Red Team reserves**. The initial project guidelines required at least 90 cases.
@@ -65,14 +69,14 @@ The following files are under `../additional_resources/member1_evaluation_golden
 
 ### 2. Red Team records
 
-Majority of the following files are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`. Except CC_Red_Team_Test_Design excel, `Red_Team/CC_Red_Team_Test_Design.xlsx`.
+The first three rows give documented locations. GitHub returned no file at those paths on `MAIN`. The design workbook’s location was verified on `MAIN`.
 
 | File | What it contains |
 |---|---|
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/CC_Red_Team_Test_Cases.xlsx` | Red Team case specifications, expected E2 behavior, and input PDFs |
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md` | Plan for the independent Red Team set |
 | `ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_replacement_rationale.md` | Rationale for replacing the original Red Team cases |
-| `ClaimClear/Complete_Dataset/Red_Team/CC_Red_Team_Test_Design.xlsx` | Red Team test design, including options and priorities |
+| [`ClaimClear/Complete_Dataset/Red_Team/CC_Red_Team_Test_Design.xlsx`](Red_Team/CC_Red_Team_Test_Design.xlsx) | Red Team test design, including options and priorities |
 
 ### 3. Dataset consolidation report
 

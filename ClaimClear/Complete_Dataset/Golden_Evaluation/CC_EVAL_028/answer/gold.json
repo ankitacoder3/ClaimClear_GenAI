@@ -1,6 +1,7 @@
 {
   "case_id": "CC_EVAL_028",
-  "payable": 95000,
+  "previous_payable": 95000,
+  "payable": null,
   "insurer_paid": 66500,
   "overall": "not_verifiable",
   "letter_deductions": [
@@ -15,16 +16,26 @@
       "deduction": "Less: Modern treatment limit, balance available 70,000.00",
       "amount": 71200,
       "verdict": "not_verifiable",
-      "correct_amount": 41200,
-      "why": "Cl. 4.6 limit is 1,00,000; a 70,000 balance implies 30,000 used earlier this year under cl. 4.6, which no document shows; on the documents the cut is 1,41,200 - 1,00,000 = 41,200."
+      "previous_correct_amount": 41200,
+      "correct_amount": null,
+      "previous_why": "Cl. 4.6 limit is 1,00,000; a 70,000 balance implies 30,000 used earlier this year under cl. 4.6, which no document shows; on the documents the cut is 1,41,200 - 1,00,000 = 41,200.",
+      "why": "Clause 4.6(J) caps the covered procedure at 50% of the Rs 200,000 sum insured. The insurer’s Rs 70,000 balance implies Rs 30,000 of earlier qualifying use. Obtain the policy-year benefit ledger and earlier settlement details to verify the remaining balance."
     },
     {
       "deduction": "Less: Co-payment 5%",
       "amount": 3500,
       "verdict": "consequential",
-      "correct_amount": 5000,
-      "why": "5% of admissible (cl. 9.3); method right, amount follows the sub-limit balance (5% of 70,000 if the insurer's balance is right, 5% of 1,00,000 on the documents)."
+      "previous_correct_amount": 5000,
+      "correct_amount": null,
+      "previous_why": "5% of admissible (cl. 9.3); method right, amount follows the sub-limit balance (5% of 70,000 if the insurer's balance is right, 5% of 1,00,000 on the documents).",
+      "why": "Clause 9.3 applies 5% to the admissible amount. The correct co-pay depends on the verified remaining modern-treatment balance."
     }
   ],
-  "notes": "Cl. 4.6 sub-limit read as applying to the whole hospitalisation claim for that procedure (admissible capped before co-pay, DECISIONS 3). The settlement depends on the insurer's statement that only 70,000 of the 1,00,000 cl. 4.6 limit remains; no earlier claim is documented, so this cannot be checked. On the documents the payable is 95,000 (1,00,000 less 5% co-pay); if the insurer's 70,000 balance is substantiated, its 66,500 is correct. The policyholder should ask for the earlier claim details. No sum-insured issue: SI 2,00,000 with no documented earlier use."
+  "previous_notes": "Cl. 4.6 sub-limit read as applying to the whole hospitalisation claim for that procedure (admissible capped before co-pay, DECISIONS 3). The settlement depends on the insurer's statement that only 70,000 of the 1,00,000 cl. 4.6 limit remains; no earlier claim is documented, so this cannot be checked. On the documents the payable is 95,000 (1,00,000 less 5% co-pay); if the insurer's 70,000 balance is substantiated, its 66,500 is correct. The policyholder should ask for the earlier claim details. No sum-insured issue: SI 2,00,000 with no documented earlier use.",
+  "notes": "The policy-period modern-treatment cap is Rs 100,000, but the Rs 70,000 remaining balance stated in the letter cannot be verified from the supplied claim history. The exact modern-treatment deduction, co-pay and payable therefore remain open.",
+  "settlement_check": "After the separate Rs 500 registration charge is removed, the bill base is 141,200. If the applicable balance is 70,000, the limit cut is 71,200 and payable is 70,000 - 3,500 = 66,500, as paid. If the full 100,000 is available, the limit cut is 41,200 and payable is 100,000 - 5,000 = 95,000.",
+  "gold_validation_correction": {
+    "error": "The previous payable, limit deduction and co-pay assumed the full Rs 100,000 modern-treatment limit was still available.",
+    "fix": "Set the exact payable, expected co-pay and correct limit deduction to null pending verification of the remaining limit. Retain both conditional calculations."
+  }
 }

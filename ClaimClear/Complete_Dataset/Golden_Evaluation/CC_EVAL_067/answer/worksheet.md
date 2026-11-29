@@ -1,6 +1,6 @@
 # CC_EVAL_067 · Balance claim across two insurers
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 10.8(a); 9.3; companion Go Digit Multiple Policies clause.
@@ -8,9 +8,9 @@
 - Insurer adjustments: Rs 410,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: not_verifiable.
-- Draft eligible amount before co-payment: Unresolved.
-- Draft co-payment: Unresolved.
+- Verdict: not_verifiable.
+- Eligible amount before co-payment: Unresolved.
+- Co-payment: Unresolved.
 - Exact payable is not verifiable from the supplied evidence. Insurer paid Rs 0.
 
 ## Evidence and reasoning

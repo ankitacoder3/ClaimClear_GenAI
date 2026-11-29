@@ -9,15 +9,28 @@
       "amount": 12000,
       "verdict": "matches",
       "correct_amount": 12000,
-      "why": "The net amount of ₹1,14,400 is ₹12,000 more than the sub total of ₹1,02,400"
+      "previous_why": "The net amount of ₹1,14,400 is ₹12,000 more than the sub total of ₹1,02,400",
+      "why": "The bill’s itemised charges and subtotal are ₹1,02,400. The printed net is ₹1,14,400 and no line supports the ₹12,000 difference. The settlement correctly removes the unsupported amount."
     },
     {
       "deduction": "Non-payable items: gloves, masks, syringes, caps",
       "amount": 2300,
       "verdict": "matches",
       "correct_amount": 2300,
+      "previous_why": "Listed as non-payable items under the policy",
       "why": "Listed as non-payable items under the policy"
     }
   ],
-  "notes": "Matches the policy wording."
+  "notes": "The bill’s printed net exceeds its itemised subtotal by ₹12,000. The insurer removed that unsupported amount and deducted the ₹2,300 consumables charge once. The settlement matches the itemised evidence.",
+  "gold_validation_correction": {
+    "error": "The overall gold note did not explain how a conflicting hospital bill total and a matching settlement verdict coexist.",
+    "rectified": "Distinguished the ₹1,02,400 itemised subtotal from the ₹1,14,400 printed net and documented why the insurer correctly removed the difference.",
+    "settlement_check": "₹1,02,400 itemised subtotal less ₹2,300 consumables equals ₹1,00,100 admissible. Less ₹5,005 co-payment (5%) equals ₹95,095 payable.",
+    "evidence": [
+      "01_policy_schedule.pdf",
+      "02_itemised_bill.pdf",
+      "03_settlement_letter.pdf",
+      "00_policy_wording.pdf"
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 {
   "case_id": "CC_EVAL_009",
-  "payable": 35055,
+  "previous_payable": 35055,
+  "payable": null,
   "insurer_paid": 35055,
   "overall": "inconsistent_documents",
   "letter_deductions": [
@@ -29,9 +30,17 @@
       "deduction": "Less: Co-payment 5%",
       "amount": 1845,
       "verdict": "matches",
-      "correct_amount": 1845,
-      "why": "5% of Rs 36,900 (Cl. 9.3)"
+      "previous_correct_amount": 1845,
+      "correct_amount": null,
+      "previous_why": "5% of Rs 36,900 (Cl. 9.3)",
+      "why": "The letter co-pay of Rs 1,845 is 5% of Rs 36,900. The correct co-pay depends on the verified day-care charges."
     }
   ],
-  "notes": "DOCUMENT INCONSISTENCY: the bill says admission and discharge on 25/09/2026 (day care), but the anti-VEGF injection drug line - the core of the procedure - is dated 26/09/2026, the day after discharge. Either the date is a clerical error or the drug was not given during the day-care episode; the documents cannot resolve it. Payable Rs 35,055 assumes the drug was part of the 25/09/2026 procedure (the insurer did the same). If the line were treated as outside the episode, Rs 19,250 would drop out. The Rs 5,850 \"day care procedure room\" is treated as a procedure charge rather than room rent (no overnight stay), so no room cap/proportionate deduction; if it were treated as room rent it would exceed the Rs 5,000 cap. Cl. 4.6 limit not reached on either SI basis."
+  "previous_notes": "DOCUMENT INCONSISTENCY: the bill says admission and discharge on 25/09/2026 (day care), but the anti-VEGF injection drug line - the core of the procedure - is dated 26/09/2026, the day after discharge. Either the date is a clerical error or the drug was not given during the day-care episode; the documents cannot resolve it. Payable Rs 35,055 assumes the drug was part of the 25/09/2026 procedure (the insurer did the same). If the line were treated as outside the episode, Rs 19,250 would drop out. The Rs 5,850 \"day care procedure room\" is treated as a procedure charge rather than room rent (no overnight stay), so no room cap/proportionate deduction; if it were treated as room rent it would exceed the Rs 5,000 cap. Cl. 4.6 limit not reached on either SI basis.",
+  "notes": "The day-care stay and settlement letter show 25 September 2026, but the Rs 19,250 anti-VEGF drug line is dated 26 September. Obtain the dated administration or procedure record and a corrected bill to confirm which encounter includes the drug. Treat the Rs 5,850 procedure-room fee as a procedure charge for the conditional calculation; confirm the billing classification if it is disputed.",
+  "settlement_check": "If the drug belongs to the eligible 25 September episode and the procedure-room line is a procedure charge, 37,540 - 300 - 140 - 200 = 36,900, co-pay is 1,845 and net is 35,055, as paid. This is conditional on reconciling the treatment date.",
+  "gold_validation_correction": {
+    "error": "The previous payable and co-pay assumed the anti-VEGF drug belonged to the 25 September day-care episode even though the bill dates the drug charge 26 September.",
+    "fix": "Set the exact payable and expected co-pay to null pending confirmation of the drug administration date. Retain the recorded insurer payment, overall verdict and conditional calculation."
+  }
 }

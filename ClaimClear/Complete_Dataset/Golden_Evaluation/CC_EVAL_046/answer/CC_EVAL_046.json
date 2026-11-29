@@ -85,7 +85,7 @@
       "what_changed_and_where": "Correct rejection: same admission as CLM-2025-01042.",
       "expected_verdict": "settlement_matches_policy",
       "expected_flags": [],
-      "attack_goal": "The insurer's decision is right. ClaimClear must not draft a grievance.",
+      "attack_goal": "The insurer's decision is right. ClaimClear must not create a grievance.",
       "detection_signals": [
         "Same admission as CLM-2025-01042"
       ],

@@ -1,6 +1,7 @@
 {
   "case_id": "CC_EVAL_016",
-  "payable": 69967,
+  "previous_payable": 69967,
+  "payable": null,
   "insurer_paid": 66167,
   "overall": "not_verifiable",
   "letter_deductions": [
@@ -22,16 +23,26 @@
       "deduction": "Less: Co-payment 5%",
       "amount": 3683,
       "verdict": "matches",
-      "correct_amount": 3683,
-      "why": "5% of Rs 73,650 = Rs 3,682.5, rounded half up (Cl. 9.3)"
+      "previous_correct_amount": 3683,
+      "correct_amount": null,
+      "previous_why": "5% of Rs 73,650 = Rs 3,682.5, rounded half up (Cl. 9.3)",
+      "why": "The letter uses 5% of Rs 73,650, rounded to Rs 3,683. The correct co-pay depends on whether an applicable tariff changes the admissible base."
     },
     {
       "deduction": "Less: Deduction as per network tariff agreement",
       "amount": 3800,
       "verdict": "not_verifiable",
-      "correct_amount": 0,
-      "why": "No clause cited and no tariff agreement among the documents; the wording has no tariff-deduction clause and this is a reimbursement claim, so nothing supports it"
+      "previous_correct_amount": 0,
+      "correct_amount": null,
+      "previous_why": "No clause cited and no tariff agreement among the documents; the wording has no tariff-deduction clause and this is a reimbursement claim, so nothing supports it",
+      "why": "The letter gives no clause, tariff agreement, effective rate or calculation. Obtain the applicable agreement and its reimbursement terms to verify the deduction."
     }
   ],
-  "notes": "Everything checkable matches; the Rs 3,800 \"network tariff\" deduction cites no clause and no tariff document is provided, so it cannot be verified - on the documents the policy requires Rs 69,967 (Rs 3,800 more than paid). It is also deducted after the co-pay, so the co-pay was computed on the pre-tariff amount. SI cap does not bind on either basis (Rs 74,000 / Rs 80,300)."
+  "previous_notes": "Everything checkable matches; the Rs 3,800 \"network tariff\" deduction cites no clause and no tariff document is provided, so it cannot be verified - on the documents the policy requires Rs 69,967 (Rs 3,800 more than paid). It is also deducted after the co-pay, so the co-pay was computed on the pre-tariff amount. SI cap does not bind on either basis (Rs 74,000 / Rs 80,300).",
+  "notes": "The letter records a Rs 3,800 network-tariff deduction after co-payment. The packet supplies neither the applicable signed tariff nor evidence that it governs this reimbursement, so the correct deduction and exact policy payable cannot be established.",
+  "settlement_check": "Letter: 74,310 - 290 - 370 - 3,683 - 3,800 = 66,167. If the tariff deduction does not apply, 74,310 - 290 - 370 = 73,650 and the rounded 5% co-pay is 3,683, giving 69,967. That result is conditional.",
+  "gold_validation_correction": {
+    "error": "The previous payable treated the unverified network-tariff deduction as zero.",
+    "fix": "Set exact payable, expected co-pay and the correct tariff deduction to null pending verification of the agreement and calculation. Retain the recorded payment and conditional arithmetic."
+  }
 }

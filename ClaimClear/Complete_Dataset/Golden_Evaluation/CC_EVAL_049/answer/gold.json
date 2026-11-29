@@ -9,15 +9,28 @@
       "amount": 2850,
       "verdict": "disputable",
       "correct_amount": 0,
-      "why": "Charged more than once"
+      "previous_why": "Charged more than once",
+      "why": "The dated bill records separate oxygen therapy on 7, 8 and 9 April 2026 at ₹950 per day. These are three separate service days, so the ₹2,850 duplicate-charge deduction has a correct amount of ₹0."
     },
     {
       "deduction": "Duplicate entries: physician rounds repeated on days 2-6",
       "amount": 6600,
       "verdict": "disputable",
       "correct_amount": 0,
-      "why": "Charged more than once"
+      "previous_why": "Charged more than once",
+      "why": "The dated bill records six physician rounds from 7 through 11 April 2026 at ₹1,100 each. These are separate documented rounds, so the ₹6,600 duplicate-charge deduction has a correct amount of ₹0."
     }
   ],
-  "notes": "Daily oxygen therapy and physician rounds treated as duplicates of the first day."
+  "notes": "Daily oxygen therapy and physician rounds treated as duplicates of the first day.",
+  "gold_validation_correction": {
+    "error": "Both gold rationales repeated the insurer’s duplicate-charge explanation without distinguishing services billed on separate dates.",
+    "rectified": "Linked the oxygen and physician-round charges to their dated bill entries and confirmed a correct deduction of ₹0 for each duplicate-charge allegation. Go Digit C.I.1(iii) covers medical practitioner fees and C.I.1(iv) includes oxygen.",
+    "settlement_check": "₹72,310 admissible less ₹3,615.50 co-payment (5%) equals ₹68,694.50 payable.",
+    "evidence": [
+      "01_policy_schedule.pdf",
+      "02_itemised_bill.pdf",
+      "03_settlement_letter.pdf",
+      "00_policy_wording.pdf"
+    ]
+  }
 }

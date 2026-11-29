@@ -1,6 +1,6 @@
 # CC_EVAL_059 · TB treatment admission
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 7.1 (Excl04); 4.1.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 165,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 165,000.
-- Draft co-payment: Rs 8,250.
-- Draft payable Rs 156,750 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 165,000.
+- Co-payment: Rs 8,250.
+- Payable Rs 156,750 versus paid Rs 0.
 
 ## Evidence and reasoning
 

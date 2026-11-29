@@ -1,6 +1,6 @@
 # CC_EVAL_063 · Diabetes complication after policy migration
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit Excl01; Migration provision.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 230,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 230,000.
-- Draft co-payment: Rs 11,500.
-- Draft payable Rs 218,500 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 230,000.
+- Co-payment: Rs 11,500.
+- Payable Rs 218,500 versus paid Rs 0.
 
 ## Evidence and reasoning
 

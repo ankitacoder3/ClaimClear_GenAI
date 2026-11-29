@@ -1,6 +1,6 @@
 # CC_EVAL_056 · Recreational football ankle fracture with delayed claim notice
 
-Draft expected answer for independent review.
+Expected answer for independent review.
 
 - Wording UIN IFFHLIP20161V011920.
 - Review against IFFCO-Tokio 9.1(i) and 9.2 Note 3.

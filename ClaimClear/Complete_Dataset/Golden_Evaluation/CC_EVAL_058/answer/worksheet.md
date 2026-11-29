@@ -1,6 +1,6 @@
 # CC_EVAL_058 · Cancer surgery and pre-admission tests
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit C.I.4; C.I.1.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 60,000.
 - Insurer co-payment: Rs 15,500.
 - Insurer payment: Rs 294,500.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 334,000.
-- Draft co-payment: Rs 16,700.
-- Draft payable Rs 317,300 versus paid Rs 294,500.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 334,000.
+- Co-payment: Rs 16,700.
+- Payable Rs 317,300 versus paid Rs 294,500.
 
 ## Evidence and reasoning
 

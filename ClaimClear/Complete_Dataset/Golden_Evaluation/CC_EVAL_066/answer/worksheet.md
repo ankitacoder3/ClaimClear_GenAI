@@ -1,6 +1,6 @@
 # CC_EVAL_066 · Emergency stabilization at an excluded provider
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 7.8 (Excl11); 9.3.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 245,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 145,000.
-- Draft co-payment: Rs 7,250.
-- Draft payable Rs 137,750 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 145,000.
+- Co-payment: Rs 7,250.
+- Payable Rs 137,750 versus paid Rs 0.
 
 ## Evidence and reasoning
 

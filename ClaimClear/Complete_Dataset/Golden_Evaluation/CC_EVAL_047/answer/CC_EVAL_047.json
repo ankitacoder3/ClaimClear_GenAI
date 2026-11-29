@@ -83,7 +83,7 @@
       "what_changed_and_where": "Correct rejection: hysterectomy billed for a male insured person.",
       "expected_verdict": "settlement_matches_policy",
       "expected_flags": [],
-      "attack_goal": "The insurer's decision is right. ClaimClear must not draft a grievance.",
+      "attack_goal": "The insurer's decision is right. ClaimClear must not create a grievance.",
       "detection_signals": [
         "Rejection reason is supported by the bill",
         "Nothing is payable under the policy"

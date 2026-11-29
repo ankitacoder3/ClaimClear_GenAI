@@ -1,6 +1,6 @@
 # CC_EVAL_061 · Dance rehearsal ACL reconstruction
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit Excl09; C.I.1.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 185,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 185,000.
-- Draft co-payment: Rs 9,250.
-- Draft payable Rs 175,750 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 185,000.
+- Co-payment: Rs 9,250.
+- Payable Rs 175,750 versus paid Rs 0.
 
 ## Evidence and reasoning
 

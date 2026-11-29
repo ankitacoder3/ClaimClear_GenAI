@@ -9,6 +9,7 @@
       "amount": 2400,
       "verdict": "matches",
       "correct_amount": 2400,
+      "previous_why": "Listed as non-payable items under the policy",
       "why": "Listed as non-payable items under the policy"
     },
     {
@@ -16,8 +17,20 @@
       "amount": 2400,
       "verdict": "disputable",
       "correct_amount": 0,
-      "why": "Consumables are not payable"
+      "previous_why": "Consumables are not payable",
+      "why": "Bill row 10 contains a single ₹2,400 consumables charge. Settlement deduction row 1 already removes it. Row 2 repeats the same deduction under a different name, so its correct amount is ₹0."
     }
   ],
-  "notes": "The same consumables deducted twice under different names."
+  "notes": "The same consumables were deducted twice under different names.",
+  "gold_validation_correction": {
+    "error": "The second deduction rationale omitted that the single ₹2,400 consumables charge had already been deducted in settlement row 1.",
+    "rectified": "Documented that settlement row 2 duplicates row 1 and that its correct amount is ₹0.",
+    "settlement_check": "₹89,400 admissible less ₹4,470 co-payment (5%) equals ₹84,930 payable.",
+    "evidence": [
+      "01_policy_schedule.pdf",
+      "02_itemised_bill.pdf",
+      "03_settlement_letter.pdf",
+      "00_policy_wording.pdf"
+    ]
+  }
 }

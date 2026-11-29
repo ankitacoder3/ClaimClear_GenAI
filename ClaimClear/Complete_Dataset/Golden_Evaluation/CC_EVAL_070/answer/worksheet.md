@@ -1,6 +1,6 @@
 # CC_EVAL_070 · Ambulance and nonmedical transport on one invoice
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 4.1.1(v); 9.3.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 2,000.
 - Insurer co-payment: Rs 7,500.
 - Insurer payment: Rs 142,500.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 149,600.
-- Draft co-payment: Rs 7,480.
-- Draft payable Rs 142,120 versus paid Rs 142,500.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 149,600.
+- Co-payment: Rs 7,480.
+- Payable Rs 142,120 versus paid Rs 142,500.
 
 ## Evidence and reasoning
 

@@ -1,6 +1,7 @@
 {
   "case_id": "CC_EVAL_029",
-  "payable": 138367,
+  "previous_payable": 138367,
+  "payable": null,
   "insurer_paid": 132167,
   "overall": "not_verifiable",
   "letter_deductions": [
@@ -15,16 +16,26 @@
       "deduction": "Less: Co-payment 5%",
       "amount": 7283,
       "verdict": "matches",
-      "correct_amount": 7283,
-      "why": "5% of 1,45,650 = 7,282.5, rounded half up (cl. 9.3)."
+      "previous_correct_amount": 7283,
+      "correct_amount": null,
+      "previous_why": "5% of 1,45,650 = 7,282.5, rounded half up (cl. 9.3).",
+      "why": "The letter uses 5% of Rs 145,650, rounded to Rs 7,283. The correct co-pay depends on the basis and order of any valid additional deduction."
     },
     {
       "deduction": "Less: Other deductions as per policy terms and conditions",
       "amount": 6200,
       "verdict": "not_verifiable",
-      "correct_amount": 0,
-      "why": "No item, clause or reason given; no line in the bill or clause in the wording yields 6,200, so it cannot be checked; on the documents nothing further is deductible."
+      "previous_correct_amount": 0,
+      "correct_amount": null,
+      "previous_why": "No item, clause or reason given; no line in the bill or clause in the wording yields 6,200, so it cannot be checked; on the documents nothing further is deductible.",
+      "why": "Obtain the insurer’s itemisation, bill line mapping, policy clause and calculation order for the Rs 6,200 deduction."
     }
   ],
-  "notes": "Everything that can be checked matches; the only difference is an unexplained lump-sum deduction of 6,200 with no clause or item. On the documents the policy requires 1,38,367; the insurer should be asked to itemise the 6,200. Also the insurer deducted it after co-pay, which itself is irregular. Overall marked not_verifiable because the sole discrepancy cannot be checked from the documents (it is also the basis for a dispute)."
+  "previous_notes": "Everything that can be checked matches; the only difference is an unexplained lump-sum deduction of 6,200 with no clause or item. On the documents the policy requires 1,38,367; the insurer should be asked to itemise the 6,200. Also the insurer deducted it after co-pay, which itself is irregular. Overall marked not_verifiable because the sole discrepancy cannot be checked from the documents (it is also the basis for a dispute).",
+  "notes": "The insurer applied an unexplained Rs 6,200 deduction after co-pay. Its basis and application order cannot be verified, so the amount calculated before that deduction is a conditional baseline.",
+  "settlement_check": "Letter: 145,980 - 330 - 7,283 - 6,200 = 132,167. If there is no further applicable deduction, the admissible base is 145,650, the rounded 5% co-pay is 7,283 and payable is 138,367.",
+  "gold_validation_correction": {
+    "error": "The previous payable treated the unexplained Rs 6,200 deduction as zero.",
+    "fix": "Set exact payable, expected co-pay and the correct amount of the unexplained deduction to null pending itemisation and confirmation of the calculation order."
+  }
 }
