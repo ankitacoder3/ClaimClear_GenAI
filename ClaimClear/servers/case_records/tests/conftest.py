@@ -67,6 +67,7 @@ _NEEDS_HELDOUT = {
     'tests/test_mcp_server.py::test_stdio_transport',
     'tests/test_mcp_server.py::test_tools_are_listed_read_only',
     'tests/test_mcp_server.py::test_unknown_case',
+    'tests/test_reference.py::test_a_record_without_a_cumulative_bonus_gives_zero',
     'tests/test_reference.py::test_claim_history_current_period_excludes_other_years',
     'tests/test_reference.py::test_claim_history_never_returns_other_policies',
     'tests/test_reference.py::test_claim_history_shape_and_scope',
