@@ -235,3 +235,17 @@ def test_case_payload_command(dataset_dir):
     CaseIn.model_validate({"claim": letter["claim"], "policy": policy_payload(load_case("SET-01", dataset_dir).policy)})
     LetterIn.model_validate(letter["letter"])
     assert set(case_payload_for("GEN-02")) == {"claim"}          # a bill has no letter
+
+
+def test_case_payload_prints_utf8_through_a_pipe():
+    """--case-payload prints ₹; piped on Windows stdout defaults to cp1252, which can't encode it (the live tests
+    crashed on it). PYTHONIOENCODING=cp1252 reproduces that on any OS: the command must still write UTF-8."""
+    import os
+    import subprocess
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+    env.pop("PYTHONUTF8", None)
+    out = subprocess.run([sys.executable, "-m", "mcp_server", "--case-payload", "SET-01"], cwd=ENGINE_DIR, env=env,
+                         capture_output=True, check=True)
+    text = out.stdout.decode("utf-8")
+    assert "₹" in text
+    assert json.loads(text)["claim"]["claim_id"]

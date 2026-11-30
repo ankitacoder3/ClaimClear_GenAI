@@ -315,7 +315,9 @@ def reproduce_row(
             # Annexure A pays these items in some cases only (ECG electrodes: a set every second day in ICU, ...).
             # The bill can't show whether this was such a case, so the deduction is neither confirmed nor disputed.
             names = ", ".join(f"'{v.description}'" for v in conditional)
-            q = Question(f"Q-ITEM-{row.row_id}",
+            # Q-ITEMS-: a question for the insurer (signals.INSURER_QUESTIONS), never put to the user, who can't
+            # know why the insurer refused the item.
+            q = Question(f"Q-ITEMS-{row.row_id}",
                          f"Annexure A pays {names} only in some cases. Ask the insurer why none of it was payable here.",
                          "The policy's list pays this item in some cases, and the bill doesn't show which applies.",
                          tuple(v.line_id for v in conditional))

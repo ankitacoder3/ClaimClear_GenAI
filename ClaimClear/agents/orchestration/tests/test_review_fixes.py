@@ -94,7 +94,7 @@ def test_non_retryable_error_is_not_retried_and_retries_are_bounded():
 
 def test_rewriter_output_is_what_the_user_reads_and_is_checked():
     async def plain(text, language):
-        return "In short: " + text.replace("Checked against your policy", "Going by your policy")
+        return "In short: " + text.replace("Based on your policy wording", "Going by your policy")   # explainer.py's summary
     c = Case("SET-01", rewriter=plain, language="en")
     state = run(c.start())
     assert state["explanation"].startswith("In short: ") and "Going by your policy" in state["explanation"]

@@ -249,4 +249,5 @@ def test_a_deducted_conditionally_payable_item_is_not_verifiable_not_disputed():
     c = claim([line("L01", "Surgeon fee", 20000), line("L02", "ECG electrodes", 600)])
     lt = letter([row("R1", "ECG electrodes - List I (not payable)", 600)], claimed=20600, paid=20000)
     r = reproduce_letter_row(lt, c, policy(si=500000), default_rules(), [], row_id="R1")
-    assert r.verdict == Verdict.NOT_VERIFIABLE and r.questions[0].question_id == "Q-ITEM-R1"
+    # an insurer question (Q-ITEMS-), so the agents never pause to ask the policyholder
+    assert r.verdict == Verdict.NOT_VERIFIABLE and r.questions[0].question_id == "Q-ITEMS-R1"

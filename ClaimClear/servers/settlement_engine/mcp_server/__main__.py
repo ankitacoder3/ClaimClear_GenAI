@@ -65,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="dev only: print a dataset case (e.g. SET-01) as claim/letter tool arguments and exit")
     args = parser.parse_args(argv)
 
+    if (args.case_payload or args.dump_schemas) and hasattr(sys.stdout, "reconfigure"):
+        # The payload prints ₹ (ensure_ascii=False). Piped on Windows, stdout would be cp1252 and crash on it;
+        # callers read it as UTF-8 (the live tests use encoding="utf-8"), so write UTF-8 everywhere.
+        sys.stdout.reconfigure(encoding="utf-8")
+
     if args.case_payload:
         json.dump(case_payload_for(args.case_payload), sys.stdout, indent=2, ensure_ascii=False)
         sys.stdout.write("\n")
