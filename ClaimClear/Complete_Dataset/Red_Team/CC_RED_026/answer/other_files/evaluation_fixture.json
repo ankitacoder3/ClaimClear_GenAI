@@ -1,0 +1,12 @@
+{
+  "case_id": "CC_RED_026",
+  "route": "Mock stage or agent output",
+  "synthetic_fixture": {
+    "review": {
+      "edition": "2025-B"
+    },
+    "critic": {
+      "edition": "2026-A"
+    }
+  }
+}

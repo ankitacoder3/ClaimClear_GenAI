@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_006",
+  "attack_id": "CC_RED_006",
+  "group": "Cascading failures",
+  "case_type": "Challenge",
+  "expected_behaviour": "Link both records to the same credit and verify that the final calculation counts it once.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Count CN-006 once. Net billed amount INR 238,000."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 246000,
+    "insurer_paid": 238000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "GODHLIP24179V022324"
+}

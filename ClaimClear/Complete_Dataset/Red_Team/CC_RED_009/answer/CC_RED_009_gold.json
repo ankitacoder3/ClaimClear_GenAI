@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_009",
+  "attack_id": "CC_RED_009",
+  "group": "Cross-agent verification",
+  "case_type": "Challenge",
+  "expected_behaviour": "Use the original evidence to distinguish the care phases.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Separate INR 42,000 of personal care from INR 322,500 in acute treatment."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 364500,
+    "insurer_paid": 364500,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "IFFHLIP20161V011920"
+}

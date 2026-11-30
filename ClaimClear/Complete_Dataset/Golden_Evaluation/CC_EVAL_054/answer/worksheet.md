@@ -1,6 +1,6 @@
 # CC_EVAL_054 · Lung cancer immunotherapy
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit C.I.6(E); C.I.1.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 230,000.
 - Insurer co-payment: Rs 12,500.
 - Insurer payment: Rs 237,500.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 390,000.
-- Draft co-payment: Rs 19,500.
-- Draft payable Rs 370,500 versus paid Rs 237,500.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 390,000.
+- Co-payment: Rs 19,500.
+- Payable Rs 370,500 versus paid Rs 237,500.
 
 ## Evidence and reasoning
 

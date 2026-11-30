@@ -1,6 +1,6 @@
 # CC_EVAL_069 · Hospital admission during an installment grace period
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 10.17(ii); 9.3.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 134,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 134,000.
-- Draft co-payment: Rs 6,700.
-- Draft payable Rs 127,300 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 134,000.
+- Co-payment: Rs 6,700.
+- Payable Rs 127,300 versus paid Rs 0.
 
 ## Evidence and reasoning
 

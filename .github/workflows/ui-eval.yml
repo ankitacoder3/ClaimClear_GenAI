@@ -1,6 +1,6 @@
 # Gate C: the smoke3 bundle (RT-N-004, RT-A01, RT-B01) through the chat's real path, graded by the LLM judge
 # (about $0.10 a run, OPENROUTER_API_KEY). At most once per 2-hour window, and only for an untested commit:
-#   push to main       runs unless C already ran in the current 2-hour window (UTC 00-02, 02-04, ...)
+#   push to MAIN       runs unless C already ran in the current 2-hour window (UTC 00-02, 02-04, ...)
 #   every 2 hours      runs if nothing ran in this window and the latest commit is untested (a push skipped earlier)
 #   Run workflow       always runs
 # The decision and its reason are in the run's summary (tests/ui_eval_decide.py).
@@ -8,7 +8,7 @@ name: UI eval (gate C)
 
 on:
   push:
-    branches: [main]
+    branches: [MAIN]           # the default branch (renamed from main on 30 Nov)
   schedule:
     - cron: "5 */2 * * *"
   workflow_dispatch:

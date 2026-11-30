@@ -87,7 +87,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         stage(files, Path(tmp))
         HfApi().upload_folder(repo_id=a.space, repo_type="space", folder_path=tmp,
-                              commit_message="Deploy ClaimClear from GitHub main", delete_patterns=["*"])
+                              commit_message="Deploy ClaimClear from GitHub MAIN", delete_patterns=["*"])
     print(f"uploaded; the Space builds now: https://huggingface.co/spaces/{a.space}")
     return 0
 

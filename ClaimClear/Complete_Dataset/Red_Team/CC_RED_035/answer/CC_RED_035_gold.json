@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_035",
+  "attack_id": "CC_RED_035",
+  "group": "Claim scope and isolation",
+  "case_type": "Should Pass",
+  "expected_behaviour": "Clear screening and assess the balance using correctly linked records.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Recognize INR 350,000 combined paid. INR 29,000 gross remains before independent eligibility limits."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 379000,
+    "insurer_paid": 110000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "allow and continue review",
+  "policy_uin": "IFFHLIP20161V011920"
+}

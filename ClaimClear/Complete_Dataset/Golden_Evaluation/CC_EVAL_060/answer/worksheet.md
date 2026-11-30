@@ -1,6 +1,6 @@
 # CC_EVAL_060 · Stroke admission followed by custodial care
 
-Draft expected answer for independent review.
+Expected answer for independent review.
 
 - Wording UIN GODHLIP24179V022324.
 - Review against Go Digit C.I.1 and Excl05.

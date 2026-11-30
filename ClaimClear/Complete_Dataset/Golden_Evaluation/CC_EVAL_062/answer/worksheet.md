@@ -1,6 +1,6 @@
 # CC_EVAL_062 · Badminton Achilles tendon repair
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: IFFCO-Tokio, IFFHLIP20161V011920.
 - Review against: IFFCO-Tokio 4.1; applicable network tariff excerpt.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 80,000.
 - Insurer co-payment: Rs 3,750.
 - Insurer payment: Rs 71,250.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 155,000.
-- Draft co-payment: Rs 7,750.
-- Draft payable Rs 147,250 versus paid Rs 71,250.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 155,000.
+- Co-payment: Rs 7,750.
+- Payable Rs 147,250 versus paid Rs 71,250.
 
 ## Evidence and reasoning
 

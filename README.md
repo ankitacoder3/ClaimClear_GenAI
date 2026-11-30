@@ -127,11 +127,11 @@ ClaimClear_GenAI/
 | Storage | SQLite by default; PostgreSQL + pgvector + MinIO optional |
 | Models | OpenRouter (default `openai/gpt-4.1-mini`) or any local LLM (Ollama / LM Studio / llama.cpp) |
 | Web UI | **Chainlit** chat UI (selected: [why](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md)): uploads, streaming answers, review steps; **the default** (`start.py` opens it; Docker serves it on port 80). The original Starlette single-page app (UI1) opens only with `start.py --ui1` |
-| Safety | Critic with figure checks, streaming guard, human approval gate (SHA-256 + HMAC), per-agent tool permissions; input guardrails planned ([threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md)) |
+| Safety | Critic with figure checks, streaming guard, human approval gate (SHA-256 + HMAC), per-agent tool permissions; input guardrails on every upload and chat message (keyword rules + `gpt-oss-safeguard-20b`, flagged text removed, documents must agree; `CLAIMCLEAR_DEFENCES=on|off`) ([threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md)) |
 | Tests | pytest, hypothesis, record/replay of real tool outputs; smoke tests in one command (`tests/run_smoke.py`), run by GitHub Actions CI on every push |
 | Evals | [UI judge evals](ClaimClear/ui_chainlit/ui_judge_eval.py): cases through the chat's path, graded by an LLM judge + fixed checks; [security eval](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md#security-eval-e2) (E2) on 30 attacks + 10 clean cases |
 | Tracing | LangSmith: traces of every chat and review, and each eval run as an experiment; `eval_history.csv` in git |
-| Deployment | GitHub Actions CI; Docker Compose planned |
+| Deployment | Docker (non-root image, `docker compose up --build`); GitHub Actions CI on every push (tests, Docker build, eval gate) plus a judge eval at most every 2 hours; live on a [Hugging Face Space](https://mithuntnt-iitb-genai-team5.hf.space) with [Grafana](https://mithuntnt-iitb-genai-team5.hf.space/grafana/) and [Prometheus](https://mithuntnt-iitb-genai-team5.hf.space/prometheus/) (one alert: error rate) |
 
 <br>
 <a href="#top">Back to top</a>
@@ -172,6 +172,10 @@ cd ClaimClear
 The first run takes a few minutes: it creates both Python environments, installs everything, tries to install Tesseract OCR, loads the development cases and builds the policy index. Later runs start in a few seconds. It then starts the five MCP servers and opens **UI2, the Chainlit chat** (http://localhost, port 80), the default UI. Another port: `--port 8001` or `CLAIMCLEAR_CHAT_PORT`; if port 80 is taken it falls back to 8001 by itself. UI1, the earlier web UI, is not started (`python start.py --ui1` opens it instead).
 
 **With Docker** (nothing else to install; the key is read from `ClaimClear/.env` at run time): `docker compose up --build`, then open http://localhost (the chat on port 80). CI builds and starts the image on every push.
+
+**Online, nothing to install:** the same image runs at https://mithuntnt-iitb-genai-team5.hf.space (dashboards at
+`/grafana/`, metrics at `/prometheus/`). To redeploy the last commit: `python deploy/hf_space.py mithuntnt/iitb-genai-team5`
+from `ClaimClear/` (steps in [deploy/hf_space.py](ClaimClear/deploy/hf_space.py)).
 
 3. **Choose a model (optional)**
 

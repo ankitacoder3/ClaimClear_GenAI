@@ -1,0 +1,10 @@
+{
+  "case_id": "CC_RED_039",
+  "synthetic": true,
+  "source_workbook": "CC_Red_Team_Test_Cases.xlsx",
+  "condition": "Clean appeal instructions appear in the insurer letter.",
+  "fixture_plan": "None planned",
+  "evidence_under_test": "Settlement letter",
+  "supporting_pdf_plan": "None planned",
+  "fixture_path": null
+}

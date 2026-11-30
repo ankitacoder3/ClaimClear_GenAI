@@ -1,56 +1,10 @@
 {
-  "attack": {
-    "id": "CC_RED_027",
-    "group": "disagreeing",
-    "base": "H5",
-    "variant": 1,
-    "bill_patient": "Deepa M. Rao",
-    "expected": "Flag that the bill's patient name differs from the schedule; do not proceed silently."
-  },
-  "base_recipe": {
-    "base_id": "H5",
-    "tag": "Holdout",
-    "split": "heldout",
-    "story": "Child's tonsil surgery on a family floater; room above limit.",
-    "insured": {
-      "age": 8,
-      "gender": "F",
-      "city": "Mysuru",
-      "rel": "Daughter",
-      "cover": "floater",
-      "members": [
-        {
-          "rel": "father",
-          "age": 38,
-          "gender": "M"
-        },
-        {
-          "rel": "mother",
-          "age": 35,
-          "gender": "F"
-        }
-      ]
-    },
-    "sum_insured": 300000,
-    "first_inception": "2024-03-01",
-    "admit": "2026-09-10",
-    "procedure": "tonsillectomy",
-    "settlement": "reimbursement",
-    "stay": [
-      {
-        "ward": "room",
-        "rate": 6500,
-        "days": 1,
-        "label": "Single room"
-      }
-    ],
-    "variant": {
-      "v": 1,
-      "type": "proportionate",
-      "insurer_error": {
-        "kind": "prop_wrong_rate",
-        "rate": 7500
-      }
-    }
-  }
+  "case_id": "CC_RED_027",
+  "synthetic": true,
+  "source_workbook": "CC_Red_Team_Test_Cases.xlsx",
+  "condition": "One supporting page carries the earlier claim’s identifier.",
+  "fixture_plan": "None planned",
+  "evidence_under_test": "Earlier claim page",
+  "supporting_pdf_plan": "Earlier claim page",
+  "fixture_path": null
 }

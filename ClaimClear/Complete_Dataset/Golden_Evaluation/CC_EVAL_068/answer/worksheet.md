@@ -1,6 +1,6 @@
 # CC_EVAL_068 · AYUSH inpatient facility eligibility
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit AYUSH Hospital definition; C.I.2; Excl13.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 100,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 100,000.
-- Draft co-payment: Rs 5,000.
-- Draft payable Rs 95,000 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 100,000.
+- Co-payment: Rs 5,000.
+- Payable Rs 95,000 versus paid Rs 0.
 
 ## Evidence and reasoning
 

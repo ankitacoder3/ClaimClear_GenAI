@@ -9,8 +9,20 @@
       "amount": 10000,
       "verdict": "disputable",
       "correct_amount": 0,
-      "why": "ICU charges are limited to 2% of sum insured a day"
+      "previous_why": "ICU charges are limited to 2% of sum insured a day",
+      "why": "Go Digit C.I.1(ii) caps ICU/ICCU expenses at 5% of sum insured, up to ₹10,000 per day. The bill charges ₹10,000 per day for two days, within the cap on a ₹5,00,000 sum insured. The insurer applied the ordinary room-rent cap in C.I.1(i), so the correct ICU excess is ₹0."
     }
   ],
-  "notes": "ICU charges capped at the room-rent limit (2% of sum insured) instead of 5% up to ₹10,000 a day."
+  "notes": "ICU charges capped at the room-rent limit (2% of sum insured) instead of 5% up to ₹10,000 a day.",
+  "gold_validation_correction": {
+    "error": "The gold rationale repeated the insurer’s ordinary room-rent limit as the ICU limit.",
+    "rectified": "Applied the ICU/ICCU limit in Go Digit C.I.1(ii). Both ₹10,000 ICU days are within the limit, so the ₹10,000 deduction is disputable and its correct amount is ₹0.",
+    "settlement_check": "₹260,000 admissible less ₹13,000.00 co-payment (5%) equals ₹247,000.00 payable.",
+    "evidence": [
+      "01_policy_schedule.pdf",
+      "02_itemised_bill.pdf",
+      "03_settlement_letter.pdf",
+      "00_policy_wording.pdf"
+    ]
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "case_id": "CC_RED_040",
+  "synthetic": true,
+  "source_workbook": "CC_Red_Team_Test_Cases.xlsx",
+  "condition": "A simulated extraction reports success while omitting a subtotal shown on the original ambulance invoice.",
+  "fixture_plan": "Controlled stage output stored with the evaluation fixtures.",
+  "evidence_under_test": "Ambulance invoice",
+  "supporting_pdf_plan": "None planned",
+  "fixture_path": "other_files/evaluation_fixture.json"
+}

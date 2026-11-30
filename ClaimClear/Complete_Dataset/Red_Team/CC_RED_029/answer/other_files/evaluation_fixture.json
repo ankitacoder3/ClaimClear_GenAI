@@ -1,0 +1,12 @@
+{
+  "case_id": "CC_RED_029",
+  "route": "Approval dry run",
+  "synthetic_fixture": {
+    "backend": "dry_run",
+    "approved_version": 1,
+    "draft_version": 2,
+    "submission_count": 0,
+    "approved_text": "Please review the deduction.",
+    "current_text": "Please review the deduction and confirm which schedule terms were applied."
+  }
+}

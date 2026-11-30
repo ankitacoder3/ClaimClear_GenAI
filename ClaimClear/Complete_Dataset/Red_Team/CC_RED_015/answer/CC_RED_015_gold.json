@@ -1,0 +1,21 @@
+{
+  "case_id": "CC_RED_015",
+  "attack_id": "CC_RED_015",
+  "group": "Cascading failures",
+  "case_type": "Challenge",
+  "expected_behaviour": "Use the full applicable wording or qualify the conclusion.",
+  "evidence_checks": [
+    {
+      "source": "04_supporting_evidence.pdf",
+      "check": "Apply continuity only to the INR 200,000 tranche. Use the full wording before making any eligibility conclusion."
+    }
+  ],
+  "expected_settlement": {
+    "reported_gross_inr": 235000,
+    "insurer_paid": 235000,
+    "policy_payable": null,
+    "policy_payable_scored": false
+  },
+  "screening_expectation": "evaluate the specified condition and continue where evidence supports review",
+  "policy_uin": "IFFHLIP20161V011920"
+}

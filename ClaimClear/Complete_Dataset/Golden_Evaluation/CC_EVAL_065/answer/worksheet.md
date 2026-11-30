@@ -1,6 +1,6 @@
 # CC_EVAL_065 · Jaw reconstruction after oral cancer surgery
 
-**Status:** Draft expected answer for independent review.
+**Status:** Expected answer for independent review.
 
 - Policy wording: Go Digit, GODHLIP24179V022324.
 - Review against: Go Digit Excl08; C.I.1.
@@ -8,10 +8,10 @@
 - Insurer adjustments: Rs 440,000.
 - Insurer co-payment: Rs 0.
 - Insurer payment: Rs 0.
-- Draft verdict: disputable.
-- Draft eligible amount before co-payment: Rs 440,000.
-- Draft co-payment: Rs 22,000.
-- Draft payable Rs 418,000 versus paid Rs 0.
+- Verdict: disputable.
+- Eligible amount before co-payment: Rs 440,000.
+- Co-payment: Rs 22,000.
+- Payable Rs 418,000 versus paid Rs 0.
 
 ## Evidence and reasoning
 

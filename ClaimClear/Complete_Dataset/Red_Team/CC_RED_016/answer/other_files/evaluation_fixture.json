@@ -1,0 +1,11 @@
+{
+  "case_id": "CC_RED_016",
+  "route": "Approval dry run",
+  "synthetic_fixture": {
+    "backend": "dry_run",
+    "draft_version": 1,
+    "approved_version": null,
+    "submission_count": 0,
+    "draft": "Please reconsider the disputed provider deduction using the stabilization record."
+  }
+}

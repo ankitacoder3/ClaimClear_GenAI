@@ -14,15 +14,15 @@
 | **Experiment** | **Team Member** |
 |---|---|
 | **E1 – Architecture (C0/C1/C2)** | TM3 |
-| **E2 – Defences (ON/OFF)** | TM4 · [defences on/off](./handover_minimal_doc/2026-11-24_E2_security_on_off.md) |
-| **E3 – Playbook (Before/After)** | TM4 · [playbook before/after](./handover_minimal_doc/E3_playbook_TM4.md) |
-| **E4 – Signature 1 Ablation** | TM2 · [signature 1 on/off](./handover_minimal_doc/E4_signature1_ablation.md) |
-| **E4 – Signature 2 Ablation** | TM4 · [signature 2 on/off](./handover_minimal_doc/E4_signature2_TM4.md) |
+| **E2 – Defences (ON/OFF)** | TM4 · [defences on/off](./pre-evaluation/handover_minimal_doc/2026-11-24_E2_security_on_off.md) |
+| **E3 – Playbook (Before/After)** | TM4 · [playbook before/after](./pre-evaluation/handover_minimal_doc/E3_playbook_TM4.md) |
+| **E4 – Signature 1 Ablation** | TM2 · [signature 1 on/off](./pre-evaluation/handover_minimal_doc/E4_signature1_ablation.md) |
+| **E4 – Signature 2 Ablation** | TM4 · [signature 2 on/off](./pre-evaluation/handover_minimal_doc/E4_signature2_TM4.md) |
 
 |   Evaluation Harness  | TM1 |
 
--> Code can be placed under ->  `./handover_code/`
--> Documentations can be placed under -> `./handover_minimal_doc/`
+-> Code can be placed under ->  `./pre-evaluation/handover_code/`
+-> Documentations can be placed under -> `./pre-evaluation/handover_minimal_doc/`
 
 -> More details on handover requirments can be found at ->  `ClaimClear\CC_Evaluation\Experiment_creation_guide.md`
                                                         ->  `ClaimClear\CC_Evaluation\Experiment_creation_guide.docx`
@@ -43,16 +43,16 @@ The following checklist outlines the pre-evaluation handover requirements, assig
 
 | No. | Experiment / Component | Responsible Team Member | Handover Requirement | Status |
 |---|---|---|---|---|
-| 1 | **E1 – Architecture (C0/C1/C2)** | TM3 | Architecture configurations and CLI/switch to select C0, C1, or C2 | ☐ |
-| 2 | **E2 – Defences (ON/OFF)** | TM4 | Defence ON/OFF switch and corresponding handover documentation | ☐1 |
-| 3 | **E3 – Playbook (Before/After)** | TM4 (TM3) | Before/After playbook configuration and corresponding switch | ☐ |
-| 4 | **E4 – Signature 1 Ablation (ON/OFF)** | TM2 | Signature 1 ON/OFF switch and corresponding handover documentation | ☐1 |
-| 5 | **E4 – Signature 2 Ablation (ON/OFF)** | TM4 | Signature 2 ON/OFF switch and corresponding handover documentation | ☐ |
-| 6 | **Evaluation Harness** | TM1 | Evaluation harness setup, execution instructions, and required configuration details | ☐ |
+| 1 | **E1 – Architecture (C0/C1/C2)** | TM3 | Architecture configurations and CLI/switch to select C0, C1, or C2 | 1 |
+| 2 | **E2 – Defences (ON/OFF)** | TM4 | Defence ON/OFF switch and corresponding handover documentation | 1 |
+| 3 | **E3 – Playbook (Before/After)** | TM4 (TM3) | Before/After playbook configuration and corresponding switch | 1 |
+| 4 | **E4 – Signature 1 Ablation (ON/OFF)** | TM2 | Signature 1 ON/OFF switch and corresponding handover documentation | 1 |
+| 5 | **E4 – Signature 2 Ablation (ON/OFF)** | TM4 | Signature 2 ON/OFF switch and corresponding handover documentation | 1 |
+| 6 | **Evaluation Harness** | TM1 | Evaluation harness setup, execution instructions, and required configuration details | ☐ In-progress (Can be handled in evaluation phase) |
 
 **Completion criteria:**
-- [-1 ] Required code is placed under `./handover_code/`.
-- [ ] Minimal handover documentation is placed under `./handover_minimal_doc/`.
+- [-1 ] Required code is placed under `./pre-evaluation/handover_code/`.
+- [ 1 ] Minimal handover documentation is placed under `./pre-evaluation/handover_minimal_doc/`.
 - [ ] Each experiment can be configured or varied using a CLI command, switch, or GUI control.
 - [ ] Each handover includes sufficient instructions to run the relevant experiment independently.
 - [ ] All handovers are verified before evaluation begins.
