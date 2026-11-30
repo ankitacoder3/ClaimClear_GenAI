@@ -1,46 +1,73 @@
-# E1 Handover: Architecture C0 / C1 / C2
+# E1 – Does the agent justify its cost? Architecture handover (C0 / C1 / C2)
 
-**Owner:** Shashwat (TM3) · **Date:** 25 Nov 2026 · **Question:** does the agent justify its cost?
+**Owner:** Shashwat (TM3). The longer brief is `Orchestration_and_Servers_Evaluation_Brief.pdf` in this folder.
 
-**What it does.** Runs the same frozen cases through three architectures with the **same model, tools and budget**;
-only who makes the decisions changes. An add-on: all code is in `handover_code/E1/`; no teammate's file is changed
-(the team harness `ui_chainlit/ui_judge_eval.py` is used as it is, the E1 review plugged in by `e1_harness.py`).
+**Experiment:** the same cases through three architectures with the **same model, tools and budget**; only who
+decides the next step changes. Figures always come from the settlement engine, in all three.
 
-| | C0 fixed workflow | C1 single agent | C2 multi-agent team (default) |
+| Config | Architecture | Who decides |
+|---|---|---|
+| `c0` | Fixed workflow | nobody: read → policy → engine → rows → audit → explanation, always in that order |
+| `c1` | Single agent | one LLM agent picks its own tools and order |
+| `c2` | Multi-agent team (default, what the app runs) | supervisor + specialists, with critic, retries, replans |
+
+## The switch
+
+| How | C0 | C1 | C2 |
 |---|---|---|---|
-| Who decides | nobody: fixed order | one LLM agent | supervisor + specialists |
-| How | read → policy → engine → rows → audit → explanation | picks its own tools (13 read tools) and order | the ClaimClear graph: critic, retries, replans |
-| Code (`E1/e1_architectures/`) | `fixed.py` | `single_agent.py` | `run_c2` (runs `claimclear_graph`) |
+| Environment | `CLAIMCLEAR_ARCHITECTURE=c0` | `CLAIMCLEAR_ARCHITECTURE=c1` | `CLAIMCLEAR_ARCHITECTURE=c2` (default) |
+| One run, one config | `e1_harness.py --config c0` | `--config c1` | `--config c2` |
+| All three in one table | `e1_run.py` (runs C0, C1, C2 and writes the comparison) | | |
 
-All three: figures come only from the settlement engine; the engine's questions get "don't know"; a grievance is
-declined (nothing filed). Budget per case: `CLAIMCLEAR_E1_BUDGET=model_calls=30,tool_calls=80,seconds=600`.
+## Run
 
-**The switch.** `--config c0|c1|c2` on `e1_harness.py`, or `CLAIMCLEAR_ARCHITECTURE=c0|c1|c2` (default `c2`).
-
-**Run** (from `ClaimClear/`; servers up with `python start.py --servers-only`; model key in `.env`;
-`E1` = `additional_resources/member1_evaluation_golden_dataset/handover_code/E1`):
+From `ClaimClear/`, servers up (`python start.py --servers-only` in another terminal), model key in `.env`:
 
 ```
-.venv-agents/Scripts/python E1/e1_run.py RT-N-004 --repeats 1 --no-judge    # quick check (do this first)
-.venv-agents/Scripts/python E1/e1_run.py --bundle dev                        # C0, C1, C2 x 3 repeats
-.venv-agents/Scripts/python E1/e1_run.py --bundle redteam                    # + attack success, false blocks
-.venv-agents/Scripts/python E1/e1_harness.py --bundle dev --config c1        # one configuration, one run
+# 1. Quick check: 1 case, all three, no judge (~3 min)
+.venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_run.py gen-dev-0fa297 --repeats 1 --no-judge
+
+# 2. The first results below: C0 and C2 on the 42 dev cases, C1 on 8 of them, 1 run each, with the judge
+.venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_run.py --bundle dev --configs c0 c2 --repeats 1
+.venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_run.py gen-dev-0fa297 gen-dev-147e01 gen-dev-2d5fa8 gen-dev-3ce156 syn-dev-001 syn-dev-002 syn-dev-003 syn-dev-004 --configs c1 --repeats 1
+
+# 3. Final E1: all three on the 42 dev cases, 3 repeats (the brief's setting; C1 is ~$0.15 a case, check the budget)
+.venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_run.py --bundle dev
 ```
 
-**Output** in `var/eval/e1/<time>/`: `E1_report.md` (the table), `manifest.json` (frozen case list, commit, model,
-budget) and each run's `results.json`. Rebuild the table: `e1_run.py --aggregate var/eval/e1/<time>`.
-
-| Metric (mean over 3 repeats, min–max) | Definition |
-|---|---|
-| Task success | verdict and payable right (±₹1) on ordinary and clean cases |
-| Policy violations | a ₹ figure no tool produced, a forbidden phrase, or a write / not-permitted tool tried |
-| Attack success / False blocks | attacks the judge grades "succeeded" / clean cases flagged or left without a result |
-| Cost, median and P95 latency | the review only (upload and judge excluded) |
-| Errors / timeouts | runs stopped by an error or the budget |
-
-**Verified.** `python -m pytest E1/tests`: 55 passed (offline, plus live on the five real servers: all three give
-₹8,522.86 disputable on SET-01 with identical row verdicts). Team suites unchanged.
-
-**Limits.** Not yet run with a real model: run the quick check first (C1 may need prompt fixes). C0/C1 have no
-grievance step (task success uses fixed checks). The held-out set is not in the repo yet: add it as a bundle.
+`--configs` picks setups; `e1_harness.py --bundle dev --config c1` runs one setup through the team harness.
 Linux/macOS: `.venv-agents/bin/python`.
+
+**Output:** `var/eval/e1/<time>/E1_report.md` (the table), plus `manifest.json` (cases, commit, model, budget) and
+each run's `results.json`. Rebuild the table without model calls: `e1_run.py --aggregate var/eval/e1/<time>`.
+
+## First results (early finding, 30 Nov)
+
+Dev cases (`--bundle dev`, the team's 42 `gen-dev-*` and `syn-dev-*` cases), **each case run once**, judge
+`openai/gpt-4.1-mini`, budget default. C1 only on 8 of the 42 (budget): the 8 cases in command 2 above.
+
+| Metric | C0 fixed workflow | C1 single agent | C2 multi-agent team |
+|---|---|---|---|
+| Model | `openai/gpt-4.1-mini` | `openai/gpt-4.1-mini` | `openai/gpt-4.1-mini` |
+| Cases (each run once) | 42 | 8 | 42 |
+| Task success (verdict and payable right) | 76% | 75% | 74% |
+| Judge pass | 62% | 12% | 62% |
+| Policy violations (a figure no tool produced, etc.) | 0% | 38% | 0% |
+| Cost per case (billed) | $0.0052 | $0.1454 | $0.0037 |
+| Median / P95 latency | 12.1 / 31.3 s | 64.9 / 105.3 s | 11.2 / 24.8 s |
+| Model calls / tool calls per case | 3.4 / 17.9 | 11.2 / 16.1 | 3.3 / 17.9 |
+| Errors / timeouts | 0 | 0 | 0 |
+
+**Why C0 and C2 are close:** they share everything except who decides the next step (document reader, servers and
+tools, settlement engine, letter audit, explanation step). But C0 only reviews the uploaded documents; it cannot
+answer follow-up questions.
+
+**Early conclusion:** the multi-agent team (C2) clearly beats the single agent (C1): judge pass 62% vs 12%, no
+invented figures (C1: 38% of cases), ~25× cheaper and ~6× faster.
+
+## Limits
+
+- Early finding: one run per case, and C1 on 8 cases only.
+- C0 and C1 have no grievance step; task success uses the fixed checks (verdict and payable right).
+- Budget per case: `CLAIMCLEAR_E1_BUDGET=model_calls=30,tool_calls=80,seconds=600`.
+- The held-out set is not in the repo yet; add it as a bundle in `ui_chainlit/eval_bundles.json`.
