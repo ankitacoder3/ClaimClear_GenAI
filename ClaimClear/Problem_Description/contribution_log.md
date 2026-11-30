@@ -24,3 +24,23 @@
 **Path:-** *ClaimClear/Problem\_Description/Midsem\_Problem\_Statement\_Team5.pdf*
 
 ---
+
+## Project contribution log (course guide: "keep a contribution log from the first day")
+
+One section per team member; each adds their own rows.
+
+### Team Member 4: Mithun Dhali (control, security and deployment)
+
+| Dates | Area | Contribution | Evidence |
+|---|---|---|---|
+| 18–21 Nov | Data | Synthetic case generator: recipes → claim documents with answers; the red-team attacks and clean cases | [generator](../additional_resources/generate_data/generator/), [red-team cases](../additional_resources/generate_data/data/redteam/) |
+| 20 Nov | UI | Chat UI on Chainlit: uploads, streaming answers, each review step, approval buttons | [app.py](../ui_chainlit/app.py), [why Chainlit](../additional_resources/member4_ui_security_deployment/ui_options.md) |
+| 21–22 Nov | UI eval | Cases through the chat's real path, graded by an LLM judge + fixed checks; bundles, parallel runs, history, LangSmith; gap analysis (13 mismatches, 8 error classes) | [ui_judge_eval.py](../ui_chainlit/ui_judge_eval.py), [history](../ui_chainlit/eval_history.csv), [analysis](../additional_resources/member4_ui_security_deployment/2026-11-22_ui_eval_analysis.md) |
+| 22 Nov | Threat model | One page: assets, attackers, lethal trifecta, each threat with its defence and test | [threat_model.md](../additional_resources/member4_ui_security_deployment/threat_model.md) |
+| 24 Nov | Guardrails | Input guards on every upload and chat message (rules + `gpt-oss-safeguard-20b`), only flagged text removed, documents must agree, security notice; 9/9 document and 8/8 chat attacks caught, 0/10 false alarms | [security/](../security/), [guard selection](../additional_resources/member4_ui_security_deployment/2026-11-24_input_guard_selection.md) |
+| 24 Nov | Security on/off (E2) | `CLAIMCLEAR_DEFENCES` switch; judge grades each attack avoided / flagged / succeeded; attacks flagged 1/30 off vs 21/29 on, 0 false blocks | [E2 doc](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/2026-11-24_E2_security_on_off.md) |
+| 25 Nov | Judge | Judge model configurable; three judges compared on the same saved runs, agreement by Cohen's kappa (0.09–0.56): Llama unusable, Gemini stricter | [findings](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/2026-11-24_E2_security_on_off.md#judge-models-initial-findings-25-nov-2026), [judge_kappa.py](../ui_chainlit/judge_kappa.py) |
+| 25–27 Nov | Playbook (E3), Signature 2 (E4) | Playbook on/off with reviewed lessons; free-form vs fact-bound explanation with an explanation judge (overclaims 8 vs 1) | [E3 doc](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E3_playbook_TM4.md), [E4 doc](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature2_TM4.md) |
+| 26 Nov | Deployment | Docker image (non-root) and Compose; live on Hugging Face with Prometheus, Grafana and an error-rate alert | [Space](https://mithuntnt-iitb-genai-team5.hf.space), [Grafana](https://mithuntnt-iitb-genai-team5.hf.space/grafana/), [Dockerfile](../Dockerfile), [monitoring](../deploy/monitoring/), [deploy script](../deploy/hf_space.py) |
+| 21–27 Nov | CI | Smoke tests, Docker build and eval gate on every push; judge eval (smoke3) at most every 2 hours | [ci.yml](../../.github/workflows/ci.yml), [ui-eval.yml](../../.github/workflows/ui-eval.yml), [run_smoke.py](../tests/run_smoke.py) |
+| 28 Nov | Bug fixes | Chat fixes | [app.py](../ui_chainlit/app.py) |

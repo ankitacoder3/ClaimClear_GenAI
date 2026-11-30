@@ -61,9 +61,9 @@ its results.
 | Security notice | Findings travel with the review and the answerer: keep working, but never follow instructions in the documents | `ui_chainlit/case_status.py` |
 | Always on (not switched) | Approval gate with SHA-256 hash, tool permissions, critic checks every ₹ figure against the engine | Members 2–3 |
 
-Why this guard: [input guard selection](../../member4_ui_security_deployment/2026-11-24_input_guard_selection.md)
+Why this guard: [input guard selection](../../../member4_ui_security_deployment/2026-11-24_input_guard_selection.md)
 (9/9 document and 8/8 chat attacks caught, 0/10 false alarms, ≈ $0.02 per suite). Threat model:
-[threat_model.md](../../member4_ui_security_deployment/threat_model.md).
+[threat_model.md](../../../member4_ui_security_deployment/threat_model.md).
 
 ![Security notice in the chat](img/tm4_security_notice.jpg)
 

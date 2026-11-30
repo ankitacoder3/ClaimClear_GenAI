@@ -46,7 +46,7 @@ its results.
 5. **Freeze** `playbook.json` before the held-out run.
 
 Lessons, failures already fixed in code, and what is not a lesson:
-[2026-11-25_playbook_candidates.md](../../member4_ui_security_deployment/2026-11-25_playbook_candidates.md).
+[2026-11-25_playbook_candidates.md](../../../member4_ui_security_deployment/2026-11-25_playbook_candidates.md).
 
 ## Results so far (early, 25 Nov 2026)
 
