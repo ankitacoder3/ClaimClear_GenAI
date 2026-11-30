@@ -46,7 +46,7 @@ ClaimClear checks a health-insurance settlement letter against the policy: it wo
 | MCP servers (3 core) | Implemented | settlement-engine (4 tools), case-records (5), policy-kb (5); schemas, structured errors, one test per tool, snapshots, stdio + HTTP |
 | document-reader | Implemented | 2 tools + library; PyMuPDF extraction, hidden-text rules, Tesseract OCR, checks, cache |
 | insurer-portal | Partial | interface, approval checks and dry-run store built; the mock portal (Member 4) not |
-| Settlement engine | Implemented | 12 steps, 41 methods, matcher; the 5 cross-check gaps fixed; some rows still not verifiable |
+| Settlement engine | Implemented | 12 steps (plus 9b, the modern-treatment limit), 52 methods (22 correct, 30 known wrong), matcher; the cross-check gaps and the held-out fixes done; some rows still not verifiable |
 | Policy retrieval | Partial | ingestion, BM25 + vectors + RRF, rewriting, rule maps built; reranker not measured; final Recall@5 needs Member 1's labels |
 | Memory | Implemented | store with consent, retention, forget, context; SQLite and PostgreSQL |
 | Memory on vs off | Partial | runner and first result; rerun with the graph pending |
@@ -59,23 +59,23 @@ ClaimClear checks a health-insurance settlement letter against the policy: it wo
 | Agents / LangGraph graph | Planned / other member | Member 3 |
 | App, UI, guardrails, deployment | Planned / other member | Member 4 |
 
-**Latest full test run** (Tesseract installed, PostgreSQL + pgvector and MinIO running, so OCR and storage tests ran):
+**Latest full test run** (30 November 2026, after merging `MAIN` and the held-out fixes; Tesseract installed, PostgreSQL + pgvector and MinIO running, so OCR and storage tests ran). Without the storage services: case-records 63 passed (3 skipped), policy-kb 113, memory 72; the rest are the same.
 
 | Suite | Folder | Result |
 |---|---|---|
-| settlement-engine | `servers/settlement_engine` | 321 passed |
+| settlement-engine | `servers/settlement_engine` | 362 passed |
 | document-reader | `servers/document_reader` | 80 passed |
-| case-records | `servers/case_records` | 59 passed |
-| policy-kb | `servers/policy_kb` | 114 passed, 1 skipped |
+| case-records | `servers/case_records` | 66 passed |
+| policy-kb | `servers/policy_kb` | 116 passed |
 | insurer-portal | `servers/insurer_portal` | 13 passed |
-| memory | `memory` | 91 passed |
-| contracts | `contracts` | 20 passed |
-| memory on vs off runner | `development/dev_eval/memory_on_off` | 3 passed |
-| agents' toolkit | `agents/toolkit` | 45 passed |
+| memory | `memory` | 114 passed |
+| contracts | `contracts` | 22 passed |
+| memory on vs off runner | `development/dev_eval/memory_on_off` | 3 passed (earlier run; not rerun on 30 November) |
+| agents' toolkit | `agents/toolkit` | 50 passed |
 
-All five servers answered over HTTP (`scripts/dev_servers.py --check`).
+All five servers answered over HTTP (`scripts/dev_servers.py --check`). Member 3's orchestration suite: 572 passed, 2 skipped, 0 failed, including the four live graph tests. The live tests used to fail on Windows because `python -m mcp_server --case-payload` printed ₹ to a cp1252 pipe; it (and `--dump-schemas`) now always writes UTF-8 (test `test_case_payload_prints_utf8_through_a_pipe`). The one test that failed before (`test_rewriter_output_is_what_the_user_reads_and_is_checked`) now expects the explainer's current summary wording.
 
-**Whole-application run over the 42 dev cases** (`development/dev_eval/dev_cases/run.py`, details in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`): all 42 ran to the end; 40/42 overall verdicts, 89/94 row verdicts, 28/31 payables and 37/40 disputable amounts right. Synthetic cases: 21/22 overall, 20/20 rows, 21/21 disputable amounts. gen-data cases, which use another insurer's wording and phrasing: 19/20 overall, 69/74 rows, 16/19 disputable amounts. Section 16.1 has the full result. The README lists what the gen-data cases showed, what was fixed in the engine, what still differs, and where the answer key may be wrong. Decided: the proportionate deduction keeps IRDAI's 2020 rule, so three gen-data answers that cut consumables and diagnostics are labelled as decided disagreements (`development/dev_eval/dev_cases/decisions.json`). The dataset itself is explained in `additional_resources/member2_knowledge_memory_tools/dataset_guide.md`.
+**Whole-application run over the 42 dev cases** (`development/dev_eval/dev_cases/run.py`, details in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`): all 42 ran to the end; 40/42 overall verdicts, 89/94 row verdicts, 28/31 payables and 37/40 disputable amounts right. Synthetic cases: 21/22 overall, 20/20 rows, 21/21 disputable amounts. gen-data cases, which use another insurer's wording and phrasing: 19/20 overall, 69/74 rows, 16/19 disputable amounts. Section 16.1 has the full result. The README lists what the gen-data cases showed, what was fixed in the engine, what still differs, and where the answer key may be wrong. Decided: the proportionate deduction keeps IRDAI's 2020 rule, so three gen-data answers that cut consumables and diagnostics are labelled as decided disagreements (`development/dev_eval/dev_cases/decisions.json`). The dataset itself is explained in `additional_resources/member2_knowledge_memory_tools/dataset_guide.md`. The held-out run, the fixes it led to and why it is no longer an unbiased score are in section 16.2.
 
 ## 2. System architecture
 
@@ -483,7 +483,7 @@ Signature challenge A: the policy-correct settlement and which calculation repro
 
 **What it does.** Work out what the policy wording says should be paid on a claim: every deduction with its formula and rule, the admissible amount, co-pay and payable amount, with a fact_id for every figure. Returns status 'needs_information' with questions instead of guessing.
 
-**How it works.** Converts the `case` (ClaimIn, PolicyIn, PastClaimIn list) to engine objects, refuses a claim on another policy (canonical form, so look-alike characters match) or history on another policy, picks the rules for the case's wording (catalogue rules file, else the standard rules with a warning), then runs `compute_settlement` (the 12 steps in section 5).
+**How it works.** Converts the `case` (ClaimIn, PolicyIn, PastClaimIn list) to engine objects, refuses a claim on another policy (canonical form, so look-alike characters match) or history on another policy, picks the rules for the case's wording (catalogue rules file, else the standard rules with a warning; an uploaded `upload:doc_...` wording always gets the standard Arogya Sanjeevani limits (the default rules) with a "not reviewed" warning, on purpose, until a reviewed rules file exists for it), then runs `compute_settlement` (the 12 steps in section 7).
 
 **Input fields**
 
@@ -498,10 +498,10 @@ Nested input models:
 | BillLineIn | line_id, description, amount, qty, rate, gst_pct, non_payable, category, date |
 | CaseIn | claim, policy, history |
 | Category | one of: room, icu, nursing, professional_fees, operation_theatre, diagnostics, pharmacy, consumables, implants, blood_products, package, ambulance, unknown |
-| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category |
+| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category, hospital_gstin, bill_numbers |
 | ConditionType | one of: accident, illness, listed_illness_short, listed_illness_long, pre_existing |
 | PastClaimIn | claim_id, policy_no, admission, status, settled_amount, diagnosis, procedure |
-| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source |
+| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source, cumulative_bonus |
 
 **Output** (`SettlementOut`)
 
@@ -716,13 +716,13 @@ Nested input models:
 | BillLineIn | line_id, description, amount, qty, rate, gst_pct, non_payable, category, date |
 | CaseIn | claim, policy, history |
 | Category | one of: room, icu, nursing, professional_fees, operation_theatre, diagnostics, pharmacy, consumables, implants, blood_products, package, ambulance, unknown |
-| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category |
+| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category, hospital_gstin, bill_numbers |
 | ConditionType | one of: accident, illness, listed_illness_short, listed_illness_long, pre_existing |
-| LetterIn | letter_id, letter_type, claimed_amount, rows, paid_amount, copay_amount, rejection_reason |
+| LetterIn | letter_id, letter_type, claimed_amount, rows, paid_amount, copay_amount, rejection_reason, admission |
 | LetterRowIn | row_id, particulars, amount, reason, kind |
 | PastClaimIn | claim_id, policy_no, admission, status, settled_amount, diagnosis, procedure |
-| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source |
-| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, unspecified |
+| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source, cumulative_bonus |
+| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, modern_treatment, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, not_genuine, unspecified |
 
 **Output** (`RowAuditOut`)
 
@@ -915,13 +915,13 @@ Nested input models:
 | BillLineIn | line_id, description, amount, qty, rate, gst_pct, non_payable, category, date |
 | CaseIn | claim, policy, history |
 | Category | one of: room, icu, nursing, professional_fees, operation_theatre, diagnostics, pharmacy, consumables, implants, blood_products, package, ambulance, unknown |
-| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category |
+| ClaimIn | claim_id, policy_no, admission, discharge, lines, diagnosis, procedure, discount, printed_total, condition_type, room_priced_by_category, hospital_gstin, bill_numbers |
 | ConditionType | one of: accident, illness, listed_illness_short, listed_illness_long, pre_existing |
-| LetterIn | letter_id, letter_type, claimed_amount, rows, paid_amount, copay_amount, rejection_reason |
+| LetterIn | letter_id, letter_type, claimed_amount, rows, paid_amount, copay_amount, rejection_reason, admission |
 | LetterRowIn | row_id, particulars, amount, reason, kind |
 | PastClaimIn | claim_id, policy_no, admission, status, settled_amount, diagnosis, procedure |
-| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source |
-| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, unspecified |
+| PolicyIn | policy_no, sum_insured, period_start, period_end, first_inception, holder, insurer, product, wording_uin, wording_source, cumulative_bonus |
+| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, modern_treatment, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, not_genuine, unspecified |
 
 **Output** (`LetterAuditOut`)
 
@@ -939,6 +939,7 @@ Nested input models:
 | policy_deductions_not_on_letter | list[string] | yes |  |
 | questions | list[QuestionOut] | yes |  |
 | warnings | list[string] | yes |  |
+| document_disagreements | list[string] | yes | Facts the letter and the bill state differently (e.g. the admission date): the documents disagree with themselves, so the overall verdict is inconsistent documents. |
 | settlement | SettlementOut | yes | What the policy wording says should be paid. Cite figures by ``fact_id``. |
 
 **Example input** (real call)
@@ -1251,7 +1252,7 @@ Nested input models:
 
 | Model | Fields |
 |---|---|
-| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, unspecified |
+| RowKind | one of: room_rent, room_gst, icu, icu_gst, room_and_icu, proportionate, non_payable, cataract, modern_treatment, copay, waiting_period, sum_insured, duplicate, cover_window, ambulance, policy_period, already_paid, unitemised, not_genuine, unspecified |
 
 **Output** (`HypothesisListOut`)
 
@@ -1498,6 +1499,7 @@ One claim's records: the uploaded documents (read through the document reader), 
 | product | string | yes |  |
 | wording_uin | string | yes | The policy wording to cite: an IRDAI UIN from the catalogue, or upload:doc_<id> for a policy the user uploaded. Pass it to policy-kb. |
 | wording_source | one of: catalogue, uploaded | yes |  |
+| cumulative_bonus | number | no | Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year (0 if none). |
 
 **Example input** (real call)
 
@@ -2328,7 +2330,7 @@ flowchart TB
     s6["Step 6: Room-rent cap per day, and the GST on the excess"]
     s7["Step 7: ICU cap per day, and the GST on the excess"]
     s8["Step 8: Proportionate deduction on associated expenses only (IRDAI 2020)"]
-    s9["Step 9: Cataract sub-limit per eye…"]
+    s9["Step 9: Cataract sub-limit per eye; 9b: modern-treatment limit…"]
     s10["Step 10: Admissible = claimed - deductions 5-9"]
     s11["Step 11: Co-pay on the admissible amount"]
     s12["Step 12: Payable = admissible - co-pay…"]
@@ -2344,7 +2346,7 @@ flowchart TB
     s10 --> s11
     s11 --> s12
     s12 --> m["Matcher, per letter row:<br/>policy method + chosen hypotheses<br/>within ₹1 → verdict"]
-    h["Hypothesis library (49 methods)"] --> m
+    h["Hypothesis library (52 methods)"] --> m
     classDef m2 fill:#e3f4e8,stroke:#2f855a,color:#1a202c
     class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,m,h m2
 ```
@@ -2360,13 +2362,14 @@ flowchart TB
 7. ICU cap per day, and the GST on the excess.
 8. Proportionate deduction on associated expenses only, if the room was above the cap.
 9. Cataract sub-limit per eye, net of what was used earlier this policy period.
+   9b. Modern treatment methods (Go Digit C.6: robotic surgery, laser prostate vaporisation, intravitreal injections, stem-cell therapy, ...) up to 50% of sum insured per policy period (rule `modern_treatment_pct_of_sum_insured` in `development/dev_data/wordings/rules/GODHLIP24179V022324.json`), deduction `D-MODERN`, before co-pay.
 10. Admissible = claimed - deductions 5-9.
 11. Co-pay on the admissible amount.
-12. Payable = admissible - co-pay, capped at the sum insured left this policy period.
+12. Payable = admissible - co-pay, capped at the sum insured left this policy period (sum insured + cumulative bonus from the schedule - already paid this policy year; fact `F-SI-REMAINING` shows the bonus).
 
 When it needs a fact it does not have (an unknown line the proportionate cut would touch, an unknown condition type inside a waiting period, an admission outside the policy period or missing, an unstated eye) it returns `needs_information` with questions and no payable figure. It never guesses.
 
-**Bill lines.** A line the bill doesn't mark is checked against IRDAI's standard list of items not paid as separate lines, Annexure A of the wording (`categories.ANNEXURE_A`): List I items not covered (mineral water, crepe bandage, nebuliser kit), List II items subsumed into room charges (file opening, documentation, admission kit), List III items subsumed into procedure charges (gauze, cotton, eye kit and drape), List IV items subsumed into the cost of treatment (registration, urine bag). Items the list says are payable in some cases are left out, so nothing is disallowed on a keyword alone.
+**Bill lines.** A line the bill doesn't mark is checked against IRDAI's standard list of items not paid as separate lines, Annexure A of the wording (`categories.ANNEXURE_A`): List I items not covered (mineral water, crepe bandage, nebuliser kit), List II items subsumed into room charges (file opening, documentation, admission kit), List III items subsumed into procedure charges (gauze, cotton, eye kit and drape), List IV items subsumed into the cost of treatment (registration, urine bag). Items the list says are payable in some cases are left out, so nothing is disallowed on a keyword alone. When an insurer deducts one of these conditionally payable items (ECG electrodes, X-ray films, razors, instrument rental, HIV kit, mouthwash, lozenges, mortuary: `categories.conditionally_payable()`), the bill can't show which case applies, so the row is `not_verifiable` with question `Q-ITEMS-…`, never "may be disputable".
 
 | Verdict | Meaning | Wording an explanation may use (contracts) |
 |---|---|---|
@@ -2387,6 +2390,7 @@ When it needs a fact it does not have (an unknown line the proportionate cut wou
 | proportionate_deduction | If the room rent exceeds the limit, associated medical expenses are reduced in the same proportion. IRDAI/HLT/REG/CIR/151/06/2020 (11 Jun 2020) bars this for pharmacy, consumables, implants, medical devices, diagnostics, ICU charges, and any expense the hospital does not price differently by room category. |
 | non_payable_items | Items on the policy's list of non-payable items are not paid. |
 | cataract_limit | Cataract treatment is limited per eye per policy period to the lower of a % of sum insured and a rupee maximum. |
+| modern_treatment_limit | Listed modern treatment methods are covered up to a % of the sum insured per policy period. |
 | initial_waiting_period | Illness treated within the first days of first inception is excluded (accidents are not). |
 | listed_illness_waiting_period | Listed illnesses are covered only after a waiting period counted from first inception. |
 | pre_existing_waiting_period | Pre-existing diseases are covered only after a waiting period counted from first inception. |
@@ -2398,7 +2402,7 @@ When it needs a fact it does not have (an unknown line the proportionate cut wou
 | policy_period | A claim is covered when the admission falls inside the policy period. |
 | expenses_actually_incurred | Only expenses actually incurred are paid: a charge billed twice for the same day is paid once. |
 
-**Hypothesis library** (49 methods, from the registry):
+**Hypothesis library** (52 methods: 22 correct, 30 known wrong, from the registry):
 
 | ID | Row kind | Correct | Title |
 |---|---|---|---|
@@ -2424,9 +2428,11 @@ When it needs a fact it does not have (an unknown line the proportionate cut wou
 | icu_cap_pct_only | icu | no | ICU cap at 5% of sum insured, ignoring the ₹10,000 maximum |
 | icu_room_cap_used | icu | no | ICU charges capped at the room-rent limit |
 | icu_gst_policy | icu_gst | yes | GST on the disallowed ICU charges |
+| modern_treatment_policy | modern_treatment | yes | Modern treatment limit left this policy period |
 | non_payable_named_items | non_payable | yes | The non-payable items this row names |
 | non_payable_policy | non_payable | yes | Items on the non-payable list |
 | nonpay_payable_item_listed | non_payable | no | A payable item counted as non-payable |
+| not_genuine_documents | not_genuine | yes | Rejection supported by the bill's own inconsistencies |
 | policy_period_policy | policy_period | yes | Admission inside the policy period |
 | proportionate_policy | proportionate | yes | Proportionate deduction on associated expenses only |
 | prop_incl_diagnostics | proportionate | no | Proportionate cut also applied to diagnostics |
@@ -2448,6 +2454,7 @@ When it needs a fact it does not have (an unknown line the proportionate cut wou
 | sum_insured_policy | sum_insured | yes | Sum insured left this policy period |
 | si_mixes_policy_years | sum_insured | no | Sum insured reduced by claims from earlier policy years |
 | unitemised_policy | unitemised | yes | Amount the itemised lines don't support |
+| waiting_period_on_line_dates | waiting_period | yes | Waiting period on the hospital's own line dates |
 | waiting_period_policy | waiting_period | yes | Waiting periods counted from first inception |
 | waiting_from_renewal | waiting_period | no | Waiting period counted from the latest renewal |
 | waiting_pre_existing_assumed | waiting_period | no | Condition treated as pre-existing without it being stated |
@@ -2466,6 +2473,18 @@ When it needs a fact it does not have (an unknown line the proportionate cut wou
 | Ambulance limit, cover window | ₹2,000 per hospitalisation; dated bills outside 30 days before / 60 days after | 6 cases |
 | Rows measured against the wrong line | a row is measured against the lines it names | 2 cases |
 | Whole-claim checks | policy-period rejections, the condition's waiting-period list, a hospitalisation already settled, a test billed twice, room-and-ICU rows, amounts no line supports | 9 cases |
+
+**Fixes from the held-out run (30 November).** Each comes from the wording, the IRDAI list or documents that contradict themselves; all 42 dev results are unchanged (results in section 16.2):
+
+| Gap | Fix |
+|---|---|
+| Cumulative bonus ignored (Go Digit B.11, B.51) | `Policy.cumulative_bonus` / `PolicyIn.cumulative_bonus` (default 0) is added to the sum insured; case-records `get_policy` returns it (0 when absent); `scripts/dataset.py` reads it from the schedule |
+| Modern treatment sub-limit missing (Go Digit C.6) | step 9b, rule `modern_treatment_limit` → clause C.6, `RowKind.MODERN_TREATMENT`, correct method `modern_treatment_policy`; no new wrong method (a wrong % is caught as "more than the policy allows") |
+| Conditionally payable items called disputable | `categories.conditionally_payable()`; such a deduction is `not_verifiable` with `Q-ITEMS-…`, and the wrong method `nonpay_payable_item_listed` skips them |
+| Letter and bill give different admission dates | optional `LetterIn.admission`; `audit_settlement_letter` lists the difference in `document_disagreements` (and `warnings`) → inconsistent documents |
+| Printed bill total differs from its lines | with no "unitemised / amount not supported" letter row, `F-TOTAL-MISMATCH` counts as inconsistent documents (`signals.bill_inconsistencies`) |
+| Other charges dated outside the stay | integrity finding `other_lines_outside_stay` (not definite): reported, not counted, because a claim may join pre/post-hospitalisation bills; not raised when `inpatient_lines_outside_stay` already fired |
+| Words not recognised | "walker(s)" is a List I walking aid; "high dependency (unit)" spelt in full is ICU |
 
 
 **Partial:** rows still `not_verifiable`: OT unbundling and lab totals above the itemised rate (SET-16 rows 2 and 5), surgical consumables (SET-33 row 2), a letter on an invented policy (SET-08).
@@ -2560,7 +2579,7 @@ record, data = store.read(case.case_id, doc.document_id)   # bytes after the SHA
 | Reranker | `rerankers.py`: none by default; fastembed `Xenova/ms-marco-MiniLM-L-6-v2` (downloaded on first use); not measured | Partial |
 | Rule maps | `rule_maps/GODHLIP24179V022324.json`: engine rule_ref → reviewed clauses; a test checks every clause exists | Implemented |
 | Evaluation | `python -m policy_kb evaluate <queries.jsonl>`: Recall@k, Hit@k, MRR, before/after rewriting; draft Recall@5 0.933 on draft labels; Member 1's labels needed | Partial |
-| Catalogue and uploads | `catalogue.py`: reviewed wordings from `development/dev_data/wordings/catalogue.json` plus per-case uploads (`upload:doc_<id>`, `reviewed: false`) | Implemented |
+| Catalogue and uploads | `catalogue.py`: reviewed wordings from `development/dev_data/wordings/catalogue.json` plus per-case uploads (`upload:doc_<id>`, `reviewed: false`). An upload is read, searched and cited, with a "not reviewed" warning; it has no rule map, and verdicts still use the standard Arogya Sanjeevani limits, the default rules (section 6.1) | Implemented |
 
 ## 11. Memory architecture
 
@@ -2735,7 +2754,7 @@ sequenceDiagram
 | 3 | Question; input guardrails mark document text as data | App (M4) | Planned / other member |
 | 4 | Supervisor loads memory context | Graph (M3) → memory (M2) | Partial: memory built |
 | 5 | Hooks check permission and budget on each call | Hooks (M4) | Planned (attach points built) |
-| 6 | Read documents; extract claim and letter with span IDs | Graph → case-records | Partial: tools built |
+| 6 | Read documents; extract claim and letter with span IDs | Graph → case-records | Partial: tools built; in the app the extraction is Member 3's checked document reader (`agents/orchestration/claimclear_graph/checked_extraction.py`, from `MAIN`), which reads the visible text from case-records into `ClaimIn` / `LetterIn` and leaves `non_payable`, `category` and row `kind` to the engine |
 | 7 | Policy, history, clauses | Graph → case-records, policy-kb | Partial: tools built |
 | 8 | Settlement, hypotheses per row, questions, replan | Graph → settlement-engine | Partial: tools built |
 | 9 | Critic: `audit_settlement_letter`; figures only from the engine | Graph → engine; toolkit `critic` | Partial: tools and checks built |
@@ -2793,7 +2812,7 @@ sequenceDiagram
 | `agents.py` | `AGENT_TOOLS`, `TOOL_SERVER`, `WRITE_TOOLS`, `APP_ONLY_TOOLS`, `tools_for`, and `may_use(agent, tool)` for the permission check at hook point 1 |
 | `config.py` | stdio / http endpoints from environment variables |
 | `results.py` | `structured(msg)`, `tool_error(msg)`, `message_text(msg)` |
-| `signals.py` | routes: ok, missing_document, ask_user, audit_rows, not_admissible, replan, done, offer_grievance, no_grievance (`after_document_text`, `after_settlement`, `after_row_audit`, `after_letter_audit`); `questions_to_ask` (questions for the user, without those meant for the insurer), `breakdown_requests` (ask the insurer for its working or item list), `bill_inconsistencies` (a repeated charge paid twice); `visible_text`, `security_flags`, `untrusted_channels` |
+| `signals.py` | routes: ok, missing_document, ask_user, audit_rows, not_admissible, replan, done, offer_grievance, no_grievance (`after_document_text`, `after_settlement`, `after_row_audit`, `after_letter_audit`); `questions_to_ask` (questions for the user, without those meant for the insurer), `breakdown_requests` (ask the insurer for its working or item list), `bill_inconsistencies` (a repeated charge paid twice; a printed bill total that differs from its lines, `F-TOTAL-MISMATCH`, with no "unitemised" letter row; a letter/bill disagreement in `document_disagreements`); `visible_text`, `security_flags`, `untrusted_channels` |
 | `case.py` | `build_case`, `apply_answer` (Q-ROOM-PRICING, Q-CONDITION-TYPE, Q-EYE, Q-ADMISSION) |
 | `critic.py` | `allowed_figures`, `unsupported_figures`, `wording_for` |
 | `stubs.py` | stand-ins when policy-kb is not connected |
@@ -2921,7 +2940,7 @@ export CLAIMCLEAR_S3_ACCESS_KEY=claimclear CLAIMCLEAR_S3_SECRET_KEY=claimclear-s
 
 ### 16.1 Whole-application run on the dev cases
 
-`development/dev_eval/dev_cases/run.py` sends each of the 42 dev cases through the toolkit and all five servers, the way Member 3's graph will call them, and scores it against `answers/` (read only after the run). There is no LLM yet, so the claim and letter come from a development stand-in (`development/dev_eval/dev_cases/extract.py`): printed fields for synthetic cases, parsed PDFs for gen-data cases, where every bill adds up to its printed total and every letter reconciles exactly.
+`development/dev_eval/dev_cases/run.py` sends each of the 42 dev cases through the toolkit and all five servers, the way Member 3's graph will call them, and scores it against `answers/` (read only after the run). The run uses no LLM: the claim and letter come from a development stand-in (`development/dev_eval/dev_cases/extract.py`): printed fields for synthetic cases, parsed PDFs for gen-data cases, where every bill adds up to its printed total and every letter reconciles exactly.
 
 | Step | Who in the graph | Tools |
 |---|---|---|
@@ -2932,37 +2951,49 @@ export CLAIMCLEAR_S3_ACCESS_KEY=claimclear CLAIMCLEAR_S3_SECRET_KEY=claimclear-s
 | Explain and check | explainer, critic | `clauses_for_rule`, `audit_settlement_letter`, the critic's figure check |
 | Score | evaluation | overall verdict, row verdicts, payable and disputable amount |
 
-**Latest run:**
+**Latest run** (30 November 2026, unchanged by the held-out fixes):
 
 | | Synthetic | gen-data | All |
 |---|---|---|---|
 | cases | 22 | 20 | 42 |
-| ran to the end | 21 | 20 | 41 |
-| overall verdict right | 16 / 22 | 18 / 20 | 34 / 42 |
-| row verdicts right | 19 / 20 | 69 / 74 | 88 / 94 |
-| policy-correct payable right (within ₹1) | 12 / 13 | 14 / 17 | 26 / 30 |
-| disputable amount right (within ₹1) | 19 / 19 | 15 / 19 | 34 / 38 |
+| ran to the end | 22 | 20 | 42 |
+| overall verdict right | 21 / 22 | 19 / 20 | 40 / 42 |
+| row verdicts right | 20 / 20 | 69 / 74 | 89 / 94 |
+| policy-correct payable right (within ₹1) | 14 / 14 | 14 / 17 | 28 / 31 |
+| disputable amount right (within ₹1) | 21 / 21 | 16 / 19 | 37 / 40 |
+
+False disputes: 1 of 67. The same cases through Member 3's graph (C0 = graph) agree on all 42.
 
 Every case read its documents (163 documents, 1,157 pages) and its wording status. policy-kb returned a clause for 110 of the 111 rules the rows cited; the other is "GST follows the charge", which has no clause in the wording by design. The critic found no unsupported figure in any draft. Four cases raised guardrail flags: hidden text in three (one of them also an edited PDF) and a look-alike policy number on the bill in one.
 
 | Route | Synthetic | gen-data |
 |---|---|---|
 | `offer_grievance`: some rupees may be disputable | 5 | 16 |
-| `no_grievance`: nothing disputable | 14 | 2 |
-| `ask_user`: the engine needs an answer first | 2 | 2 |
-| `invalid_extraction`: the claim is impossible | 1 | 0 |
+| `no_grievance`: nothing disputable | 16 | 2 |
+| `ask_user`: the engine needs an answer first | 1 | 2 |
 
-**What still differs from the answer key** (the 8 overall misses):
+**What still differs from the answer key** (the 2 overall misses, both by design):
 
 | Case | What differs | Why |
 |---|---|---|
 | gen-dev-50b4e6 (and the amounts of 6a82b1, a0a2f1) | the proportionate deduction | the answer key cuts consumables and diagnostics; ClaimClear keeps IRDAI's 2020 rule (decided, labelled from `development/dev_eval/dev_cases/decisions.json`) |
-| gen-dev-b4331d | ₹215.50 disputable, the answer says none | the letter takes co-pay before its own ₹4,300 cut, so ₹215.50 is owed either way; the answer's own note agrees |
-| syn-dev-004, 006, 012, 015 | rejections (impossible dates, fraud, an invented hospital, an altered date) are confirmed: `matches_policy`, payable ₹0 | the integrity checks find the evidence in the documents (discharge before admission, room days beyond the stay, dated lines outside the stay, a malformed GSTIN) |
-| syn-dev-017 | the insurer paid a meniscus repair, so the condition it accepted is taken from the letter | no waiting-period row on a paid claim means the letter accepted the condition (fact `F-CONDITION-FROM-LETTER`) |
-| syn-dev-021 | asks for the admission date | a pharmacy bill with no admission date, by design |
+| syn-dev-021 | asks for the admission date | a pharmacy bill with no admission date; in an evaluation nobody answers the question, by design |
 
 Results per case: `development/dev_eval/dev_cases/results/dev_cases.md` (and `.json` with every step's output). The fixes these cases led to, and the reasoning on the answer key, are in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`.
+
+### 16.2 Held-out run (30 November)
+
+The 53 held-out cases (40 gen-data, 13 synthetic) went through the same run once; the misses led to the fixes in section 7 ("Fixes from the held-out run").
+
+| | First run | After the first fixes | After the second fixes |
+|---|---|---|---|
+| overall verdict right | 30 / 53 | 34 / 53 | 38 / 53 |
+| row verdicts right | 116 / 165 | 122 / 165 | 126 / 165 |
+| payable right (within ₹1) | 18 / 40 | 20 / 40 | 23 / 40 |
+| disputable amount right (within ₹1) | 24 / 45 | 28 / 45 | 30 / 45 |
+| false disputes | 9 / 116 | 7 / 116 | 7 / 116 |
+
+C0 and the graph agree on all 53. Of the 15 still wrong, 10 are by design (questions nobody answers in an evaluation, the IRDAI 2020 decision, a conditionally payable item, no policy on record) and 5 are engine gaps. Because the fixes were made after seeing these cases, the 53 are **no longer an unbiased score**. The 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in `Complete_Dataset/Golden_Evaluation`) have not been run, so they stay unbiased for Member 1's final run on the frozen system.
 
 ## 17. Files and modules walkthrough
 
@@ -3182,6 +3213,8 @@ From `contracts/claimclear_contracts/errors.py` (a test checks every code the co
 | Retrieval report on Member 1's labels; reranker measurement | Partial | draft Recall@5 0.933 on draft labels |
 | Memory on vs off with the graph and same-policy cases | Partial | runner built |
 | Engine rows still not verifiable | Partial | OT unbundling, itemised-rate totals, invented policy; fraud is judged by the document checks, not the engine |
+| Verdicts on an uploaded wording | Partial | read, search, citations and the "not reviewed" warning work; the limits are the standard Arogya Sanjeevani ones until someone adds a reviewed rules file for that wording |
+| Held-out engine gaps | Partial | 5 of the 53 held-out cases still differ because of engine gaps (section 16.2); details stay outside the repository |
 | Insurer-specific notes on Annexure A items | Partial | the plain IRDAI list is applied (e.g. Go Digit's "urine bag where medically necessary" is not) |
 | Shared extracted-text cache for production | Partial | the cache is local to the case-records host |
 | Daily purge job scheduling | Planned / other member | the function exists; the app schedules it |

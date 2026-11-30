@@ -82,7 +82,7 @@ ClaimClear_GenAI/
     │   ├── orchestration/          the LangGraph multi-agent system (supervisor, six specialists, critic loop, approval gate, web UI)
     │   └── toolkit/                one client for every MCP server
     ├── servers/                    the five MCP servers (ports 8101-8105)
-    │   ├── settlement_engine/      every rupee: expected settlement, 51 calculation methods, matcher, integrity checks
+    │   ├── settlement_engine/      every rupee: expected settlement, 52 calculation methods, matcher, integrity checks
     │   ├── case_records/           a case's documents, policy schedule, claim history
     │   ├── policy_kb/              clause search: BM25 + vectors + RRF, reranker, clause IDs, rule maps
     │   ├── insurer_portal/         file_grievance (gated write) and grievance_status, dry-run backend

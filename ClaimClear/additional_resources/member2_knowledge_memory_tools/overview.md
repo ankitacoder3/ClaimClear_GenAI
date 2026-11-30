@@ -36,7 +36,7 @@ All of it is exposed through MCP tools and small Python APIs that Member 3's age
 
 | Part | Folder | Port | What it does | Used by |
 |---|---|---|---|---|
-| **settlement-engine** MCP server | [`servers/settlement_engine`](settlement_engine.md) | 8101 | The policy-correct settlement in tested `Decimal` code, a library of 51 documented calculation methods, and a matcher that finds which one the insurer used for each letter row | Settlement auditor, critic |
+| **settlement-engine** MCP server | [`servers/settlement_engine`](settlement_engine.md) | 8101 | The policy-correct settlement in tested `Decimal` code, a library of 52 documented calculation methods (22 correct, 30 known wrong), and a matcher that finds which one the insurer used for each letter row | Settlement auditor, critic |
 | **case-records** MCP server | [`servers/case_records`](case_records.md) | 8102 | One claim's uploaded documents under neutral IDs, their text (through the document reader), the policy schedule and claim history | Document reader, policy analyst |
 | **policy-kb** MCP server | [`servers/policy_kb`](policy_kb.md) | 8103 | The policy wording split one chunk per clause; hybrid search (BM25 + vectors + RRF), query rewriting, optional reranker, Recall@k evaluation; clause lookup by engine rule | Policy analyst, critic, explainer |
 | **insurer-portal** MCP interface | [`servers/insurer_portal`](../../servers/insurer_portal) | 8104 | `file_grievance` (write, behind the approval gate) and `grievance_status`, with a dry-run store; Member 4 builds the mock portal behind it | Grievance agent only |
@@ -139,6 +139,8 @@ python -m <module> --dump-schemas                                   # every tool
 | insurer-portal | `insurer_portal` | `file_grievance` (write, gate), `grievance_status` |
 | document-reader | `document_reader` | `read_document`, `reader_status` (app only); also `--read FILE` |
 
+An uploaded policy wording (`register_uploaded_wording`, then `upload:doc_...` on the case) is used for reading, search, citations and a "not reviewed" warning. Verdicts still use the standard Arogya Sanjeevani limits (the engine's default rules) for it, on purpose, as for any wording without a reviewed rules file: the fix is a reviewed rules file for that wording.
+
 Every tool is marked read or write (`read_only_hint`, `_meta.access`). Errors come back as `{"code", "message", "retryable"}`, with every code listed in `contracts/claimclear_contracts/errors.py`.
 
 Libraries:
@@ -173,21 +175,23 @@ Everything is an environment variable with a safe default under `var/`. Secrets 
 
 ## 7. Tests
 
-Run each suite from its folder. Results on 23 November 2026 (Windows, Python 3.14, Tesseract installed, storage services off, so PostgreSQL and MinIO tests skip). Step-by-step testing guides: retrieval ([policy_kb.md](policy_kb.md#how-to-test-it)), memory ([memory.md](memory.md#how-to-test-it)) and the MCP servers ([servers_integration.md](servers_integration.md#14-how-to-test-the-mcp-servers)).
+Run each suite from its folder. Results on 30 November 2026, after merging `MAIN` and the held-out fixes (Windows, Python 3.14, Tesseract installed). "With storage" means PostgreSQL + pgvector and MinIO running from `deploy/storage.compose.yml`; without them those tests skip. Step-by-step testing guides: retrieval ([policy_kb.md](policy_kb.md#how-to-test-it)), memory ([memory.md](memory.md#how-to-test-it)) and the MCP servers ([servers_integration.md](servers_integration.md#14-how-to-test-the-mcp-servers)).
 
 | Suite | Command | Result |
 |---|---|---|
-| settlement-engine | `cd servers/settlement_engine && ../../.venv/Scripts/python.exe -m pytest` | 339 passed, 6 skipped (held-out split) |
-| document-reader | `cd servers/document_reader && ../../.venv/Scripts/python.exe -m pytest` | 69 passed, 11 skipped (held-out split; OCR tests also skip without Tesseract) |
-| case-records | `cd servers/case_records && ../../.venv/Scripts/python.exe -m pytest` | 29 passed, 34 skipped (held-out split; 3 need PostgreSQL + MinIO) |
-| policy-kb | `cd servers/policy_kb && ../../.venv/Scripts/python.exe -m pytest` | 113 passed, 4 skipped (3 need PostgreSQL; the LangChain test runs in `.venv-agents`) |
+| settlement-engine | `cd servers/settlement_engine && ../../.venv/Scripts/python.exe -m pytest` | 362 passed |
+| document-reader | `cd servers/document_reader && ../../.venv/Scripts/python.exe -m pytest` | 80 passed (OCR tests skip without Tesseract) |
+| case-records | `cd servers/case_records && ../../.venv/Scripts/python.exe -m pytest` | 66 passed with storage; without it 63 passed, 3 skipped (need PostgreSQL + MinIO) |
+| policy-kb | `cd servers/policy_kb && ../../.venv/Scripts/python.exe -m pytest` | 116 passed with storage, 113 without (3 need PostgreSQL; the LangChain test runs in `.venv-agents`) |
 | insurer-portal | `cd servers/insurer_portal && ../../.venv/Scripts/python.exe -m pytest` | 13 passed |
-| memory | `cd memory && ../.venv/Scripts/python.exe -m pytest` | 72 passed, 42 skipped (the PostgreSQL copies) |
+| memory | `cd memory && ../.venv/Scripts/python.exe -m pytest` | 114 passed with storage, 72 without (42 are the PostgreSQL copies) |
 | contracts | `cd contracts && ../.venv/Scripts/python.exe -m pytest` | 22 passed |
 | memory on vs off | `cd development/dev_eval/memory_on_off && ../../.venv/Scripts/python.exe -m pytest` | 3 passed |
-| agents' toolkit | `cd agents/toolkit && ../../.venv-agents/Scripts/python.exe -m pytest` | 45 passed (live against the four servers the agents use) |
+| agents' toolkit | `cd agents/toolkit && ../../.venv-agents/Scripts/python.exe -m pytest` | 50 passed (live against the four servers the agents use) |
 | all servers over HTTP | `.venv/Scripts/python.exe scripts/dev_servers.py --check` | 5 up |
 | whole app, every dev case | `.venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py` | 42 cases, all to the end: 40/42 overall, 89/94 rows, 28/31 payable, 37/40 disputable (`development/dev_eval/dev_cases/results/dev_cases.md`) |
+
+**Held-out cases (53).** These were run once on 30 November and the misses led to fixes from the wording, the IRDAI list or documents that contradict themselves: cumulative bonus added to the sum insured, the modern-treatment sub-limit (50% of sum insured), conditionally payable items (a deduction of one is "not verifiable" with a question, never "disputable"), a letter whose admission date differs from the bill's, a printed bill total that differs from its lines, and other charges dated outside the stay (`other_lines_outside_stay`, reported but not counted). All 42 dev results stayed the same. Held-out overall verdicts went from 30/53 to 38/53 (rows 116/165 to 126/165, false disputes 9/116 to 7/116). Because the fixes came from these cases, the 53 are now seen and **not an unbiased score**. The unbiased number will come from the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in `Complete_Dataset/Golden_Evaluation`): they have not been run, so they stay unbiased for Member 1's final run.
 
 Tests that need the storage services read these variables and skip without them:
 
@@ -202,7 +206,7 @@ export CLAIMCLEAR_S3_ACCESS_KEY=claimclear CLAIMCLEAR_S3_SECRET_KEY=claimclear-s
 
 ## 8. How the other members use it
 
-* **Member 3 (agents):** import `claimclear_tools.ClaimClearToolkit` (one session per server, `tk.for_agent("settlement_auditor")`, typed calls, `signals` for graph routes, `critic` checks) and `claimclear_contracts` (`CaseState`, hand-offs, `tools.schema("ClaimIn")` for structured extraction). Read [`servers/README.md`](servers_integration.md) first. Wire Member 4's hooks in: the toolkit's `tool_interceptors` and each agent's `ToolNode(awrap_tool_call=...)`. Never read `var/dataset_map.json` or held-out cases.
+* **Member 3 (agents):** import `claimclear_tools.ClaimClearToolkit` (one session per server, `tk.for_agent("settlement_auditor")`, typed calls, `signals` for graph routes, `critic` checks) and `claimclear_contracts` (`CaseState`, hand-offs, `tools.schema("ClaimIn")` for structured extraction). The app's extraction is Member 3's checked document reader (`agents/orchestration/claimclear_graph/checked_extraction.py`, from `MAIN`): it builds its forms from these schemas, reads the visible text from case-records, and leaves bill-line `non_payable` / `category` and letter-row `kind` for the engine to decide. Read [`servers/README.md`](servers_integration.md) first. Wire Member 4's hooks in: the toolkit's `tool_interceptors` and each agent's `ToolNode(awrap_tool_call=...)`. Never read `var/dataset_map.json` or held-out cases.
 * **Member 4 (app, security, deployment):** uploads go through `CaseStore.create_case` / `add_document`; read an upload with document-reader `read_document`; hooks attach at LangGraph's `ToolNode(awrap_tool_call=...)` (knows the agent: permission, budget) and the toolkit's `tool_interceptors` (around every MCP call: logging, scrubbing); the permission hook uses `claimclear_tools.agents.may_use` and `claimclear_contracts.tools.access/app_only`; memory controls are `grant_consent`, `withdraw_consent`, `export`, `forget` and a daily `purge_expired()`; Compose adds the five servers (8101–8105) and the two storage services.
 * **Member 1 (evaluation):** golden answers are computed by hand, never by the engine; `python -m policy_kb evaluate <queries.jsonl>` gives Recall@5 before and after rewriting; `development/dev_eval/memory_on_off/run.py` gives the memory comparison. Add same-policy claim sequences to the golden set to make it meaningful.
 

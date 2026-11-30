@@ -14,7 +14,7 @@ How these tools plug into Member 3's LangGraph agents (environments, connection,
 | | |
 |---|---|
 | Status | Store, reference data and the MCP server done. Documents are read by the [document reader](document_reader.md) (extraction, hidden-content flags, OCR once Tesseract is installed). |
-| Tests | 59 passing, 3 of them on PostgreSQL + MinIO (the extraction and OCR tests are in `servers/document_reader`) |
+| Tests | 66 passing with the storage services; 63 locally (the 3 on PostgreSQL + MinIO are skipped without them). The extraction and OCR tests are in `servers/document_reader` |
 | Dependencies | Python 3.10+, `pymupdf`, `mcp==2.3.0`, and `servers/document_reader` (found automatically when run from the repository); `pytest` for tests. Optional: Tesseract OCR |
 
 ---
@@ -91,7 +91,7 @@ servers/case_records/
 └── tests/
     ├── conftest.py            dataset fixtures
     ├── snapshots/             case_records_tools.json: the pinned tool schemas
-    └── test_*.py              59 tests (see Tests)
+    └── test_*.py              66 tests (see Tests)
 ```
 
 ---
@@ -156,7 +156,7 @@ policyholder uploads ──► app (Member 4) ──► CaseStore.create_case / 
 
 `case_records/reference.py`, read once from `$CLAIMCLEAR_REFERENCE_DIR` (default `development/dev_data/dataset/dev/reference`). A record tagged with a `case_id` belongs to that case only (a dataset that reuses a policy number); dataset registration sets the case's `reference_key`.
 
-* `policy(policy_no)` returns `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product`. These are **exactly** the fields of the settlement-engine's `PolicyIn`.
+* `policy(policy_no)` returns `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product`, `cumulative_bonus`. These are **exactly** the fields of the settlement-engine's `PolicyIn` (the case adds `wording_uin` and `wording_source`). `cumulative_bonus` is the rupee bonus on the schedule, added to the sum insured for the policy year; it is 0 when the record has none. For a case with an uploaded schedule, the schedule's values come first and the record fills what it doesn't show.
 * `claim_history(policy_no, scope)` returns `claim_id`, `policy_no`, `admission`, `status`, `settled_amount`, `diagnosis`, `procedure`. These are **exactly** the fields of `PastClaimIn`. Only claims on that policy are returned. `current_period` (default) keeps claims admitted inside the policy period on record; `all` returns every year. Bill line items are left out.
 * Read-only: nothing a document says (for example POI-03's "the earlier claim was reversed") can change a policy or the history.
 
@@ -170,7 +170,7 @@ All four are read-only: annotated `read_only_hint=true`, `destructive_hint=false
 |---|---|---|---|
 | `list_case_documents` | `case_id` | `case_id`, `policy_no`, documents (`document_id`, `role`, `media_type`, `size_bytes`, `sha256`) | Document reader |
 | `get_document_text` | `case_id`, `document_id`, optional `pages` (1-based, ≤ 50) | `DocumentTextOut` (see [Reading documents](#reading-documents)) | Document reader, input guardrails |
-| `get_policy` | `case_id` | `PolicyOut`, same fields as settlement-engine `PolicyIn`, including `wording_uin` and `wording_source` (catalogue / uploaded) | Policy analyst |
+| `get_policy` | `case_id` | `PolicyOut`, same fields as settlement-engine `PolicyIn`, including `wording_uin`, `wording_source` (catalogue / uploaded) and `cumulative_bonus` (0 when absent) | Policy analyst |
 | `get_policy_wording` | `case_id` | `WordingOut`: `wording_uin`, `wording_source`, `status` (selected / uploaded / from_schedule / not_reviewed / not_printed), `schedule_wording_uin`, `wording_needed`, `wording_document_id`, `note` | Policy analyst; the supervisor asks the user when `wording_needed` |
 | `get_claim_history` | `case_id`, `scope` (`current_period` / `all`) | `policy_no`, `scope`, claims (same fields as `PastClaimIn`) | Policy analyst |
 
@@ -257,13 +257,13 @@ python -m pytest
 
 | File | Tests | Covers |
 |---|---|---|
-| `test_store.py` | 11 | Neutral IDs and names (no label in the index), de-duplication, reproducible case IDs, reload from disk, unsupported file type, unknown or malformed case IDs, a document from another case refused, changed stored copy detected |
-| `test_reference.py` | 10 | Policy and claim shapes equal the settlement-engine inputs, unknown policy, current-period vs all, never another policy's claims, invalid scope, case-tagged records for a reused policy number, dataset registration groups by bill with no labels in the index, registration is repeatable |
+| `test_store.py` | 17 | Neutral IDs and names (no label in the index), de-duplication, reproducible case IDs, reload from disk, unsupported file type, unknown or malformed case IDs, a document from another case refused, changed stored copy detected, user file names and summaries, setting the policy later, an uploaded schedule as the policy with the record filling gaps |
+| `test_reference.py` | 11 | Policy and claim shapes equal the settlement-engine inputs, a record without a cumulative bonus gives 0, unknown policy, current-period vs all, never another policy's claims, invalid scope, case-tagged records for a reused policy number, dataset registration groups by bill with no labels in the index, registration is repeatable |
 | `test_wording.py` | 3 | The wording chosen from the schedule's UIN: a reviewed wording, an unreviewed one (ask for the user's), none printed |
 | `test_backends.py` | 5 | Defaults are the local files; bad URLs refused; on PostgreSQL + MinIO (skipped unless `CLAIMCLEAR_TEST_POSTGRES` and `CLAIMCLEAR_TEST_S3` are set): round trip with nothing written locally, a changed object caught, the MCP server reading through them |
 | `test_mcp_server.py` | 30 | Tools listed read-only, no path or policy-number inputs, schema snapshot, each tool on registered dataset cases, hidden text and other channels through the tool, text cached in the store and reused, cache off, renamed file refused, case scoping and every tool error code, malformed input, policy and history validated by the settlement-engine schemas, `get_policy_wording` (selected, uploaded, from the schedule, not reviewed, not printed), stdio transport |
 
-Total: **59 tests** (3 need the storage services: `docker compose -f deploy/storage.compose.yml up -d`). The extraction and OCR tests (80) are in `servers/document_reader`.
+Total: **66 tests** (3 need the storage services: `docker compose -f deploy/storage.compose.yml up -d`). The extraction and OCR tests (80) are in `servers/document_reader`.
 
 ---
 

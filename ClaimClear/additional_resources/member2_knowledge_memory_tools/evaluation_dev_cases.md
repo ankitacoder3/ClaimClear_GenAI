@@ -21,7 +21,7 @@ On Windows, set `PYTHONIOENCODING=utf-8` if the console can't print ₹.
 | 3. Policy | policy analyst | `get_policy`, `get_policy_wording`, `get_claim_history` |
 | 4. Extract claim and letter | document reader | **development stand-in** (`extract.py`), see below |
 | 5. Audit | settlement auditor | `expected_settlement`, `reproduce_deduction` for every row (plus COPAY or REJECTION) |
-| 6. Explain and check | explainer, critic | `clauses_for_rule` for every row's rule in the case's wording, `audit_settlement_letter`, the critic's figure check |
+| 6. Explain and check | explainer, critic | `clauses_for_rule` for every row's rule in the case's wording (with the `case_id`, so an uploaded wording `upload:doc_…` works; an upload has no rule map, which counts as a rule without a clause, as in the graph's explainer), `audit_settlement_letter`, the critic's figure check |
 | 7. Score | evaluation | overall verdict, each row's verdict, the policy-correct payable and the disputable amount, against `answers/` |
 
 Routes the run can end in:
@@ -39,7 +39,10 @@ the `{claim, letter}` it would produce:
 
 * **Synthetic cases:** the printed fields recorded for the bill and letter.
 * **gen-data cases:** the PDFs, parsed by rebuilding table rows from word positions (item rows,
-  day-wise rows, other bills, letter assessment rows, co-payment, rejection reason).
+  day-wise rows, other bills, letter assessment rows, co-payment, rejection reason). The letter's
+  closing paragraph ("the hospital may collect…", "authorised signatory", …) is never read into its
+  last row, and the letter's own admission date is read from its "Admission / discharge" line
+  (`LetterIn.admission`), so the engine can compare it with the bill's.
 
 Every gen-data letter reconciles exactly (claimed − deductions − co-pay = paid), and every gen-data
 bill adds up to its printed total. So differences in the results come from the checks, not from
@@ -58,6 +61,11 @@ Written to [`results/dev_cases.md`](../../development/dev_eval/dev_cases/results
 | synthetic | 22 | 22 | 21/22 | 20/20 | 14/14 | 21/21 |
 | gen-data | 20 | 20 | 19/20 | 69/74 | 14/17 | 16/19 |
 | all | 42 | 42 | 40/42 | 89/94 | 28/31 | 37/40 |
+
+False disputes: 1 of the 67 rows the answer files call `matches_policy` is called
+`does_not_match_policy` (gen-dev-50b4e6, a recorded decision, see below). The multi-agent graph gives
+the same results as this fixed workflow (C0) on all 42 cases. The 30 November held-out fixes changed no
+dev result.
 
 The first run, before the engine fixes below, gave synthetic 12/22 overall and 17/20 rows, and gen-data
 8/20 overall, 18/74 rows, 3/14 payable and 3/15 disputable. The run before the 18 November fixes (integrity
@@ -168,4 +176,50 @@ wording (`get_policy_wording` returns `not_reviewed`). The main limits match the
 (room 2% up to ₹5,000, ICU 5% up to ₹10,000, cataract 25% up to ₹40,000 per eye, ambulance ₹2,000,
 30/60 days). The longer waiting-period list there is 48 months, not 36.
 
-Improve these on the dev cases; never look at held-out results while doing it.
+## With an LLM reading the documents (30 November)
+
+The runs above read each case with the development stand-in. The graph runner can use the app's reader instead
+(Member 3's checked reader): `graph_dev_cases/run.py --llm-extract`, with the model in
+`CLAIMCLEAR_EXTRACTION_MODEL`. Scored with the same `score` as above:
+
+| 42 dev cases | Stand-in | `openai/gpt-4.1-mini` | `openai/gpt-6-luna` |
+|---|---|---|---|
+| Ran to a verdict | 42 | 42 | 27 |
+| Overall verdict right | 40 / 42 | 37 / 42 | 26 / 42 |
+| Row verdicts right | 89 / 94 | 88 / 93 | 20 / 20 (finished cases) |
+| Payable · disputable within ₹1 | 28 / 31 · 37 / 40 | 27 / 31 · 35 / 39 | 17 / 18 · 26 / 27 (finished cases) |
+| Reading fully right | – | 37 / 42 | 27 / 42 |
+| Cost of the run | free | $0.21 | $0.10 |
+
+`gpt-4.1-mini` loses three cases to misreading (a bill total and line count, letter rows and the policy number,
+one case left "can't be checked"). `gpt-6-luna` produced impossible values on 15 cases (negative amounts, empty
+or malformed line IDs, "inclusive" as a GST rate); the engine's input schemas refused them, so those reviews
+stopped rather than computing a wrong figure. The reader stays on `gpt-4.1-mini`.
+
+## Held-out cases
+
+The 53 held-out cases (40 gen-data, 13 synthetic) were run once on 30 November through the same steps.
+Their misses led to fixes from the wording, the IRDAI list or documents that contradict themselves
+(cumulative bonus, the modern-treatment sub-limit, conditionally payable items, a letter admission date
+that differs from the bill's, an unexplained bill-total gap, other charges dated outside the stay), each
+checked on the dev cases first.
+
+| Run | Overall verdict right | Row verdicts right | Payable right (±₹1) | Disputable right (±₹1) | False disputes |
+|---|---|---|---|---|---|
+| first run | 30/53 (56.6%) | 116/165 (70.3%) | 18/40 | 24/45 | 9/116 |
+| after the first batch of fixes | 34/53 | 122/165 (73.9%) | 20/40 | 28/45 | 7/116 |
+| after the second batch | 38/53 (71.7%) | 126/165 (76.4%) | 23/40 | 30/45 | 7/116 (6.0%) |
+
+The graph gives the same results as C0 on 53/53. Of the 15 still wrong, 10 are by design (mostly
+questions nobody answers in an unattended run, and the IRDAI 2020 decision) and 5 are gaps. Because the
+fixes came from these cases, the 53 are now seen and **not an unbiased score**.
+
+The unbiased number will come from the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in
+`Complete_Dataset/Golden_Evaluation`, which holds the 53 held-out cases plus these 17). They have not
+been run, so they stay unbiased for Member 1's final run on the frozen system.
+
+An uploaded policy wording works for reading, search, citations and the "not reviewed" warning, but
+verdicts still use the standard Arogya Sanjeevani limits (the settlement engine gives an `upload:` wording
+the default limits and says so in its warnings). That is deliberate; the fix is a reviewed rules file per wording.
+
+Improve the engine on the dev cases; never run the 17 new evaluation cases while doing it.

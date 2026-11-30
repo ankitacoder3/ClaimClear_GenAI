@@ -12,7 +12,7 @@ It never computes a rupee figure itself: every number comes from the servers.
 |---|---|
 | Install into | The **agents'** environment (Python 3.14 recommended), not the servers' `.venv` |
 | Depends on | `langchain-mcp-adapters` (0.3.x), `langchain-core`. The helper modules (`results`, `signals`, `case`, `critic`, `agents`, `config`) need nothing else |
-| Tests | 45 passing, including live runs against the four servers the agents use and a memory round trip |
+| Tests | 50 passing, including live runs against the four servers the agents use and a memory round trip |
 | Related | [How the agents connect to the servers](servers_integration.md) · [Settlement verification flow](../../docs/technology_and_app_flow.md#part-2-what-happens-when-a-user-asks-to-verify-a-settlement) |
 
 ---
@@ -156,7 +156,7 @@ Each function returns a route name you can use directly as a LangGraph condition
 | `questions_to_ask(settlement, rows)` | results | questions for `interrupt()`, without duplicates or advice on what to ask the insurer |
 | `disputable_rows(rows)` | row audits | `does_not_match_policy` rows with a positive difference |
 | `breakdown_requests(rows)` | row audits | rows where the user should ask the insurer for its working (`Q-BREAKDOWN-`) or its item list (`Q-ITEMS-`) |
-| `bill_inconsistencies(audit)` | `audit_settlement_letter` result | charges the bill repeats for the same day that the insurer paid twice: overall verdict `inconsistent_documents` |
+| `bill_inconsistencies(audit)` | `audit_settlement_letter` result | where the documents disagree with themselves, so the overall verdict is `inconsistent_documents`: charges the bill repeats for the same day that the insurer paid twice (unless a duplicate row removes them); a printed bill total that differs from its lines (`F-TOTAL-MISMATCH`) when no letter row is an "amount not supported by the itemised charges" row; and the letter audit's `document_disagreements` (a letter admission date that differs from the bill's). Charges dated outside the stay (`other_lines_outside_stay`) are not counted: a claim can merge pre- and post-hospitalisation bills. Each item has a `description` |
 | `after_letter_audit(audit)` | `audit_settlement_letter` result | `offer_grievance` only when something may be disputable, else `no_grievance` |
 
 ### `case`: arguments and answers
@@ -340,7 +340,7 @@ python -m pytest
 
 | File | Tests | Covers |
 |---|---|---|
-| `tests/test_helpers.py` | 33 | `results` (artifacts, JSON content of local tools, error parsing, actions including policy-kb codes), `signals` (every route, flags, untrusted channels, questions for the insurer kept out of the user's questions, bill inconsistencies), `case` (policy checks, every answer type), `critic` (figure parsing, allowed vs unsupported, wording), `agents` (only the grievance agent writes), `config` (HTTP from env for every server, stdio uses the servers' venv) |
+| `tests/test_helpers.py` | 38 | `results` (artifacts, JSON content of local tools, error parsing, actions including policy-kb codes), `signals` (every route, flags, untrusted channels, questions for the insurer kept out of the user's questions, bill inconsistencies: unpaid duplicates, an unexplained total gap, a gap the letter addresses, charges outside the stay not counted, a letter that disagrees with the bill), `case` (policy checks, every answer type), `critic` (figure parsing, allowed vs unsupported, wording), `agents` (only the grievance agent writes), `config` (HTTP from env for every server, stdio uses the servers' venv) |
 | `tests/test_toolkit_live.py` | 12 | Live against the agents' four servers over stdio: tools and per-agent lists, `schema("ClaimIn")`, SET-01 end to end with a replan, policy-kb search / clause / rule-map error, SET-01 remembered by `claimclear_memory` and its history fed back to the engine, an error raised with its action, the ask → answer → re-run loop, the reference script, policy_kb tools in-process (typed calls and errors) |
 
 The live tests skip without `langchain-mcp-adapters`. On a plain Python the helper tests still run.

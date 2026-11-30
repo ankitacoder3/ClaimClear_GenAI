@@ -370,6 +370,8 @@ case = {"claim": state["claim"], "policy": state["policy"], "history": state["hi
 5. Ask the model for a `span_id` per extracted field and keep them in `sources`. **Don't add extra keys to `claim` or `letter`**: the servers reject unknown fields.
 6. Copy **what the documents say**. Leave `category` and `non_payable` empty unless the bill states them, and **never set `condition_type`** from a guess: the engine works these out or asks.
 
+In the app this node is Member 3's **checked document reader** (`agents/orchestration/claimclear_graph/checked_extraction.py`, from `MAIN`; `CLAIMCLEAR_READER=classic` gives the original `extraction.llm_extractor`). It follows the steps above, reads the bill twice and keeps the reading that adds up, moves a co-pay printed among the deductions into `copay_amount`, and clears bill-line `non_payable` / `category` and letter-row `kind` so the engine decides them. Because it builds the letter form from `LetterIn`, it also fills the optional letter `admission` date. Member 3's figures on the 42 dev cases: 35/42 verdicts right with this reader (the development stand-in reader gives 40/42).
+
 ### Policy analyst
 
 * `get_policy(case_id)` → `policy`; `get_claim_history(case_id)` → `history` (default scope: current policy year, which sub-limits use).
@@ -429,6 +431,8 @@ Offer a grievance **only** for rows with `verdict == "does_not_match_policy"` an
 | `reproduce_deduction`: `not_verifiable` and `exhaustive == false` | → **replan** (same row, all hypotheses) |
 | `reproduce_deduction`: `Q-TIE-…` question | → `interrupt()` with that question (**tie between hypotheses**) |
 | `audit_settlement_letter`: `letter_arithmetic_gap != 0` | → mention the letter doesn't add up (it's in `warnings`) |
+| `audit_settlement_letter`: `signals.bill_inconsistencies` is not empty (a same-day charge paid twice; a printed bill total that differs from its lines (`F-TOTAL-MISMATCH`) with no "unitemised" letter row; a letter/bill disagreement in `document_disagreements`, e.g. the admission date) | → overall verdict **inconsistent documents** |
+| `reproduce_deduction`: `Q-ITEMS-…` question on a conditionally payable item (ECG electrodes, X-ray films, ...) | → `not_verifiable`: the question asks the insurer why the item was not payable here; never "may be disputable" |
 | `audit_settlement_letter`: `disputable_amount > 0` and the user wants to act | → grievance agent (**wants to dispute**) |
 | `audit_settlement_letter`: `disputable_amount == 0` | → no grievance offered (protects against false disputes) |
 | any `tool_error(...)` | → see the [error table](#5-reading-tool-results-and-errors) |
@@ -448,6 +452,7 @@ The `policy-kb` server ([servers/policy_kb](policy_kb.md#mcp-server-and-agent-to
 Rules:
 * Quote only text a policy-kb tool returned, with its `citation`.
 * `synthetic: true` means a test wording: never show it to a user as their policy.
+* An uploaded wording (`upload:doc_...`) is read, searched and cited like any other, but it has no rule map (`clauses_for_rule` → `NO_RULE_MAP`: use `search_clauses`), and the settlement engine still uses the standard Arogya Sanjeevani limits (its default rules) for it, as for any wording without a reviewed rules file, with a "not reviewed" warning in the result. A reviewed rules file for that wording would change this.
 * The server starts even before an index is built; then every call returns `INDEX_UNAVAILABLE`, and the explainer falls back to the engine's rule summaries (`servers/settlement_engine/engine/rules.py`, `RULE_REFS`), clearly marked as summaries, not policy wording.
 * The toolkit still has stubs (`claimclear_tools.stubs`) with the same names and shapes, used only when the server isn't connected; every stub result has `stub: true`. `ClaimClearToolkit(servers={}, local_tools=policy_kb.tools.make_tools(kb))` runs the real tools in-process instead.
 
@@ -487,8 +492,8 @@ Tool calls are cheap (about 15 ms each over a session), so E1 cost differences c
 
 * **Taking schemas at runtime** (`args_schema["$defs"]`, §7) means the document reader always extracts into the current shape.
 * **Fixed model IDs and prompts** live in Member 3's versioned config; **policy rules** live in the server's config (`CLAIMCLEAR_POLICY_RULES`). Neither side reaches into the other's.
-* **Separation the guide requires:** Member 3 tunes on development cases only. `var/dataset_map.json` and the held-out folder stay with Member 1.
-* **Weekly integration demo** on the shared branch: run SET-01 through the graph and check the ₹8,522.86.
+* **Separation the guide requires:** Member 3 tunes on development cases only. `var/dataset_map.json` and the held-out folder stay with Member 1. The 53 held-out cases were run once on 30 November and fixes followed, so they are seen now and no longer an unbiased score; the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in `Complete_Dataset/Golden_Evaluation`) have not been run, so they stay unbiased for Member 1's final run.
+* **Weekly integration demo** on the shared branch (`MAIN`, the default branch since 30 November): run SET-01 through the graph and check the ₹8,522.86.
 
 ---
 
@@ -548,7 +553,8 @@ ports 8101-8105, used in Docker). Each agent sees only its own tools (§4); the 
 refused unless the approved text's SHA-256 and the approval token match.
 
 Commands run from the `ClaimClear` folder (`.venv` for the servers, `.venv-agents` for the toolkit; on macOS/Linux
-`bin/python` instead of `Scripts/python.exe`). Expected results are from 23 November 2026.
+`bin/python` instead of `Scripts/python.exe`). Expected results are from 30 November 2026, without the storage services
+(PostgreSQL and MinIO tests skip).
 
 **1. Each server's own tests**, including its MCP layer and a snapshot of its tool schemas:
 
@@ -560,10 +566,10 @@ cd servers/policy_kb                    # or settlement_engine, case_records, do
 
 | Server | Expected |
 |---|---|
-| settlement-engine | 339 passed, 6 skipped (held-out split) |
-| policy-kb | 113 passed, 4 skipped (PostgreSQL, LangChain) |
-| case-records | 29 passed, 34 skipped (held-out split, PostgreSQL + MinIO) |
-| document-reader | 69 passed, 11 skipped (held-out split) |
+| settlement-engine | 362 passed |
+| policy-kb | 113 passed (116 with PostgreSQL; the LangChain test runs in `.venv-agents`) |
+| case-records | 63 passed, 3 skipped (66 with PostgreSQL + MinIO) |
+| document-reader | 80 passed |
 | insurer-portal | 13 passed |
 
 A schema change fails the snapshot test on purpose; regenerate it with `python -m <module> --dump-schemas >
@@ -617,7 +623,7 @@ cd agents/toolkit
 ../../.venv-agents/Scripts/python.exe -m pytest -q -o addopts=""
 ```
 
-Expected: **45 passed**.
+Expected: **50 passed**.
 
 **5. Every dev case through the servers:** `.venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py`
 (add `--http` to use the servers from step 2). Expected: 42 cases, 40/42 overall verdicts, 89/94 rows, 28/31

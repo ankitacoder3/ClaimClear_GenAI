@@ -22,7 +22,7 @@ It has two splits:
 | Split | Use | Who may see it |
 |---|---|---|
 | `dev` | building, testing and tuning the application | everyone on the team |
-| `heldout` | the final evaluation only, run once the system is frozen | the evaluation runner; never an agent, never anyone building the agents (Member 3) |
+| `heldout` | evaluation only; run once on 30 November, so now seen (the unbiased number comes from the 17 new evaluation cases, see [section 10](#10-what-the-dev-run-shows)) | the evaluation runner; never an agent, never anyone building the agents (Member 3) |
 
 ## 2. Where it is
 
@@ -39,7 +39,7 @@ development/dev_data/
         policies.json
         claim_history.json
       answers/<case_id>.json        the expected answer for each case
-    heldout/                        53 cases, the same layout
+    heldout/                        53 cases, the same layout; built by the same command
   wordings/                         the policy wording ClaimClear has reviewed (Go Digit Arogya Sanjeevani),
                                     its catalogue entry and its checked limits
 ```
@@ -115,6 +115,10 @@ shape the settlement engine takes.
   its own record. Uploads never have one.
 * **Deliberately missing.** One held-out synthetic case cites an invented policy number and has no
   record on purpose; `get_policy` answers `POLICY_NOT_FOUND`.
+* **Cumulative bonus.** `scripts/dataset.py build` reads "Cumulative bonus X% (₹...)" from a gen-data
+  policy schedule and stores the rupee figure as `cumulative_bonus` (0 when the schedule shows none).
+  The wording makes it part of the sum insured for the year, so the settlement engine adds it to the
+  sum insured left. Synthetic records have no such field; `get_policy` returns 0 for them.
 
 ## 6. Which policy wording a case uses
 
@@ -233,7 +237,7 @@ graph will call them, then scores it against the case's answer file. For each ca
 .venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py      # results in development/dev_eval/dev_cases/results/dev_cases.md
 ```
 
-**Latest run (20 November 2026):**
+**Latest run (30 November 2026, unchanged by the held-out fixes):**
 
 | | Synthetic | gen-data | All |
 |---|---|---|---|
@@ -243,6 +247,8 @@ graph will call them, then scores it against the case's answer file. For each ca
 | row verdicts right | 20 / 20 | 69 / 74 | 89 / 94 |
 | policy-correct payable right (within ₹1) | 14 / 14 | 14 / 17 | 28 / 31 |
 | disputable amount right (within ₹1) | 21 / 21 | 16 / 19 | 37 / 40 |
+
+False disputes: 1 of the 67 rows the answer files call `matches_policy` was called `does_not_match_policy` (gen-dev-50b4e6, cause 1 below). The multi-agent graph gives the same results as this fixed workflow (C0) on all 42 cases.
 
 Every case read its documents (163 documents, 1,157 pages) and its wording status. policy-kb returned a clause for every rule the rows cited except "GST follows the charge", which has no clause in the wording by design. The critic found no unsupported figure in any draft. Four cases raised guardrail flags: hidden text in three (one of them also an edited PDF) and a look-alike policy number on the bill in one.
 
@@ -328,9 +334,17 @@ syn-dev-014 now scores the payable right (₹3,24,425), so payable is 28/31. Tes
 | Payable 28 / 31 | 3 | gen-dev-50b4e6, 6a82b1, a0a2f1 (cause 1) |
 | Disputable 37 / 40 | 3 | gen-dev-50b4e6, 6a82b1, a0a2f1 (cause 1) |
 
-**With an LLM reading the documents** instead of the stand-in, fewer cases are right (39 / 42 reach an
-audit, 30 / 42 overall verdicts) because the model sometimes misreads a date, an amount or a table row.
-That is a document-reading limit, not a calculation one.
+**With an LLM reading the documents** instead of the stand-in, fewer cases are right because the model
+sometimes misreads a date, an amount or a table row. That is a document-reading limit, not a calculation
+one. Member 3's numbers (all 42 dev cases through the chat, same LLM judge; original reader → Member 3's
+checked reader → with its hallucination fix): verdict right 33 → 32 → 35, payable right 24 → 24 → 33,
+insurer paid right 34 → 33 → 40, judge passes 17 → 20 → 25. The stand-in gives 40 / 42.
+
+Scored by code instead of a judge (30 November; `graph_dev_cases/run.py --llm-extract`, the checked reader,
+model from `CLAIMCLEAR_EXTRACTION_MODEL`): `openai/gpt-4.1-mini` 37 / 42 overall, 88 / 93 rows, payable
+27 / 31, disputable 35 / 39, reading fully right 37 / 42 ($0.21). `openai/gpt-6-luna` reached a verdict on only
+27 cases (26 right): on 15 it produced impossible values (negative amounts, empty line IDs, "inclusive" as a
+GST rate) that the engine's schemas refused ($0.10). The reader stays on `gpt-4.1-mini`.
 
 #### Fixed on 18 November (no longer misses)
 
@@ -352,7 +366,19 @@ doesn't allow even when the insurer's arithmetic can't be rebuilt, matching each
 lines it names, and whole-claim checks (policy period, waiting-period list, a claim already settled, a
 test billed twice).
 
-Use the dev split to improve these. The held-out split measures the result once, at the end.
+Use the dev split to improve these.
+
+**Held-out run (30 November 2026).** The 53 held-out cases were run once, and the misses led to fixes
+from the wording, the IRDAI list or documents that contradict themselves (all 42 dev results stayed the
+same). After the fixes: overall verdict 38 / 53 (71.7%), row verdicts 126 / 165 (76.4%), payable 23 / 40,
+disputable 30 / 45, false disputes 7 / 116 (6.0%); the graph matches the fixed workflow on 53 / 53. The
+first run gave 30 / 53 overall and 116 / 165 rows. Because the fixes came from these cases, the 53 are now
+seen and **not an unbiased score**. Of the 15 still wrong, 10 are by design (mostly questions nobody answers
+in an unattended run, and the IRDAI 2020 decision) and 5 are gaps the engine does not cover yet.
+
+The unbiased number will come from the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in
+`Complete_Dataset/Golden_Evaluation`, which holds the 53 held-out cases plus these 17). They have not
+been run, so they stay unbiased for Member 1's final run on the frozen system.
 
 ## 11. Rules
 
@@ -400,8 +426,9 @@ Every case the application is developed and evaluated on, from both sources, in 
 | `heldout/` | 13 | 40 | 53 |
 
 > **Held-out is for final evaluation only.** Never register it into a development store, never give
-> it to an agent, and never show it to anyone building the agents (Member 3). `answers/` is the
-> answer key in both splits: scoring code reads it, agents never do.
+> it to an agent, and never show it to anyone building the agents (Member 3). It is built the same
+> way as `dev`. `answers/` is the answer key in both splits: scoring code reads
+> it, agents never do.
 
 ### Layout
 

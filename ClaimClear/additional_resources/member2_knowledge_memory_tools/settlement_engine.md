@@ -12,8 +12,8 @@ How these tools plug into Member 3's LangGraph agents (environments, connection,
 
 | | |
 |---|---|
-| Status | Signature challenge A, steps 2–4 done: **engine**, **hypothesis library** (51 hypotheses) and **matcher**, served by the **`settlement-engine` MCP server** (4 read-only tools). |
-| Tests | 321 passing in the project venv. All five settlement letters (SET-01 to SET-05) give the manifest's expected verdict on every row, plus the right disputable and unverifiable amounts, directly and through the MCP tools. |
+| Status | Signature challenge A, steps 2–4 done: **engine**, **hypothesis library** (52 hypotheses: 22 correct methods and 30 known wrong ones, one of them method-only) and **matcher**, served by the **`settlement-engine` MCP server** (4 read-only tools). |
+| Tests | 362 passing in the project venv. All five settlement letters (SET-01 to SET-05) give the manifest's expected verdict on every row, plus the right disputable and unverifiable amounts, directly and through the MCP tools. |
 | Dependencies | Engine: Python 3.10+ standard library only. MCP server: `mcp==2.3.0` (brings pydantic). Tests: `pytest`. |
 
 ---
@@ -159,6 +159,8 @@ servers/settlement_engine/
 │   ├── categories.py         bill-line categorisation, room-linked table, Annexure A item lists
 │   ├── calculators.py        one pure function per policy rule
 │   ├── engine.py             compute_settlement(): runs the rules in order, builds facts
+│   ├── identifiers.py        canonical policy numbers (look-alike characters mapped)
+│   ├── integrity.py          document integrity findings (facts that cannot all be true)
 │   ├── hypotheses.py         the hypothesis library: correct and documented wrong methods
 │   ├── matcher.py            classify_row(), reproduce_row(), reproduce_letter_row(), audit_letter()
 │   ├── dataset.py            adapter: development/dev_data/dataset answers + reference -> engine inputs and letters
@@ -168,12 +170,12 @@ servers/settlement_engine/
 │   ├── schemas.py            pydantic tool inputs (CaseIn, LetterIn, ...) and outputs (SettlementOut, ...)
 │   ├── convert.py            schemas <-> engine dataclasses; dataset case -> JSON payload
 │   ├── app.py                MCPServer with the four tools, error codes, server-side policy rules
-│   └── __main__.py           python -m mcp_server [--transport stdio|streamable-http] [--dump-schemas]
+│   └── __main__.py           python -m mcp_server [--transport stdio|streamable-http] [--dump-schemas] [--case-payload ID]
 └── tests/
     ├── conftest.py           fixtures (rules, dataset_dir)
     ├── factories.py          builders for hand-made claims and letters, incl. the plan's worked example
     ├── snapshots/            settlement_engine_tools.json: the pinned tool schemas
-    └── test_*.py             321 tests (see Tests)
+    └── test_*.py             362 tests (see Tests)
 ```
 
 ---
@@ -228,9 +230,10 @@ document reader (M3) ──► Claim, BillLine[]       case-records (M2) ──�
 | 7 | **ICU cap** per day, plus the GST on the excess | `icu_cap`, `gst_follows_charge` | |
 | 8 | **Proportionate deduction** on associated expenses only, if a room was above the cap | `proportionate_deduction` | IRDAI 2020 exclusions applied in code |
 | 9 | **Cataract sub-limit** per eye, net of what was used earlier this policy period | `cataract_limit` | |
-| 10 | **Admissible** = claimed − deductions 5–9 | — | |
+| 9b | **Modern treatment sub-limit**: a listed modern treatment method, capped at 50% of sum insured per policy period, net of what modern treatments used earlier this period | `modern_treatment_limit` | Deduction `D-MODERN`, before co-pay. See [below](#modern-treatment-sub-limit-calculatorsmodern_treatment_limit-modern_used_this_period) |
+| 10 | **Admissible** = claimed − deductions 5–9b | — | |
 | 11 | **Co-pay** on the admissible amount | `copay` | Always after every other deduction |
-| 12 | **Payable** = admissible − co-pay, capped at the sum insured left this policy period | `sum_insured` | A cap shows up as a `sum_insured_exhausted` deduction |
+| 12 | **Payable** = admissible − co-pay, capped at the sum insured left this policy period (sum insured + cumulative bonus − already paid) | `sum_insured` | A cap shows up as a `sum_insured_exhausted` deduction |
 
 **Rounding.** All arithmetic uses `Decimal`. Each reported figure (each deduction, the admissible amount, the co-pay) is rounded to paise, half-up, and later steps use the rounded figures, as a settlement letter does. Example: SET-01's insurer co-pay ₹4,583.9285 → ₹4,583.93.
 
@@ -247,6 +250,7 @@ Limits come from `development/dev_data/dataset/policy_rules.json` (loaded by `ru
 | Room rent per day | lower of 2% of sum insured and ₹5,000 |
 | ICU per day | lower of 5% of sum insured and ₹10,000 |
 | Cataract per eye per policy period | lower of 25% of sum insured and ₹40,000 |
+| Modern treatment methods per policy period | 50% of sum insured (`modern_treatment_pct_of_sum_insured`; not in the dataset file, so the default 50 applies; Go Digit's rules file sets 50 from clause C.6) |
 | Co-pay | 5% |
 | Initial waiting period | 30 days |
 | Listed-illness waiting periods | 24 and 36 months |
@@ -279,6 +283,7 @@ Limits come from `development/dev_data/dataset/policy_rules.json` (loaded by `ru
 
 * A line is non-payable if the bill extraction says so (`BillLine.non_payable=True`). If the bill says nothing (`None`), the engine checks the item against IRDAI's standard list, Annexure A of the wording (`categories.ANNEXURE_A`: List I items not covered, such as mineral water, crepe bandage, nebuliser kit; List II items subsumed into room charges, such as file opening, documentation, admission kit; List III items subsumed into procedure charges, such as gauze, cotton, eye kit and drape; List IV items subsumed into the cost of treatment, such as registration and urine bag), plus the dataset's own items (`categories.NON_PAYABLE_PATTERN`). The check runs **only** on consumables and unknown lines. An explicit `False` always wins.
 * Items whose Annexure entry says they are payable in some case (sterile gloves, ECG electrodes, X-ray film, razors for site preparation, HIV kit before surgery) are left out of the table, so the engine never disallows them on a keyword alone. The deduction's description names the list ("Non-payable item: Urine bag (Annexure A List IV)").
+* **Conditionally payable items** (`categories.conditionally_payable()`: ECG electrodes, X-ray films, razors, instrument rental, HIV kit, mouthwash, lozenges, mortuary charges). When an insurer deducts one, the bill can't show whether this was a case the list pays, so the matcher calls the row `not_verifiable` with the question `Q-ITEMS-<row>` (ask the insurer why none of it was payable), never "may be disputable". The wrong method "payable item listed as non-payable" (`nonpay_payable_item_listed`) skips these items.
 * Some insurers' copies add a note to an item (Go Digit pays a urine bag "where medically necessary"). The engine applies the plain list.
 * Deduction = line amount + its GST. A non-payable line is also left out of the proportionate base.
 * Example (SET-02): "Consumables – gloves, masks, syringes, caps" **₹3,360**.
@@ -290,6 +295,14 @@ Limits come from `development/dev_data/dataset/policy_rules.json` (loaded by `ru
 * Limit left = per-eye limit − amount already paid for cataract on **the same eye** in **the same policy period** (from claim history). Both eyes → two limits.
 * Applied to what is left after steps 5–8, and before co-pay.
 * Example (SET-03): SI ₹2,00,000 → min(₹50,000, ₹40,000) = **₹40,000**. Claim ₹38,500 is under it, so there is no deduction and the payable is ₹36,575. The insurer used 15% of sum insured (₹30,000).
+
+### Modern treatment sub-limit (`calculators.modern_treatment_limit`, `modern_used_this_period`)
+
+* Triggered when the diagnosis, procedure or any line names one of the modern treatment methods the wording lists (Go Digit C.6, A–L), for example robotic surgery, laser vaporisation of the prostate, intravitreal injections, stereotactic radiosurgery, immunotherapy or stem-cell therapy (`calculators.is_modern_treatment`). Only words that name the method count: a plain "laser" or "injection" is not enough.
+* Limit = `modern_treatment_pct_of_si% × sum insured` (50% by default; `modern_treatment_pct_of_sum_insured` in the rules file).
+* Limit left = limit − amount already paid this policy period for modern treatment methods (from claim history, by `settled_amount`, as for cataract). Fact `F-MODERN-LIMIT`.
+* Applied to what is left after steps 5–9, and before co-pay. Anything above the limit left is the deduction `D-MODERN` (kind `modern_treatment_limit`).
+* Example (`tests/test_modern_treatment_bonus.py`): SI ₹2,00,000 → limit ₹1,00,000. Laser prostate surgery, ₹1,41,200 left after the earlier steps, no earlier modern treatment this year → deduction **₹41,200**, co-pay 5% of ₹1,00,000 = ₹5,000, payable ₹95,000.
 
 ### Waiting periods (`calculators.waiting_period`)
 
@@ -319,8 +332,10 @@ Examples: SET-05 has first inception 1 Feb 2022 and admission 25 Mar 2026, so 49
 
 ### Sum insured (`calculators.remaining_sum_insured`)
 
-* Left = sum insured − Σ settled amounts of earlier claims on the same policy whose admission falls in the current policy period. Claims that aren't `settled`, claims on other policies, claims from other policy years and the claim itself are ignored.
+* Left = sum insured + cumulative bonus − Σ settled amounts of earlier claims on the same policy whose admission falls in the current policy period. Claims that aren't `settled`, claims on other policies, claims from other policy years and the claim itself are ignored.
+* The cumulative bonus is part of the limit (Go Digit B.11, B.51): `Policy.cumulative_bonus`, in rupees from the schedule, default 0. The fact `F-SI-REMAINING` shows it in its formula (`4,00,000 + cumulative bonus 40,000 - earlier claims this period`).
 * If payable > left, the difference becomes a `sum_insured_exhausted` deduction and payable = left.
+* Example: SI ₹4,00,000, cumulative bonus ₹40,000, ₹1,66,250 already paid this period → left **₹2,73,750** (₹2,33,750 without the bonus).
 
 ---
 
@@ -331,7 +346,7 @@ Hospital bills use free text, so `categories.categorise()` maps each description
 | Category | Example descriptions | Room-linked? (proportionate cut may apply) |
 |---|---|---|
 | `room` | Private room, Semi-private ward | No (handled by the room cap) |
-| `icu` | ICU charges, Cardiac ICU | **No** (IRDAI 2020) |
+| `icu` | ICU charges, Cardiac ICU, HDU / high-dependency unit | **No** (IRDAI 2020) |
 | `nursing` | Nursing and duty doctor charges, RMO | Yes |
 | `professional_fees` | Surgeon fee, Anaesthetist fee, Consultant visits, Physician rounds, …ologist fee | Yes |
 | `operation_theatre` | Operation theatre charges, OT and day-care bed charges, Cath lab | Yes |
@@ -378,6 +393,7 @@ deducts anything because of them: each finding is an `integrity` fact (`rule_ref
 | `room_days_exceed_stay` | Room + ICU days billed exceed the nights of the stay + 1 | yes |
 | `inpatient_lines_outside_stay` | Every dated room, nursing, surgeon and theatre line falls outside the header's stay | yes |
 | `some_inpatient_lines_outside` | Only some do (a typing slip is possible) | no |
+| `other_lines_outside_stay` | Another charge on the bill (pharmacy, tests, ...) is dated outside the stay. Reported only: the toolkit does not count it as inconsistent documents, because a claim can merge pre- and post-hospitalisation bills. Not raised when `inpatient_lines_outside_stay` already fired | no |
 | `gstin_malformed` | The hospital's GSTIN (`ClaimIn.hospital_gstin`) is not 15 characters in the official pattern | yes |
 | `split_invoices` | One stay is billed on two or more invoice numbers (`ClaimIn.bill_numbers`). The claim adds them up; the split is reported because it can keep each invoice under an insurer's approval limit. Never deducted, never used to confirm a rejection | no |
 
@@ -421,7 +437,7 @@ All in `engine/models.py`. Amounts are `Decimal`; dates are `datetime.date`.
 
 **`BillLine`**: `line_id`, `description`, `amount` (before GST), `qty`, `rate`, `gst_pct`, `non_payable` (`True` / `False` / `None`), `category` (optional), `date`.
 
-**`Policy`**: `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product`.
+**`Policy`**: `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product`, `wording_uin`, `wording_source`, `cumulative_bonus` (rupees added to the sum insured for the policy year; default 0).
 
 **`PastClaim`**: `claim_id`, `policy_no`, `admission`, `status`, `settled_amount`, `diagnosis`, `procedure`.
 
@@ -471,8 +487,9 @@ Fact IDs are **stable**: the same input always gives the same IDs, so the critic
 | `F-PROP-LINKED` | Base the proportionate cut applies to, with line IDs |
 | `F-PROP-EXCLUDED` | Lines the cut may not touch, with line IDs and categories |
 | `F-CATARACT-LIMIT`, `F-CATARACT-REMAINING` | Cataract limit per eye, and how much is left |
+| `F-MODERN-LIMIT` | Modern treatment limit left this policy period (only for a modern treatment claim) |
 | `F-<deduction_id>` | One per deduction, e.g. `F-D-ROOM-L01`, `F-D-PROPORTIONATE` |
-| `F-ADMISSIBLE`, `F-COPAY`, `F-SI-REMAINING`, `F-PAYABLE` | Steps 10–12 |
+| `F-ADMISSIBLE`, `F-COPAY`, `F-SI-REMAINING`, `F-PAYABLE` | Steps 10–12 (`F-SI-REMAINING` includes any cumulative bonus) |
 
 | Deduction kind | Deduction ID pattern |
 |---|---|
@@ -483,11 +500,12 @@ Fact IDs are **stable**: the same input always gives the same IDs, so the critic
 | `proportionate_deduction` | `D-PROPORTIONATE` |
 | `non_payable` | `D-NONPAY-<line>` |
 | `cataract_limit` | `D-CATARACT` |
+| `modern_treatment_limit` | `D-MODERN` |
 | `waiting_period` | `D-WAITING` (the whole claim) |
 | `sum_insured_exhausted` | `D-SUM-INSURED` |
 | `duplicate_line` | `D-DUPLICATE-<line>` |
 
-`rules.RULE_REFS` maps every `rule_ref` to a one-line summary. The `clause` values stay empty **on purpose**: clause numbers depend on the insurer's wording, so they live per wording in policy-kb's rule map (`servers/policy_kb/policy_kb/rule_maps/<UIN>.json`; Go Digit: `GODHLIP24179V022324.json`). Resolve a citation with `kb.clauses_for_rule(rule_ref)`, which returns e.g. `copay` → E.28.3. A rule with no mapped clause (`gst_follows_charge` for Go Digit) must be treated by the critic as a missing citation.
+`rules.RULE_REFS` maps every `rule_ref` to a one-line summary. The `clause` values stay empty **on purpose**: clause numbers depend on the insurer's wording, so they live per wording in policy-kb's rule map (`servers/policy_kb/policy_kb/rule_maps/<UIN>.json`; Go Digit: `GODHLIP24179V022324.json`). Resolve a citation with `kb.clauses_for_rule(rule_ref)`, which returns e.g. `copay` → E.28.3 and `modern_treatment_limit` → C.6. A rule with no mapped clause (`gst_follows_charge` for Go Digit) must be treated by the critic as a missing citation.
 
 ---
 
@@ -530,6 +548,7 @@ All candidate figures are rounded to paise. Candidates of ₹0 are ignored.
 | cataract | `cataract_15pct_si` | ✘ | Limit = 15% of SI | SET-03 R1 ₹8,500 |
 | cataract | `cataract_pct_only`, `cataract_max_only` | ✘ | One half of the limit ignored | |
 | cataract | `cataract_mixes_policy_years` | ✘ | Earlier policy years' cataract claims subtracted | |
+| modern_treatment | `modern_treatment_policy` | ✔ | Modern treatment above 50% of SI less this period's modern treatment claims (no wrong method of its own: a wrong % is caught as more than the policy allows) | |
 | copay | `copay_policy` | ✔ | 5% of the policy-correct admissible amount | SET-02 co-pay |
 | copay | `copay_on_insurer_base` | method | 5% of the insurer's admissible amount | SET-01, 03, 04 co-pay |
 | copay | `copay_on_claimed` | ✘ | 5% of the whole bill | |
@@ -538,7 +557,7 @@ All candidate figures are rounded to paise. Candidates of ₹0 are ignored.
 | waiting_period | `waiting_period_policy` | ✔ | Waiting periods from first inception | |
 | waiting_period | `waiting_from_renewal` | ✘ | Counted from the current policy year's start | SET-05 rejection |
 | waiting_period | `waiting_pre_existing_assumed` | ✘ | 36-month pre-existing period applied without basis | |
-| sum_insured | `sum_insured_policy` | ✔ | Sum insured less this period's claims | |
+| sum_insured | `sum_insured_policy` | ✔ | Sum insured plus cumulative bonus, less this period's claims | |
 | sum_insured | `si_mixes_policy_years` | ✘ | Earlier policy years' claims subtracted too | |
 
 Some hypotheses carry a `question` used when they tie with another. For example, `prop_incl_pharmacy` asks "Does the hospital charge different medicine prices depending on the room type?".
@@ -553,13 +572,13 @@ Some hypotheses carry a `question` used when they tie with another. For example,
 
 ### Inputs
 
-**`SettlementLetter`**: `letter_id`, `letter_type` (`settlement` or `rejection`), `claimed_amount`, `rows: tuple[LetterRow, ...]`, `paid_amount`, `copay_amount`, `rejection_reason`. This is what the document reader extracts from the letter, and only that. `dataset.load_letter("SET-01")` builds one from the manifest without copying any expected answers (a test checks this).
+**`SettlementLetter`**: `letter_id`, `letter_type` (`settlement` or `rejection`), `claimed_amount`, `rows: tuple[LetterRow, ...]`, `paid_amount`, `copay_amount`, `rejection_reason`, and optionally `admission` (the admission date the letter prints, compared with the bill's). This is what the document reader extracts from the letter, and only that. `dataset.load_letter("SET-01")` builds one from the manifest without copying any expected answers (a test checks this).
 
 **`LetterRow`**: `row_id`, `particulars`, `amount`, `reason`, and optionally `kind`.
 
 ### Step by step (`reproduce_row`)
 
-1. **Classify the row** with `classify_row(particulars, reason)` using an ordered keyword table (`ROW_PATTERNS`): co-pay, room GST, ICU GST, proportionate, ICU, room rent, non-payable, cataract, waiting period, sum insured, else `unspecified`. A `kind` given by the caller wins (`kind_source` says which).
+1. **Classify the row** with `classify_row(particulars, reason)` using an ordered keyword table (`ROW_PATTERNS`): co-pay, room GST, ICU GST, proportionate, ICU, room rent, non-payable, cataract, modern treatment, waiting period, sum insured, else `unspecified`. A `kind` given by the caller wins (`kind_source` says which).
 2. **Policy figure** for that kind from the engine (for example the sum of all room-excess deductions; co-pay from `F-COPAY`; `0` for an unspecified row).
 3. **Test hypotheses.** By default, every hypothesis for the kind. With `hypothesis_ids`, only those picked by the auditor agent, plus the correct method for the kind, which is always tested. An **unspecified** row ("Other deductions") is tested against every hypothesis except co-pay, whole-claim rejection and kinds the letter already shows on rows of their own, so the same rupees are never explained twice.
 4. **Keep matches** within **₹1** of the insurer's figure.
@@ -576,9 +595,10 @@ Some hypotheses carry a `question` used when they tie with another. For example,
 | `not_verifiable` | Nothing tested reproduces it, but not everything was tested | `None` | — (`exhaustive=False`; the explanation lists what is left: replan) |
 | `does_not_match_policy` | Nothing reproduces it after testing everything, and the insurer took **more** than the policy figure | `None` | `Q-BREAKDOWN-<row>`: ask the insurer how it worked the figure out and which clause it relies on |
 | `not_verifiable` | As above, but the row names a line the engine doesn't recognise | `None` | `Q-ITEM-<row>`: is the item on the policy's non-payable list? |
-| `not_verifiable` | As above, but a sum-insured or cataract row and the engine was given no claim history | `None` | `Q-HISTORY-<row>`: were there earlier claims this policy year? |
+| `not_verifiable` | As above, but a sum-insured, cataract or modern-treatment row and the engine was given no claim history | `None` | `Q-HISTORY-<row>`: were there earlier claims this policy year? |
 | `not_verifiable` | As above, but a rejection saying the hospitalisation was already settled, and no such claim is in the history | `None` | — (the engine only sees the history it is given) |
 | `not_verifiable` | As above, but the deduction is part of a line that groups many items ("Pharmacy items not payable as per annexure") | `None` | `Q-ITEMS-<row>`: ask the insurer which items make it up |
+| `not_verifiable` | As above, but a non-payable row naming a conditionally payable item (ECG electrodes, X-ray film, ...) | `None` | `Q-ITEMS-<row>`: ask the insurer why none of it was payable here |
 | `not_verifiable` | Nothing reproduces it after testing everything, and it isn't more than the policy figure | `None` | `Q-BREAKDOWN-<row>` |
 | `not_verifiable` | The engine needs information first | `None` | the engine's questions |
 
@@ -591,7 +611,7 @@ Some hypotheses carry a `question` used when they tie with another. For example,
 1. Runs the engine on the bill.
 2. Builds the rows: the letter's rows, plus **`COPAY`** if the letter shows a co-pay, plus **`REJECTION`** for a rejection letter. The rejection row is the whole claimed amount; it is a `waiting_period` row if the reason mentions a waiting period, otherwise `unspecified`.
 3. Audits every row.
-4. Checks the letter: **arithmetic** (claimed − rows − co-pay − paid; a gap over ₹1 is a warning and `letter_arithmetic_gap`) and the **claimed amount** against the bill.
+4. Checks the letter: **arithmetic** (claimed − rows − co-pay − paid; a gap over ₹1 is a warning and `letter_arithmetic_gap`) and the **claimed amount** against the bill. When the letter prints an admission date that differs from the bill's, the disagreement goes into `document_disagreements` (and the warnings); the toolkit then gives the overall verdict "inconsistent documents".
 5. Rupee summary, all after co-pay:
 
 | Field | How |
@@ -621,8 +641,9 @@ If the engine needs information, every row is `not_verifiable`, the summary amou
 | stdio | `python -m mcp_server` | Development; the agent process launches it |
 | Streamable HTTP | `python -m mcp_server --transport streamable-http --host 0.0.0.0 --port 8101` | Docker Compose (endpoint `http://<host>:8101/mcp`) |
 | Schemas | `python -m mcp_server --dump-schemas` | Prints every tool's annotations and input/output JSON schema |
+| Case payload (dev only) | `python -m mcp_server --case-payload SET-01` | Prints a dataset case as `claim` / `letter` tool arguments and exits |
 
-Logs go to stderr (stdout carries the protocol on stdio).
+Logs go to stderr (stdout carries the protocol on stdio). `--case-payload` and `--dump-schemas` always write UTF-8, whatever the console: the payload prints ₹, and on Windows a piped stdout would otherwise be cp1252 and crash. Callers read the output as UTF-8 (the live graph tests do).
 
 Example client config for stdio:
 
@@ -648,7 +669,7 @@ All four are **read-only**: annotated `read_only_hint=true`, `destructive_hint=f
 |---|---|---|---|
 | `expected_settlement` | `case` | `SettlementOut`: status, deductions with formula and `rule_ref`, admissible, co-pay, payable, facts, questions, line views, warnings | Settlement auditor, critic |
 | `reproduce_deduction` | `case`, `letter`, `row_id`, optional `hypothesis_ids` | `RowAuditOut`: verdict, insurer's method, policy amount, difference, matches, `tested`, `exhaustive`, questions | Settlement auditor (ReAct loop) |
-| `audit_settlement_letter` | `case`, `letter`, optional `hypothesis_ids` | `LetterAuditOut`: every row plus payable, paid, disputable, unverifiable, overpaid, letter arithmetic, deductions not on the letter, and the full settlement | Critic, C0/C1 baselines |
+| `audit_settlement_letter` | `case`, `letter`, optional `hypothesis_ids` | `LetterAuditOut`: every row plus payable, paid, disputable, unverifiable, overpaid, letter arithmetic, deductions not on the letter, `document_disagreements`, and the full settlement | Critic, C0/C1 baselines |
 | `list_hypotheses` | optional `kind` | `HypothesisListOut`: ID, kind, correct, method-only, title, description | Settlement auditor (to pick hypotheses) |
 
 The plan's table lists three tools. `audit_settlement_letter` is an addition: one call that runs `reproduce_deduction` on every row and adds the summary. The critic and the fixed-workflow baseline need exactly that.
@@ -662,9 +683,9 @@ The plan's table lists three tools. `audit_settlement_letter` is an addition: on
 | `CaseIn` | `claim: ClaimIn`, `policy: PolicyIn`, `history: list[PastClaimIn]` (≤ 200) |
 | `ClaimIn` | `claim_id`, `policy_no`, `admission`, `discharge`, `lines` (1–500 `BillLineIn`), `diagnosis`, `procedure`, `discount`, `printed_total`, `condition_type`, `room_priced_by_category` |
 | `BillLineIn` | `line_id`, `description`, `amount`, `qty`, `rate`, `gst_pct`, `non_payable`, `category`, `date` |
-| `PolicyIn` | `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product` |
+| `PolicyIn` | `policy_no`, `sum_insured`, `period_start`, `period_end`, `first_inception`, `holder`, `insurer`, `product`, `wording_uin`, `wording_source`, `cumulative_bonus` (≥ 0, default 0) |
 | `PastClaimIn` | `claim_id`, `policy_no`, `admission`, `status`, `settled_amount`, `diagnosis`, `procedure` |
-| `LetterIn` | `letter_id`, `letter_type` (`settlement` / `rejection`), `claimed_amount`, `rows` (≤ 50 `LetterRowIn`), `paid_amount`, `copay_amount`, `rejection_reason` |
+| `LetterIn` | `letter_id`, `letter_type` (`settlement` / `rejection`), `claimed_amount`, `rows` (≤ 50 `LetterRowIn`), `paid_amount`, `copay_amount`, `rejection_reason`, `admission` (optional date the letter prints) |
 | `LetterRowIn` | `row_id`, `particulars`, `amount`, `reason`, `kind` |
 
 Validation, before any tool runs:
@@ -758,7 +779,7 @@ python -m pytest
 | File | Tests | Covers |
 |---|---|---|
 | `test_money.py` | 15 | Decimal conversion, half-up rounding to paise, calendar-month arithmetic |
-| `test_categories.py` | 31 | Keyword categorisation of real dataset descriptions, non-payable keywords, room-linked table, IRDAI exclusions can't be overridden |
+| `test_categories.py` | 34 | Keyword categorisation of real dataset descriptions, non-payable keywords, room-linked table, IRDAI exclusions can't be overridden |
 | `test_caps.py` | 15 | Room and ICU caps at, above and below the limit; GST on the excess; ICU never triggers proportionate; zero-night day care |
 | `test_proportionate.py` | 9 | Worked example ₹21,400; excluded categories; mid-stay room change; GST on linked lines; user overrides; unknown line asks |
 | `test_non_payable.py` | 5 | Bill flag, keyword fallback, explicit `False`, GST, excluded from the proportionate base |
@@ -767,15 +788,18 @@ python -m pytest
 | `test_copay_sum_insured.py` | 6 | Co-pay order and rounding, sum insured cap, other years / unsettled / own claim ignored |
 | `test_engine_flow.py` | 9 | Reconciliation, every deduction has a fact and a rule, stable fact IDs, total mismatch, discount, policy-period question, JSON output |
 | `test_settlement_letters.py` | 27 | SET-01 to SET-05: payable vs hand-worked figure and manifest, gap = disputable + unverified, per-row expected amounts, rules file = defaults |
-| `test_hypotheses.py` | 28 | Registry (one correct per kind, all documented), every wrong hypothesis on a hand-worked case: room, ICU, seven proportionate variants, non-payable, cataract, co-pay, waiting period, sum insured |
-| `test_matcher.py` | 34 | Single-row audit in the context of its letter, row classification, ₹1 tolerance, single method, equivalent methods merged, real tie with a question, breakdown question, partial test then replan, under-deduction, unspecified rows, whole-letter summary, overpayment never disputable, letter arithmetic, needs-information, correct and unexplained rejections, JSON |
+| `test_hypotheses.py` | 29 | Registry (one correct per kind, all documented), every wrong hypothesis on a hand-worked case: room, ICU, seven proportionate variants, non-payable, cataract, co-pay, waiting period, sum insured |
+| `test_matcher.py` | 35 | Single-row audit in the context of its letter, row classification, ₹1 tolerance, single method, equivalent methods merged, real tie with a question, breakdown question, partial test then replan, under-deduction, unspecified rows, whole-letter summary, overpayment never disputable, letter arithmetic, needs-information, correct and unexplained rejections, JSON |
 | `test_letter_audits.py` | 25 | SET-01 to SET-05: every row's verdict and the disputable and unverifiable amounts against the manifest, methods identified, co-pay rows, no false alarm on SET-02, the loader copies no answers |
-| `test_letter_gaps.py` | 15 | SET-06 to SET-35 cases the first version got wrong or couldn't run: unmarked lines follow the non-payable list, rows that split the items, the same service twice on one day, daily charges that aren't duplicates, bills without an admission date, look-alike policy numbers |
+| `test_letter_gaps.py` | 17 | SET-06 to SET-35 cases the first version got wrong or couldn't run: unmarked lines follow the non-payable list, rows that split the items, the same service twice on one day, daily charges that aren't duplicates, bills without an admission date, look-alike policy numbers |
 | `test_wording_rules.py` | 9 | Per-wording limits: the Go Digit rules file, a catalogue wording uses its own rules, uploaded and unknown wordings use the standard ones and say so, the UIN validated |
-| `test_mcp_server.py` | 32 | Tools listed read-only, schema snapshot, each tool on dataset cases (incl. needs-information, replan, co-pay and rejection rows, all five letters), every error code, six kinds of invalid input, reserved row IDs, server-side rules, payload round trip, stdio transport. Skipped without `mcp` |
+| `test_mcp_server.py` | 33 | Tools listed read-only, schema snapshot, each tool on dataset cases (incl. needs-information, replan, co-pay and rejection rows, all five letters), every error code, six kinds of invalid input, reserved row IDs, server-side rules, payload round trip, `--case-payload` prints UTF-8 through a pipe, stdio transport. Skipped without `mcp` |
 | `test_dev_case_gaps.py` | 39 | The gaps the gen-data dev cases showed, each on a hand-worked case: Annexure A items, a listed item no longer blocking the proportionate deduction, unexplained over-deductions called out, ambulance limit, cover window, rows measured against the lines they name, partial cuts on grouped lines, row kinds, room-and-ICU rows, already-settled claims, policy-period rejections, waiting-period lists, unitemised amounts, cataract limit shared between eyes, every rule in the policy-kb map |
+| `test_integrity.py` | 19 | Document integrity findings (impossible dates, room days beyond the stay, lines dated outside the stay, GSTIN format, split invoices, other charges outside the stay reported only), findings are facts and warnings never deductions, rejections confirmed by definite findings |
+| `test_letter_settles.py` | 5 | What the insurer's letter settles: a paid claim's accepted condition, nothing assumed for a rejection, rows that can't be checked before or after the co-pay |
+| `test_modern_treatment_bonus.py` | 9 | Cumulative bonus in the sum insured left and the payable cap, modern treatment methods recognised by name only, the 50% limit from the rules, capped before the co-pay, earlier modern treatment this year, a modern-treatment row audited, a letter admission date that disagrees with the bill |
 
-Total: **321 tests** in the project venv.
+Total: **362 tests** in the project venv.
 
 **Expected answers are never generated by this engine.** The SET figures come from the hand-worked values in the dataset's answer files (`development/dev_data/dataset/*/answers/`, checked by Member 1's `verify_dataset.py` on `master`); every other expected value was worked out by hand and is written into the test. If a test fails, check the arithmetic by hand before changing the expected value.
 
@@ -794,10 +818,11 @@ These are choices made in code where the wording or the verdict policy isn't set
 | GST on room-linked lines | `engine.py` step 8 | Cut in the same proportion as the line |
 | Hospital discount | `engine.py` step 2 | Subtracted from the claimed total, not spread over lines (matches SET-04) |
 | Blood products and packages | `categories.ROOM_LINKED` | Unknown → ask before cutting |
-| Non-payable list | `categories.ANNEXURE_A`, `NON_PAYABLE_PATTERN` | IRDAI's Annexure A, Lists I–IV, items named outright; conditional items left out. Insurer-specific notes on an item (Go Digit's "urine bag where medically necessary") are not applied |
+| Non-payable list | `categories.ANNEXURE_A`, `NON_PAYABLE_PATTERN` | IRDAI's Annexure A, Lists I–IV, items named outright; conditional items left out, and a deduction of one is `not_verifiable` with a question (`categories.conditionally_payable`). Insurer-specific notes on an item (Go Digit's "urine bag where medically necessary") are not applied |
 | Listed-illness list | `calculators.SHORT_LIST_PATTERN`, `LONG_LIST_PATTERN`, `LISTED_ILLNESS_PATTERN` | The wording's two lists, conditions named outright; a word that could be on either ("joint", "meniscus") still asks `Q-CONDITION-TYPE` |
 | Pre-existing disease | `calculators.waiting_period` | Never assumed; only applied when stated |
 | Cataract sub-limit consumption | `calculators.cataract_used_this_period` | By the amount settled (paid), not the admissible amount before co-pay |
+| Modern treatment sub-limit | `calculators.is_modern_treatment`, `modern_used_this_period` | Only words that name a listed method trigger it; earlier use counted by the amount settled, as for cataract |
 | Sum insured cap | `engine._finish` | Applied to the payable amount after co-pay |
 | Day 30 of the initial waiting period | `calculators.waiting_period` | Covered (excluded only if fewer than 30 days) |
 | Match tolerance | `matcher.TOLERANCE` | ₹1 |
@@ -822,7 +847,7 @@ These are choices made in code where the wording or the verdict policy isn't set
 | Rows that combine kinds | Matcher | "Room / ICU rent above eligible limit" has its own kind (`room_and_icu`). Other combinations, such as "Room rent and GST above limit", are classified as one kind. Split such rows in the document reader, or add combined hypotheses |
 | Combinations of errors in one row | Hypotheses | Each hypothesis has one error. Two errors in the same row (e.g. wrong cap *and* cut on every line) aren't named: the row is `does_not_match_policy` without a method when the insurer took more, `not_verifiable` when it took less |
 | More wrong methods | Hypotheses | Add them as new golden cases show them (see [How to extend it](#how-to-extend-it)) |
-| Other Arogya Sanjeevani sub-limits (e.g. modern treatments, AYUSH) | — | Add as new calculator functions when the wording is ingested |
+| Other Arogya Sanjeevani sub-limits (e.g. AYUSH) | — | Add as new calculator functions when the wording is ingested |
 | Multiple policy-year schedules | — | Today the engine asks (`Q-POLICY-PERIOD`) instead of loading another year |
 
 ---

@@ -34,6 +34,15 @@ draft = GrievanceDraft.build(case_id, claim_id, ["R3"], text)    # text_sha256 c
 
 The toolkit (`agents/toolkit`) takes its verdict wording from here.
 
+Fields in `tool_schemas.json` that the newest engine checks use:
+
+| Schema | Field | What |
+|---|---|---|
+| `PolicyIn` (settlement engine), `PolicyOut` (case-records `get_policy`) | `cumulative_bonus` | Rupees on the schedule added to the sum insured for the policy year; default 0 |
+| `LetterIn` | `admission` | Optional: the admission date the letter prints, compared with the bill's. The document readers build their letter form from `LetterIn`, so they fill it too |
+| `LetterAuditOut` | `document_disagreements` | Facts the letter and the bill state differently (an admission date); counted as inconsistent documents |
+| Row kind / deduction kind enums | `modern_treatment` / `modern_treatment_limit` | The modern treatment sub-limit (Go Digit C.6) |
+
 ---
 
 ## Change it
