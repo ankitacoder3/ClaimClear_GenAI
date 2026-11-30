@@ -3,6 +3,8 @@ ClaimClear handles it. Generated from the dataset and the evaluation results, so
 
     python scripts/dev_case_book.py      # writes additional_resources/member2_knowledge_memory_tools/dev_dataset_case_book.md
     python scripts/dev_case_book.py --html out.html         # also an HTML version (for a PDF)
+    python scripts/dev_case_book.py --split heldout --c0 <c0.json> --graph <graph.json> --notes <notes.json> \
+        --out <scratch>/heldout_case_book.md --html <scratch>/heldout_case_book.html
 
 Reads ``development/dev_data/dataset/dev`` (``cases.json``, ``answers/``, ``reference/policies.json``, ``reference/claim_history.json``)
 and the latest whole-application results ``development/dev_eval/dev_cases/results/dev_cases.json`` (the fixed workflow, C0) and
@@ -21,7 +23,8 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-DEV = REPO / "development" / "dev_data" / "dataset" / "dev"
+DATASET = REPO / "development" / "dev_data" / "dataset"
+DEV = DATASET / "dev"
 REVIEWED_UIN = "GODHLIP24179V022324"
 VERDICT = {"matches_policy": "Matches the policy", "disputable": "May be disputable",
            "does_not_match_policy": "Does not match the policy", "not_verifiable": "Can't be checked yet",
@@ -49,6 +52,12 @@ DIFFERS = {
                        "limit: the engine asks how the hospital prices them, and the dev run has nobody to answer."),
 }
 
+# Why a case fails, in one plain line (the table at the top and the case's "In short"). Held-out ones come from --short.
+WHY_SHORT = {
+    "gen-dev-50b4e6": "We follow the newer IRDAI rule on proportionate cuts; the answer key follows the older policy text.",
+    "syn-dev-021": "The receipt has no admission date, so ClaimClear asks for it instead of guessing; nobody answered.",
+}
+
 
 def inr(v) -> str:
     if v is None or v == "":
@@ -64,14 +73,15 @@ def inr(v) -> str:
     return f"{'-' if v < 0 else ''}₹{whole}" + ("" if paise == "00" else f".{paise}")
 
 
-def load() -> dict:
-    cases = json.loads((DEV / "cases.json").read_text(encoding="utf-8"))["cases"]
-    policies = json.loads((DEV / "reference" / "policies.json").read_text(encoding="utf-8"))
-    history = json.loads((DEV / "reference" / "claim_history.json").read_text(encoding="utf-8"))
-    answers = {c["case_id"]: json.loads((DEV / "answers" / f"{c['case_id']}.json").read_text(encoding="utf-8"))
+def load(split: str = "dev", c0_path: Path | None = None, graph_path: Path | None = None) -> dict:
+    root = DATASET / split
+    cases = json.loads((root / "cases.json").read_text(encoding="utf-8"))["cases"]
+    policies = json.loads((root / "reference" / "policies.json").read_text(encoding="utf-8"))
+    history = json.loads((root / "reference" / "claim_history.json").read_text(encoding="utf-8"))
+    answers = {c["case_id"]: json.loads((root / "answers" / f"{c['case_id']}.json").read_text(encoding="utf-8"))
                for c in cases}
-    c0 = {r["case"]: r for r in _json(REPO / "development" / "dev_eval" / "dev_cases" / "results" / "dev_cases.json")}
-    graph = {r["case"]: r for r in _json(REPO / "development" / "dev_eval" / "graph_dev_cases" / "results" / "graph_dev_cases.json")}
+    c0 = {r["case"]: r for r in _json(c0_path or REPO / "development" / "dev_eval" / "dev_cases" / "results" / "dev_cases.json")}
+    graph = {r["case"]: r for r in _json(graph_path or REPO / "development" / "dev_eval" / "graph_dev_cases" / "results" / "graph_dev_cases.json")}
     return {"cases": cases, "policies": policies, "history": history, "answers": answers, "c0": c0, "graph": graph}
 
 
@@ -216,19 +226,39 @@ after the evaluations. See `additional_resources/member2_knowledge_memory_tools/
   development stand-in extraction (no LLM). The graph and C0 give the same verdict on every case."""
 
 
-def md(cases: list[dict]) -> str:
+HELDOUT_INTRO = """The held-out cases (`development/dev_data/dataset/heldout`): {n} cases the system was not built on, kept for the
+final evaluation. {syn} *synthetic* cases (`syn-heldout-*`, document risks) and {gen} *generated* cases (`gen-heldout-*`,
+the second insurer's wording, one planted insurer error each). The same sections as the development book: what each
+case contains, what the policy says should be paid, how ClaimClear should handle it, and what it did.
+
+* **Evaluation only.** These answers are never given to an agent.
+* **Not an unbiased score any more.** The first held-out run (30 November) was studied and Member 2's engine fixed for
+  the gaps it showed, each for a reason that stands without these answers and checked on the development cases first.
+  The unbiased number needs fresh cases or Member 1's single final run on a frozen system."""
+
+
+def md(cases: list[dict], split: str = "dev") -> str:
     n_right = sum(1 for c in cases if c["system"]["right"])
-    lines = ["# Development dataset: the case book", "", INTRO, "",
-             f"**Overall verdict right on {n_right} of {len(cases)} cases** in the latest run. Why the others differ, "
-             "in plain language: [dataset guide, section 10.1](dataset_guide.md#101-why-some-dev-cases-are-not-identified-correctly).", "",
+    if split == "dev":
+        head = ["# Development dataset: the case book", "", INTRO, "",
+                f"**Overall verdict right on {n_right} of {len(cases)} cases** in the latest run. Why the others differ, "
+                "in plain language: [dataset guide, section 10.1](dataset_guide.md#101-why-some-dev-cases-are-not-identified-correctly).", ""]
+    else:
+        syn = sum(1 for c in cases if c["id"].startswith("syn-"))
+        head = ["# Held-out dataset: the case book", "",
+                HELDOUT_INTRO.format(n=len(cases), syn=syn, gen=len(cases) - syn), "",
+                f"**Overall verdict right on {n_right} of {len(cases)} cases** in the latest run. The reason for each "
+                "miss is under \"Why it differs from the answer key\" in the case.", ""]
+    lines = head + [
              "## All cases at a glance", "",
-             "| Case | What it tests | Insurer paid | Policy should pay | Expected verdict | ClaimClear |",
-             "|---|---|---|---|---|---|"]
+             "| Case | What it tests | Insurer paid | Policy should pay | Expected verdict | ClaimClear | Why it fails |",
+             "|---|---|---|---|---|---|---|"]
     for c in cases:
         e, s = c["expected"], c["system"]
         mark = "✓" if s["right"] else "✗"
         lines.append(f"| [{c['id']}](#{c['id']}) | {c['title'][:70]} | {inr(e['paid'])} | {inr(e['payable'])} | "
-                     f"{VERDICT.get(e['verdict'], e['verdict'])} | {VERDICT.get(s['engine'], s['engine'])} {mark} |")
+                     f"{VERDICT.get(e['verdict'], e['verdict'])} | {VERDICT.get(s['engine'], s['engine'])} {mark} | "
+                     f"{'' if s['right'] else WHY_SHORT.get(c['id'], '').replace('|', '/')} |")
     by_type = Counter((c["scenario"][0] if c["scenario"] else "Type: -").replace("Type: ", "").split(" (")[0] for c in cases)
     lines += ["", "Case types: " + ", ".join(f"{k} {v}" for k, v in by_type.most_common()) + ".", ""]
     for c in cases:
@@ -262,7 +292,10 @@ def case_md(c: dict) -> list[str]:
     if e["notes"]:
         out += [f"*Answer-key note:* {e['notes']}", ""]
     out += ["**How ClaimClear should handle it**", ""] + [f"* {h}" for h in c["handling"]] + [""]
-    out += ["**What ClaimClear did**", "",
+    out += ["**What ClaimClear did**", ""]
+    if not s["right"] and c["id"] in WHY_SHORT:
+        out.append(f"* **Why it fails, in short:** {WHY_SHORT[c['id']]}")
+    out += [
             f"* Verdict: {VERDICT.get(s['engine'], s['engine'])} {'✓' if s['right'] else '✗'} · rows right {s['rows']} · "
             f"route `{s['route']}` · graph outcome `{s['graph_outcome']}`",
             f"* Policy payable {inr(s['payable'])} · insurer paid {inr(s['paid'])} · may be disputable {inr(s['disputable'])} · "
@@ -281,7 +314,7 @@ def case_md(c: dict) -> list[str]:
     return out + [""]
 
 
-def to_html(markdown: str) -> str:
+def to_html(markdown: str, title: str = "Development dataset case book") -> str:
     """A small Markdown subset (headings, tables, bullets, bold, italic, code, links, rules) to HTML."""
     import re
     out, table, in_list = [], [], False
@@ -333,7 +366,7 @@ def to_html(markdown: str) -> str:
     flush_table()
     if in_list:
         out.append("</ul>")
-    css = """@page{size:A4;margin:15mm 13mm;@bottom-center{content:"ClaimClear · Development dataset case book · page " counter(page);font:8pt "Segoe UI",Arial;color:#777}}
+    css = """@page{size:A4;margin:15mm 13mm;@bottom-center{content:"ClaimClear · Dataset case book · page " counter(page);font:8pt "Segoe UI",Arial;color:#777}}
 body{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:9.3pt;line-height:1.42;color:#1b2430}
 h1{color:#0f5e7a;border-bottom:2.5px solid #0f5e7a;font-size:20pt}h2{color:#0f5e7a;font-size:13pt;margin:4px 0;page-break-after:avoid}
 hr{border:0;border-top:1px solid #d5dbe3;margin:14px 0 6px;page-break-after:avoid}
@@ -341,7 +374,7 @@ table{border-collapse:collapse;width:100%;margin:5px 0 9px;font-size:8.4pt}tr{pa
 th{background:#0f5e7a;color:#fff;text-align:left;padding:4px 5px}td{border-bottom:1px solid #d5dbe3;padding:3px 5px;vertical-align:top}
 td:first-child{width:24%;color:#41505f}code{font-family:Consolas,monospace;font-size:8pt;background:#eef2f6;padding:0 3px}
 ul{margin:3px 0 7px;padding-left:18px}li{margin:1px 0}a{color:#0f5e7a;text-decoration:none}p{margin:4px 0 6px}"""
-    return (f"<!doctype html><html><head><meta charset='utf-8'><title>Development dataset case book</title><style>{css}</style>"
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title><style>{css}</style>"
             f"</head><body>{''.join(out)}</body></html>")
 
 
@@ -349,12 +382,25 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(REPO / "additional_resources" / "member2_knowledge_memory_tools" / "dev_dataset_case_book.md"))
     ap.add_argument("--html", help="also write an HTML version here")
+    ap.add_argument("--split", default="dev", choices=("dev", "heldout"))
+    ap.add_argument("--c0", help="fixed-workflow results (default: the committed dev results)")
+    ap.add_argument("--graph", help="multi-agent graph results (default: the committed dev results)")
+    ap.add_argument("--notes", help="JSON {case_id: why it differs from the answer key}, added to the built-in ones")
+    ap.add_argument("--short", help="JSON {case_id: why it fails, in one plain line}, added to the built-in ones")
     args = ap.parse_args(argv)
-    text = md(build(load()))
+    if args.split == "heldout" and Path(args.out).resolve().is_relative_to(REPO.resolve()):
+        ap.error("--split heldout needs --out outside the repository")
+    if args.notes:
+        DIFFERS.update(json.loads(Path(args.notes).read_text(encoding="utf-8")))
+    if args.short:
+        WHY_SHORT.update(json.loads(Path(args.short).read_text(encoding="utf-8")))
+    data = load(args.split, Path(args.c0) if args.c0 else None, Path(args.graph) if args.graph else None)
+    text = md(build(data), args.split)
     Path(args.out).write_text(text, encoding="utf-8")
     print(f"wrote {args.out}")
     if args.html:
-        Path(args.html).write_text(to_html(text), encoding="utf-8")
+        title = "Development dataset case book" if args.split == "dev" else "Held-out dataset case book"
+        Path(args.html).write_text(to_html(text, title), encoding="utf-8")
         print(f"wrote {args.html}")
     return 0
 
