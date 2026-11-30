@@ -21,8 +21,8 @@
 
 |   Evaluation Harness  | TM1 |
 
--> Code can be placed under ->  `./handover_code/`
--> Documentations can be placed under -> `./handover_minimal_doc/`
+-> Code can be placed under ->  `./pre-evaluation/handover_code/`
+-> Documentations can be placed under -> `./pre-evaluation/handover_minimal_doc/`
 
 -> More details on handover requirments can be found at ->  `ClaimClear\CC_Evaluation\Experiment_creation_guide.md`
                                                         ->  `ClaimClear\CC_Evaluation\Experiment_creation_guide.docx`
@@ -51,8 +51,8 @@ The following checklist outlines the pre-evaluation handover requirements, assig
 | 6 | **Evaluation Harness** | TM1 | Evaluation harness setup, execution instructions, and required configuration details | ☐ In-progress (Can be handled in evaluation phase) |
 
 **Completion criteria:**
-- [-1 ] Required code is placed under `./handover_code/`.
-- [ ] Minimal handover documentation is placed under `./handover_minimal_doc/`.
+- [-1 ] Required code is placed under `./pre-evaluation/handover_code/`.
+- [ 1 ] Minimal handover documentation is placed under `./pre-evaluation/handover_minimal_doc/`.
 - [ ] Each experiment can be configured or varied using a CLI command, switch, or GUI control.
 - [ ] Each handover includes sufficient instructions to run the relevant experiment independently.
 - [ ] All handovers are verified before evaluation begins.
