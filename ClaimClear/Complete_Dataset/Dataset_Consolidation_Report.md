@@ -91,3 +91,16 @@ Page 2 of `CC_RED_024/02_itemised_bill.pdf` was replaced with an image-only synt
 
 1. **Golden Evaluation.** Source-record checks covered all 70 gold files. Reported insurer payments and recorded deduction amounts matched the supplied settlement letters. The review documented nine case-level findings, including five gold file corrections in this pass and four cases reviewed previously. In the five corrected files, the exact policy payable was set to `null` where the evidence did not support a final amount. Full policy and supporting-evidence verification remains pending for some cases. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
 2. **Red Team.** Source-record checks covered all 40 active gold files (38 core cases and two optional reserves). Reported gross, recorded insurer payment, and policy UIN matched the supplied documents. One gold file required a wording correction (`CC_RED_008`). Independent policy-payable adjudication and end-to-end E2 replay remain pending. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+
+
+## E. Complete Dataset Reference Sheets
+
+The reference sheets are under `../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/`.
+
+| No. | Reference sheet | What it contains |
+|---|---|---|
+| 1 | [Reference_v1.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v1.xlsx) | Initial mapping from standardized case IDs to their original IDs after dataset consolidation. |
+| 2 | [Reference_v2.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v2.xlsx) | Updated mapping for the Golden Evaluation expansion, including the 17 added cases (`CC_EVAL_054`–`CC_EVAL_070`). |
+| 3 | [Reference_v3.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v3.xlsx) | Updated during the independent Red Team replacement to document the 38 core cases and 2 reserve cases. It records active cases, case status, legacy Red Team IDs, replacement pairings and their associated threat categories where established. This is the current and final version of the complete_dataset reference.|
+
+- **Current and final version** — [Reference_v3.xlsx](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v3.xlsx)
