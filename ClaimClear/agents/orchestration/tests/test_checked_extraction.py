@@ -125,3 +125,83 @@ def test_classic_reader_on_request(monkeypatch):
     monkeypatch.delenv(ce.READER_ENV)
     assert ce.make_extractor(llm).__qualname__.startswith("checked_extractor")
     assert ce.make_extractor(None) is None
+
+
+# syn-dev-013: ten lines come to the printed sub total of 1,08,400; the net amount of 1,23,400 has ₹15,000 that no line
+# supports (the insurer rightly deducted it). Asked again, the model invented a line to make the bill add up.
+BILL_013_TEXT = ("10 Prolene mesh 1 10,900.00 10,900.00 | 1 Semi-private room 3 4,200.00 12,600.00 "
+                 "Sub total ₹1,08,400.00 Net amount ₹1,23,400.00")
+PAGES_013 = {"b1": {"pages": [{"page": 1, "text": BILL_013_TEXT}]},
+             "l1": {"pages": [{"page": 1, "text": "Amount not supported by the itemised charges 15,000.00"}]}}
+DOCS_013 = [{"document_id": "b1", "role": "bill"}, {"document_id": "l1", "role": "settlement_letter"}]
+HONEST_013 = bill([("Semi-private room", "12600", False), ("Prolene mesh", "10900", False)], "23500")
+INVENTED_013 = bill([("Semi-private room", "12600", False), ("Prolene mesh", "10900", False),
+                     ("Other charges", "15000", False)], "38500")
+
+
+def test_printed_amounts_reads_indian_and_western_grouping():
+    got = ce.printed_amounts("Sub total ₹1,08,400.00 | 12,600.00 | qty 3 | 4200")
+    assert {ce.Decimal("108400.00"), ce.Decimal("12600.00"), ce.Decimal("3.00"), ce.Decimal("4200.00")} <= got
+
+
+def test_a_line_whose_amount_is_not_printed_is_found():
+    printed = ce.printed_amounts(BILL_013_TEXT)
+    assert ce.unprinted_lines(HONEST_013, printed) == []
+    assert ce.unprinted_lines(INVENTED_013, printed) == ["Other charges: 15000"]
+    assert ce.unprinted_lines(INVENTED_013, set()) == []                   # nothing to check against: no finding
+
+
+def test_a_bill_that_really_does_not_add_up_keeps_the_honest_reading(monkeypatch):
+    monkeypatch.setenv(ce.VOTES_ENV, "2")
+    honest = {**HONEST_013, "printed_total": "123400"}         # lines 23,500 against the net 1,23,400: an issue
+    invented = {**INVENTED_013, "printed_total": "38500"}      # adds up, by a line the bill doesn't print
+    llm = Scripted([honest, invented, honest, invented], [{**LETTER_147}])
+    out = run(ce.checked_extractor(llm)(TK(), "c", DOCS_013, PAGES_013))
+    assert [x["description"] for x in out["claim"]["lines"]] == ["Semi-private room", "Prolene mesh"]
+    assert out["checks"]["bill"]["unprinted"] == [] and out["checks"]["bill"]["left"]    # the gap stays visible
+
+
+def test_a_second_ask_that_fixes_a_printed_misread_still_wins():
+    printed = ce.printed_amounts(BILL_013_TEXT)
+    misread = bill([("Semi-private room", "1260", False), ("Prolene mesh", "10900", False)], "23500")
+    fixed = bill([("Semi-private room", "12600", False), ("Prolene mesh", "10900", False)], "23500")
+    assert ce._rank(fixed, [], printed) < ce._rank(misread, ["does not add up"], printed)
+
+
+def test_amounts_on_a_second_bill_stored_as_other_count_as_printed():
+    # gen-dev-3ce156 in the chat: other_bills.pdf is stored with role "other"; its three lines are real
+    docs = [{"document_id": "b1", "role": "bill"}, {"document_id": "o1", "role": "other"},
+            {"document_id": "l1", "role": "settlement_letter"}]
+    pages = {"b1": {"pages": [{"page": 1, "text": "Room 80,000.00 Grand total 80,000.00"}]},
+             "o1": {"pages": [{"page": 1, "text": "Fever panel INR 1,800.00 Follow-up blood count INR 650.00"}]},
+             "l1": {"pages": [{"page": 1, "text": "Amount not supported 15,000.00"}]}}
+    from claimclear_graph import extraction as ex
+    printed = ce.printed_amounts(ex._text(docs, pages, ce.PRINTED_ROLES))
+    full = bill([("Room", "80000", False), ("Fever panel", "1800", False), ("Blood count", "650", False)], "82450")
+    assert ce.unprinted_lines(full, printed) == []
+    assert ce.unprinted_lines(INVENTED_013, printed)                 # the letter's 15,000 still doesn't count
+
+
+def test_a_second_bill_file_missed_is_read_when_the_letter_claims_more():
+    # gen-dev-3ce156 in the chat: every reading took bill.pdf alone (adds up to its own 81,800); the letter claims
+    # 84,730 = 81,800 + 2,930 from other_bills.pdf (stored as "other")
+    docs = [{"document_id": "b1", "role": "bill"}, {"document_id": "o1", "role": "other"},
+            {"document_id": "l1", "role": "settlement_letter"}]
+    pages = {"b1": {"pages": [{"page": 1, "text": "Room 81,800.00 Grand total 81,800.00"}]},
+             "o1": {"pages": [{"page": 1, "text": "Fever panel INR 1,800.00 Blood count 650.00 Tonic 480.00 "
+                                                  "Total 2,930.00"}]},
+             "l1": {"pages": [{"page": 1, "text": "Total amount claimed 84,730.00"}]}}
+    main_only = bill([("Room", "81800", False)], "81800")
+    other = bill([("Fever panel", "1800", False), ("Blood count", "650", False), ("Tonic", "480", False)], "2930")
+    letter = {**LETTER_147, "claimed_amount": "84730"}
+    llm = Scripted([main_only, main_only, main_only, other], [letter])  # 2 votes, then the per-file read: b1, o1
+    out = run(ce.checked_extractor(llm)(TK(), "c", docs, pages))
+    assert [x["description"] for x in out["claim"]["lines"]] == ["Room", "Fever panel", "Blood count", "Tonic"]
+    assert out["checks"]["bill"]["per_file"] and out["claim"]["printed_total"] == "84730"
+    assert out["checks"]["bill"]["left"] == []
+
+
+def test_one_bill_file_short_of_the_letter_is_left_for_the_engine():
+    # syn-dev-013: a single bill whose lines don't reach the claimed amount is not re-read file by file
+    letter = {**LETTER_147, "claimed_amount": "123400"}
+    assert ce.short_of_letter(HONEST_013, letter, DOCS_013, PAGES_013) is None

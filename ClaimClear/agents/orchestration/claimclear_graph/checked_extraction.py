@@ -19,6 +19,14 @@ reader removes each in plain code:
    ``other_bills.pdf`` were missed in one run).
 4. **Readings that change from run to run.** The bill is read ``CLAIMCLEAR_READER_VOTES`` times at once (default 2)
    and the reading that adds up is kept; the bill and the letter are read at the same time, so this costs no waiting.
+5. **Only printed amounts.** A bill that really doesn't add up (a net amount above its lines: syn-dev-013, ₹15,000
+   with no line behind it) made fixes 3 and 4 prefer a reading where the model had invented a line to make it add up.
+   Every choice between readings (the second ask, the votes, the per-file read) now first prefers the reading whose
+   line amounts are all printed on the bill, then the one that adds up (``unprinted_lines``).
+6. **A second bill stored as "other".** The chat stores a second bill (other_bills.pdf) with role "other", so it was
+   never read as a bill: every reading took bill.pdf alone and added up to its own total (gen-dev-3ce156, 54ac32).
+   "Other" uploads are now read with the bills, and with more than one bill file, lines short of the letter's
+   claimed amount trigger the per-file read (kept only if all its amounts are printed and it comes closer).
 
 ``make_extractor(llm)`` is what the apps call: this reader, or the original one with ``CLAIMCLEAR_READER=classic``
 (for comparisons). ``checks`` keeps the original shape (``found`` / ``left`` per document) and adds what was done.
@@ -27,10 +35,11 @@ reader removes each in plain code:
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from typing import Any, Optional
 
 from . import extraction as ex
@@ -40,7 +49,8 @@ log = logging.getLogger("claimclear.graph")
 READER_ENV = "CLAIMCLEAR_READER"            # "classic": the original llm_extractor; anything else: this reader
 VOTES_ENV = "CLAIMCLEAR_READER_VOTES"       # bill readings made at once (1-3, default 2)
 DEFAULT_VOTES = 2
-FILE_ROLES = ("bill", "other_bills")        # the files whose lines make up the claim
+FILE_ROLES = ("bill", "other_bills", "other")   # the files whose lines make up the claim ("other": the chat stores a
+#                                                   second bill such as other_bills.pdf with this role)
 COPAY_TEXT = re.compile(r"\bco[-\s]?pay(ment)?\b", re.I)
 ROW_ID = re.compile(r"^R(\d+)$")
 ONE_FILE = ("\n\nThe documents above are ONE of the hospital's bills for this claim. List every line item printed on "
@@ -115,17 +125,73 @@ def _fingerprint(claim: dict) -> tuple:
     return len(amounts), str(total.quantize(Decimal("0.01")))
 
 
+# where a bill line's amount may be printed: the bills, and "other" uploads (the chat stores a second bill such as
+# other_bills.pdf as "other"); never the letter (it prints the very deduction an invented line would copy) or policy
+PRINTED_ROLES = ex.BILL_ROLES + ("other",)
+AMOUNT_TEXT = re.compile(r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?")   # 1,08,400.00 / 12,600.00 / 4200
+PAISA = Decimal("0.01")
+
+
+def printed_amounts(text: str) -> set[Decimal]:
+    """Every number printed in ``text`` (Indian or Western digit grouping), to the paisa."""
+    found = set()
+    for m in AMOUNT_TEXT.finditer(text or ""):
+        try:
+            found.add(Decimal(m.group().replace(",", "")).quantize(PAISA))
+        except InvalidOperation:
+            continue
+    return found
+
+
+def unprinted_lines(claim: dict, printed: set[Decimal]) -> list[str]:
+    """Bill lines whose amount is printed nowhere on the bill: the model invented or changed a figure (for instance
+    to make the lines meet the printed total). Nothing to check against (no numbers in the text): none."""
+    if not printed:
+        return []
+    out = []
+    for line in claim.get("lines") or []:
+        amount = ex._dec(line.get("amount"))
+        if amount is not None and abs(amount).quantize(PAISA) not in printed:
+            out.append(f"{line.get('description') or 'a line'}: {amount}")
+    return out
+
+
+def _rank(claim: dict, issues: list[str], printed: set[Decimal]) -> tuple[int, int]:
+    """Lower is better: first a reading whose line amounts are all printed on the bill, then fewer arithmetic
+    discrepancies. Yes/no, not a count, so a poorly read bill (no reading fully printed) falls back to fewer
+    discrepancies alone, and a reading with more lines is never penalised for them."""
+    return (1 if unprinted_lines(claim, printed) else 0), len(issues)
+
+
 # --------------------------------------------------------------------------- the reads
 
 
-async def _bill_votes(reader: Any, schema: dict, prompt: str, n: int) -> tuple[dict, list[str], list[str], dict]:
-    """``n`` bill readings at once (each with ``extraction``'s second ask); keep the one that adds up best."""
-    got = await asyncio.gather(*(ex._read(reader, schema, prompt, ex.bill_issues) for _ in range(n)),
+async def _read_bill(reader: Any, schema: dict, prompt: str, printed: set[Decimal]) -> tuple[dict, list[str], list[str]]:
+    """``extraction._read`` for the bill (same second ask, same prompt), but the second reading replaces the first only
+    when it ranks better by ``_rank``: a reading that adds up by an amount the bill doesn't print never wins."""
+    first = ex.normalise(dict(await ex._ask(reader, prompt)), schema)
+    issues = ex.bill_issues(first)
+    if not issues:
+        return first, [], []
+    try:
+        again = ex.normalise(dict(await ex._ask(reader, prompt + ex.RECHECK.format(
+            issues="; ".join(issues), previous=json.dumps(first, ensure_ascii=False, default=str)[:6000]))), schema)
+    except Exception as exc:                             # the second ask is a bonus: keep the first reading
+        log.info("second bill ask failed (%s)", type(exc).__name__)
+        return first, issues, issues
+    left = ex.bill_issues(again)
+    return (again, issues, left) if _rank(again, left, printed) < _rank(first, issues, printed) else (first, issues, issues)
+
+
+async def _bill_votes(reader: Any, schema: dict, prompt: str, n: int,
+                      printed: set[Decimal]) -> tuple[dict, list[str], list[str], dict]:
+    """``n`` bill readings at once (each with the second ask); keep the best by ``_rank``, then the most lines."""
+    got = await asyncio.gather(*(_read_bill(reader, schema, prompt, printed) for _ in range(n)),
                                return_exceptions=True)
     ok = [g for g in got if not isinstance(g, BaseException)]
     if not ok:
         raise got[0]
-    best = min(ok, key=lambda g: (len(g[2]), -len(g[0].get("lines") or [])))
+    best = min(ok, key=lambda g: (*_rank(g[0], g[2], printed), -len(g[0].get("lines") or [])))
     info = {"votes": len(ok), "agreed": len({_fingerprint(g[0]) for g in ok}) == 1}
     return best[0], best[1], best[2], info
 
@@ -138,12 +204,42 @@ async def _per_file(reader: Any, schema: dict, claim: dict, documents: list[dict
     parts = await asyncio.gather(*(ex._ask(reader, ex._prompt(ex._text([d], pages, FILE_ROLES)) + ONE_FILE)
                                    for d in files), return_exceptions=True)
     lines: list[dict] = []
+    totals: list[Optional[Decimal]] = []
     for part in parts:
         if isinstance(part, BaseException):
             log.info("per-file bill read failed (%s)", type(part).__name__)
             return None
-        lines += ex.normalise(dict(part), schema).get("lines") or []
-    return {**claim, "lines": lines} if lines else None
+        part = ex.normalise(dict(part), schema)
+        lines += part.get("lines") or []
+        totals.append(ex._dec(part.get("printed_total")))
+    if not lines:
+        return None
+    joined = {**claim, "lines": lines}
+    if len(files) > 1 and all(t is not None for t in totals):      # each file's own printed total, added up
+        joined["printed_total"] = str(sum(totals, Decimal(0)))
+    return joined
+
+
+def _lines_total(claim: dict) -> Decimal:
+    """The bill lines as read, with their GST, less any discount (as ``extraction.bill_issues`` adds them)."""
+    total = Decimal(0)
+    for line in claim.get("lines") or []:
+        amount = ex._dec(line.get("amount")) or Decimal(0)
+        total += amount + amount * (ex._dec(line.get("gst_pct")) or Decimal(0)) / 100
+    return total - (ex._dec(claim.get("discount")) or Decimal(0))
+
+
+def short_of_letter(claim: dict, letter: dict, documents: list[dict], pages: dict) -> Optional[Decimal]:
+    """With more than one bill file, how far the bill lines fall short of the amount the letter says was claimed
+    (gen-dev-3ce156: only bill.pdf read, other_bills.pdf missed, every reading adding up to bill.pdf's own total).
+    ``None`` when there is one bill file (a bill that doesn't reach the claim is then the insurer's point to make:
+    syn-dev-013) or nothing to compare."""
+    files = [d for d in documents if d.get("role") in FILE_ROLES and d["document_id"] in pages]
+    claimed = ex._dec((letter or {}).get("claimed_amount"))
+    if len(files) < 2 or claimed is None:
+        return None
+    gap = claimed - _lines_total(claim)
+    return gap if gap > ex.TOLERANCE else None
 
 
 def checked_extractor(llm: Any):
@@ -155,23 +251,33 @@ def checked_extractor(llm: Any):
         claim_schema, letter_schema = toolkit.schema("ClaimIn"), toolkit.schema("LetterIn")
         claim_reader = llm.with_structured_output(claim_schema)
         letter_reader = llm.with_structured_output(letter_schema)
-        bill_prompt = ex._prompt(ex._text(documents, pages, ex.BILL_ROLES + ex.LETTER_ROLES))
+        bill_prompt = ex._prompt(ex._text(documents, pages, PRINTED_ROLES + ex.LETTER_ROLES))   # "other" too: a 2nd bill
         letter_prompt = ex._prompt(ex._text(documents, pages, ex.LETTER_ROLES))
 
+        printed = printed_amounts(ex._text(documents, pages, PRINTED_ROLES))     # bills' figures, never the letter's
         (claim, bill_found, bill_left, bill_info), (letter, letter_found, letter_left) = await asyncio.gather(
-            _bill_votes(claim_reader, claim_schema, bill_prompt, votes()),
+            _bill_votes(claim_reader, claim_schema, bill_prompt, votes(), printed),
             ex._read(letter_reader, letter_schema, letter_prompt, lambda reading: ex.letter_issues(fold_copay(reading))))
 
         per_file = False
         if bill_left:
             joined = await _per_file(claim_reader, claim_schema, claim, documents, pages)
-            if joined is not None and len(ex.bill_issues(joined)) < len(bill_left):
+            if joined is not None and _rank(joined, ex.bill_issues(joined), printed) < _rank(claim, bill_left, printed):
+                claim, bill_left, per_file = joined, ex.bill_issues(joined), True
+        gap = None if per_file else short_of_letter(claim, fold_copay(letter), documents, pages)
+        if gap is not None:                              # a second bill file missed: each file read on its own
+            joined = await _per_file(claim_reader, claim_schema, claim, documents, pages)
+            claimed = ex._dec(letter.get("claimed_amount"))
+            if (joined is not None and not unprinted_lines(joined, printed)
+                    and abs(claimed - _lines_total(joined)) < gap):
                 claim, bill_left, per_file = joined, ex.bill_issues(joined), True
 
         folded = fold_copay(letter)
+        unprinted = unprinted_lines(claim, printed)
         claim, letter = engine_decides(claim, folded)
         return {"claim": claim, "letter": letter, "sources": {},
-                "checks": {"bill": {"found": bill_found, "left": bill_left, **bill_info, "per_file": per_file},
+                "checks": {"bill": {"found": bill_found, "left": bill_left, **bill_info, "per_file": per_file,
+                                    "unprinted": unprinted},
                            "letter": {"found": letter_found, "left": letter_left,
                                       "copay_folded": folded is not letter}}}
 
