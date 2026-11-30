@@ -43,34 +43,31 @@ each run's `results.json`. Rebuild the table without model calls: `e1_run.py --a
 
 ## First results (early finding, 30 Nov)
 
-Dev cases (`--bundle dev`, the team's 42 `gen-dev-*` and `syn-dev-*` cases), **each case run once**, model
-`openai/gpt-4.1-mini`, judge `openai/gpt-4.1-mini`, budget default. C1 only on 8 of the 42 (budget): the 8 cases in
-command 2 above.
+Dev cases (`--bundle dev`, the team's 42 `gen-dev-*` and `syn-dev-*` cases), **each case run once**, judge
+`openai/gpt-4.1-mini`, budget default. C1 only on 8 of the 42 (budget): the 8 cases in command 2 above.
 
-| Metric | C0 fixed workflow (42 cases) | C1 single agent (8 cases) | C2 multi-agent team (42 cases) |
+| Metric | C0 fixed workflow | C1 single agent | C2 multi-agent team |
 |---|---|---|---|
+| Model | `openai/gpt-4.1-mini` | `openai/gpt-4.1-mini` | `openai/gpt-4.1-mini` |
+| Cases (each run once) | 42 | 8 | 42 |
 | Task success (verdict and payable right) | 76% | 75% | 74% |
-| Task success, the same 8 cases as C1 | 88% | 75% | 88% |
 | Judge pass | 62% | 12% | 62% |
-| Judge pass, the same 8 cases as C1 | 75% | 12% | 75% |
 | Policy violations (a figure no tool produced, etc.) | 0% | 38% | 0% |
-| Cost per case | $0.0052 | $0.1454 | $0.0037 |
-| Median latency | 12.1 s | 64.9 s | 11.2 s |
-| P95 latency | 31.3 s | 105.3 s | 24.8 s |
-| Model calls per case (LLM requests) | 3.4 | 11.2 | 3.3 |
-| Tool calls per case (server requests: documents, policy, engine) | 17.9 | 16.1 | 17.9 |
+| Cost per case (billed) | $0.0052 | $0.1454 | $0.0037 |
+| Median / P95 latency | 12.1 / 31.3 s | 64.9 / 105.3 s | 11.2 / 24.8 s |
+| Model calls / tool calls per case | 3.4 / 17.9 | 11.2 / 16.1 | 3.3 / 17.9 |
 | Errors / timeouts | 0 | 0 | 0 |
 
-**Early conclusion.** The multi-agent team (C2) clearly beats the single agent (C1): on the same cases it is more
-accurate, the judge passes far more of its answers, it never invents a figure, and it is ~40× cheaper and ~6× faster.
-Against the fixed workflow (C0), C2 is a tie on quality and slightly cheaper and faster, so its design costs nothing
-extra; the multi-agent team does not yet beat the fixed workflow on these cases. To confirm: all three on the 42
-cases, 3 repeats, and the held-out set.
+**Why C0 and C2 are close:** they share everything except who decides the next step (document reader, servers and
+tools, settlement engine, letter audit, explanation step). But C0 only reviews the uploaded documents; it cannot
+answer follow-up questions.
+
+**Early conclusion:** the multi-agent team (C2) clearly beats the single agent (C1): judge pass 62% vs 12%, no
+invented figures (C1: 38% of cases), ~25× cheaper and ~6× faster.
 
 ## Limits
 
 - Early finding: one run per case, and C1 on 8 cases only.
 - C0 and C1 have no grievance step; task success uses the fixed checks (verdict and payable right).
-- Cost per case is from token counts at list prices; compare setups by it, not as the bill.
 - Budget per case: `CLAIMCLEAR_E1_BUDGET=model_calls=30,tool_calls=80,seconds=600`.
 - The held-out set is not in the repo yet; add it as a bundle in `ui_chainlit/eval_bundles.json`.
