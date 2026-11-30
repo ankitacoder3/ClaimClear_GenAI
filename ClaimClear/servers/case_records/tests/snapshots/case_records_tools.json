@@ -538,6 +538,12 @@
     "output_schema": {
       "additionalProperties": false,
       "properties": {
+        "cumulative_bonus": {
+          "default": 0,
+          "description": "Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year (0 if none).",
+          "title": "Cumulative Bonus",
+          "type": "number"
+        },
         "first_inception": {
           "format": "date",
           "title": "First Inception",

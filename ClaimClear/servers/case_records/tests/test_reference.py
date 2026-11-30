@@ -8,7 +8,7 @@ from case_records.store import CaseStore, StoreError
 
 # The settlement-engine tools' PolicyIn and PastClaimIn take exactly these fields.
 SETTLEMENT_POLICY_IN = {"policy_no", "sum_insured", "period_start", "period_end", "first_inception",
-                        "holder", "insurer", "product"}
+                        "holder", "insurer", "product", "cumulative_bonus"}
 SETTLEMENT_PAST_CLAIM_IN = {"claim_id", "policy_no", "admission", "status", "settled_amount", "diagnosis", "procedure"}
 
 
@@ -115,3 +115,7 @@ def test_register_dataset_by_split(tmp_path, dataset_dir):
     held_store = (tmp_path / "heldout" / "index.json").read_text(encoding="utf-8")
     shared = {m["document_id"] for m in heldout.values()}       # identical files (the gen-data wording) share an ID
     assert not any(m["document_id"] in held_store for m in dev.values() if m["document_id"] not in shared)
+
+
+def test_a_record_without_a_cumulative_bonus_gives_zero(ref):
+    assert ref.policy("AS-2025-100478")["cumulative_bonus"] == 0

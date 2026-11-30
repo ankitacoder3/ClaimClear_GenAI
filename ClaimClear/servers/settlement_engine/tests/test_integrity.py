@@ -167,3 +167,16 @@ def test_evidence_never_explains_an_ordinary_deduction_row():
     a = reproduce_letter_row(lt, c, policy(), RULES, [], "R1")
     assert a.method not in ("not_genuine_documents", "waiting_period_on_line_dates")
     assert a.verdict != Verdict.MATCHES_POLICY
+
+
+def test_another_charge_dated_after_a_day_care_discharge_is_reported_not_definite():
+    c = claim([line("L01", "Retina specialist fee", 7950, date="2026-09-25"),
+               line("L02", "Day care procedure room", 5850, date="2026-09-25"),
+               line("L03", "Anti-VEGF injection (drug)", 19250, date="2026-09-26")],
+              admission="2026-09-25", discharge="2026-09-25")
+    assert codes(c) == [("other_lines_outside_stay", False)]
+
+
+def test_a_moved_header_is_reported_once():
+    c = stay(admission="2026-03-10", discharge="2026-03-13")          # pharmacy line also outside: not repeated
+    assert "other_lines_outside_stay" not in [code for code, _ in codes(c)]

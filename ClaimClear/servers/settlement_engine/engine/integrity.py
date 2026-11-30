@@ -14,6 +14,8 @@ inpatient_lines_outside_stay   every dated room / ICU / nursing / theatre / surg
                                falls outside the admission-discharge dates on the bill
                                (the hospital's lines and the header describe another stay)
 some_inpatient_lines_outside   only some of them do (a typing slip is possible)             no
+other_lines_outside_stay       another charge on the bill (pharmacy, tests, ...) is dated   no
+                               outside the admission-discharge dates
 gstin_malformed                the hospital's GSTIN is not 15 characters in the official    yes
                                pattern (2 digits, PAN, entity code, Z, check character)
 split_invoices                 one stay is billed on two or more invoice numbers; the       no
@@ -92,6 +94,19 @@ def check(claim: Claim, lines: Iterable[LineView]) -> list[Finding]:
             out.append(Finding("some_inpatient_lines_outside",
                                f"{len(outside)} inpatient line(s) are dated outside the stay {_d(adm)} to {_d(dis)}",
                                definite=False, line_ids=tuple(v.line_id for v, _ in outside)))
+        # Any other charge on the same bill dated outside the stay (a drug line the day after a day-care discharge).
+        # Pre- and post-hospitalisation expenses come on their own bills, so on the hospital's bill for the stay such a
+        # date contradicts the stay. One slip is possible, so it is reported, not definite.
+        others = [(v, raw[v.line_id].date) for v in lines
+                  if v.category not in INPATIENT and raw[v.line_id].date and (raw[v.line_id].date < adm or raw[v.line_id].date > dis)]
+        header_moved = any(f.code == "inpatient_lines_outside_stay" for f in out)     # already says the dates disagree
+        if others and not header_moved:
+            names = ", ".join(f"'{v.description}' ({_d(d)})" for v, d in others[:3])
+            out.append(Finding("other_lines_outside_stay",
+                               f"{len(others)} other charge(s) on the bill are dated outside the stay {_d(adm)} to "
+                               f"{_d(dis)}: {names}",
+                               definite=False, line_ids=tuple(v.line_id for v, _ in others),
+                               inputs={"dates": [d.isoformat() for _, d in others]}))
 
     gstin = re.sub(r"\s+", "", claim.hospital_gstin or "").upper()
     if gstin.lower() not in NO_VALUE and not GSTIN.match(gstin):

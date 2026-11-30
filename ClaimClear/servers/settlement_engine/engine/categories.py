@@ -25,7 +25,8 @@ from .models import Category
 #  - AMBULANCE first, but not the ambulance collar or equipment (Annexure A List I items).
 CATEGORY_PATTERNS: list[tuple[Category, re.Pattern[str]]] = [
     (Category.AMBULANCE, re.compile(r"\bambulance\b(?!\s+(collar|equipment))", re.I)),
-    (Category.ICU, re.compile(r"\b(icu|iccu|nicu|picu|hdu|intensive care|critical care)\b", re.I)),
+    # A high-dependency unit is intensive monitoring: charged and capped as ICU, whether spelt "HDU" or in full.
+    (Category.ICU, re.compile(r"\b(icu|iccu|nicu|picu|hdu|high[- ]dependency|intensive care|critical care)\b", re.I)),
     (Category.OT, re.compile(
         r"\b(ot|operation theatre|operation theater|operating room|theatre charges|operation charges|"
         r"cath lab)\b", re.I)),
@@ -108,7 +109,7 @@ ANNEXURE_A: list[tuple[str, re.Pattern[str]]] = [
         r"guest services?|crepe bandages?|diapers?|eyelet collar|blood grouping and cross[- ]?matching|"
         r"television charges?|surcharges?|attendant charges?|extra diet|birth certificate|"
         r"certificate charges?|medical certificate|courier charges?|conveyance charges?|medical records?|"
-        r"photocop\w*|walking aids?|oxygen cylinder|spacer|spiromet\w*|nebuli[sz](er|ation) kit|"
+        r"photocop\w*|walking aids?|walkers?|oxygen cylinder|spacer|spiromet\w*|nebuli[sz](er|ation) kit|"
         r"steam inhaler|arm ?sling|thermometer|cervical collar|splints?|diabetic foot ?wear|knee braces?|"
         r"(knee|shoulder) immobili[sz]er|abdominal binder|private nurs\w*|special nursing|kidney tray|"
         r"ounce glass|oxygen mask|pelvic traction belt|pan can|troll(e)?y covers?|urometer|urine jug|"
@@ -133,6 +134,19 @@ ANNEXURE_A: list[tuple[str, re.Pattern[str]]] = [
         r"dietician charges?|diet charges?|vaccination charges?|alcohol swab\w*|scrub solution|"
         r"sterill?ium|glucometer)\b", re.I)),
 ]
+
+
+# Annexure A items whose entry says they are payable in some cases (ECG electrodes: a set every second day in ICU;
+# sterile gloves; X-ray film; razors for site preparation; ...). They are never disallowed on a keyword, and when an
+# insurer deducts one, the engine cannot tell from the bill whether this case was the payable one: it says "can't be
+# checked" rather than calling the deduction wrong (see ``hypotheses._nonpay_payable_item_listed``).
+CONDITIONALLY_PAYABLE = re.compile(
+    r"\b(ecg electrodes?|x-?ray films?|razors?|instrument rental|hiv kit|mouth ?wash|lozenges?|mortuary)\b", re.I)
+
+
+def conditionally_payable(description: str) -> bool:
+    """An Annexure A item the list pays in some cases only."""
+    return bool(CONDITIONALLY_PAYABLE.search(description or ""))
 
 
 def annexure_list(description: str) -> Optional[str]:

@@ -25,7 +25,7 @@ from decimal import Decimal
 from typing import Callable, Optional
 
 from . import calculators as calc
-from .categories import service_words
+from .categories import conditionally_payable, service_words
 from .models import (
     BillLine,
     Category,
@@ -53,6 +53,7 @@ ROW_DEDUCTIONS: dict[RowKind, frozenset[DeductionKind]] = {
     RowKind.PROPORTIONATE: frozenset({DeductionKind.PROPORTIONATE}),
     RowKind.NON_PAYABLE: frozenset({DeductionKind.NON_PAYABLE}),
     RowKind.CATARACT: frozenset({DeductionKind.CATARACT_LIMIT}),
+    RowKind.MODERN_TREATMENT: frozenset({DeductionKind.MODERN_TREATMENT_LIMIT}),
     RowKind.WAITING_PERIOD: frozenset({DeductionKind.WAITING_PERIOD}),
     RowKind.SUM_INSURED: frozenset({DeductionKind.SUM_INSURED_EXHAUSTED}),
     RowKind.DUPLICATE: frozenset({DeductionKind.DUPLICATE_LINE}),
@@ -75,6 +76,7 @@ ROW_RULE_REF: dict[RowKind, str] = {
     RowKind.PROPORTIONATE: "proportionate_deduction",
     RowKind.NON_PAYABLE: "non_payable_items",
     RowKind.CATARACT: "cataract_limit",
+    RowKind.MODERN_TREATMENT: "modern_treatment_limit",
     RowKind.COPAY: "copay",
     RowKind.WAITING_PERIOD: "listed_illness_waiting_period",
     RowKind.SUM_INSURED: "sum_insured",
@@ -324,9 +326,12 @@ _POLICY_TEXT = {
                             "Pharmacy, consumables, implants, diagnostics and ICU are never cut."),
     RowKind.NON_PAYABLE: ("Items on the non-payable list", "Only the items the policy lists as non-payable, with their GST."),
     RowKind.CATARACT: ("Cataract limit per eye", "The lower of 25% of sum insured and ₹40,000 per eye per policy period, less what was used earlier that period."),
+    RowKind.MODERN_TREATMENT: ("Modern treatment limit left this policy period",
+                               "A listed modern treatment method is paid up to 50% of the sum insured per policy period, "
+                               "less what modern treatments used earlier that period."),
     RowKind.COPAY: ("Co-pay on the policy-correct admissible amount", "5% of the amount admissible after every other deduction the policy allows."),
     RowKind.WAITING_PERIOD: ("Waiting periods counted from first inception", "Waiting periods run from the date the policy was first taken, not from the latest renewal."),
-    RowKind.SUM_INSURED: ("Sum insured left this policy period", "Payments are capped at the sum insured less claims paid earlier in the same policy period."),
+    RowKind.SUM_INSURED: ("Sum insured left this policy period", "Payments are capped at the sum insured plus any cumulative bonus, less claims paid earlier in the same policy period."),
     RowKind.DUPLICATE: ("Charges billed twice for the same day", "A line that repeats another line's service, date and amount is paid once."),
     RowKind.COVER_WINDOW: ("Bills outside the pre/post-hospitalisation days",
                            "A bill dated more than 30 days before admission or 60 days after discharge is not paid."),
@@ -532,6 +537,10 @@ def _nonpay_payable_item_listed(ctx):
     out = []
     for v in ctx.payable_lines():
         if v.category in (Category.ROOM, Category.ICU):
+            continue
+        if conditionally_payable(v.description):
+            # payable in some cases only (Annexure A): deducting it is not shown to be wrong, so this method is not
+            # offered for it, and the row is left "not verifiable" with a question instead of a dispute
             continue
         out.append(Candidate(base + v.amount + v.gst, f"non-payables {_n(base)} + '{v.description}' {_n(v.amount + v.gst)}",
                              (v.line_id,)))

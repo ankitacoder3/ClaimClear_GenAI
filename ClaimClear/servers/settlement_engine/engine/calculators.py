@@ -141,9 +141,40 @@ def _diagnosis_words(text: str) -> frozenset[str]:
 
 
 def remaining_sum_insured(policy: Policy, history: Iterable[PastClaim], exclude_claim_id: str = "") -> Decimal:
-    """Sum insured minus what was already paid this policy period (never below zero)."""
+    """Sum insured plus cumulative bonus, minus what was already paid this policy period (never below zero).
+
+    The wording makes the cumulative bonus part of the limit: "Sum Insured and Cumulative Bonus represents the
+    maximum, total and cumulative liability" (Go Digit B.51; also the preamble and C.1).
+    """
     used = sum((c.settled_amount for c in claims_in_period(policy, history, exclude_claim_id)), ZERO)
-    return max(ZERO, policy.sum_insured - used)
+    return max(ZERO, policy.sum_insured + D(policy.cumulative_bonus) - used)
+
+
+# --------------------------------------------------------------------------- modern treatment methods
+
+# The twelve modern treatment methods the Arogya Sanjeevani wording lists (Go Digit C.6, A-L), covered up to a share
+# of the sum insured per policy period. Only words that name the method: a plain "laser" or "injection" is not enough.
+_MODERN = re.compile(
+    r"\b(modern treatment|uterine artery emboli[sz]ation|hifu|high[- ]intensity focused ultrasound|balloon sinuplasty|"
+    r"deep brain stimulation|oral chemotherapy|immunotherapy|monoclonal antibod\w*|intra[- ]?vitreal|anti-?vegf|"
+    r"robotic|robot[- ]assisted|stereotactic|radio ?surger\w*|gamma knife|cyber ?knife|bronchial thermoplasty|"
+    r"vapori[sz]ation of the prostr?ate|(green|holmium|thulium) laser|laser (prostate|prostatectomy|vapori[sz]ation)|"
+    r"holep|thulep|ionm|intra[- ]?operative neuro ?monitoring|stem cell)\b", re.I)
+
+
+def is_modern_treatment(*texts: str) -> bool:
+    return any(_MODERN.search(t or "") for t in texts)
+
+
+def modern_treatment_limit(rules: PolicyRules, si: Decimal) -> Decimal:
+    """The share of the sum insured modern treatment methods may use in one policy period."""
+    return round_paise(pct_of(rules.modern_treatment_pct_of_si, si))
+
+
+def modern_used_this_period(policy: Policy, history: Iterable[PastClaim], exclude_claim_id: str = "") -> Decimal:
+    """Amount already paid this policy period for modern treatment methods (``settled_amount``, as for cataract)."""
+    return sum((c.settled_amount for c in claims_in_period(policy, history, exclude_claim_id)
+                if is_modern_treatment(c.diagnosis, c.procedure)), ZERO)
 
 
 # --------------------------------------------------------------------------- cataract

@@ -247,3 +247,39 @@ def test_admission_answer_sets_both_dates():
         case.apply_answer(base, q, {"admission": "2026-03-10", "discharge": "2026-03-01"})
     with pytest.raises(ValueError):
         case.apply_answer(base, q, "last Tuesday")
+
+
+# --------------------------------------------------------------------------- bill inconsistencies (30 Nov 2026)
+
+
+def _audit(rows, facts=(), deductions=()):
+    return {"rows": list(rows), "settlement": {"facts": list(facts), "deductions": list(deductions)}}
+
+
+TOTAL_GAP = {"fact_id": "F-TOTAL-MISMATCH", "kind": "warning", "text": "Bill lines add up to Rs 72,600, printed total is Rs 74,100"}
+
+
+def test_an_unexplained_total_gap_is_an_inconsistency():
+    found = signals.bill_inconsistencies(_audit([{"row_id": "R1", "kind": "non_payable"}], [TOTAL_GAP]))
+    assert [d["description"] for d in found] == [TOTAL_GAP["text"]]
+
+
+def test_a_total_gap_the_letter_addresses_is_not():
+    assert signals.bill_inconsistencies(_audit([{"row_id": "R1", "kind": "unitemised"}], [TOTAL_GAP])) == []
+
+
+def test_charges_dated_outside_the_stay_are_not_counted():
+    fact = {"fact_id": "F-INTEGRITY-OTHER-LINES-OUTSIDE-STAY", "kind": "integrity", "text": "x",
+            "inputs": {"code": "other_lines_outside_stay"}}
+    assert signals.bill_inconsistencies(_audit([], [fact])) == []
+
+
+def test_unpaid_duplicates_still_count_unless_a_row_removes_them():
+    dup = {"kind": "duplicate_line", "description": "Physician visit repeated on 12-Jan"}
+    assert signals.bill_inconsistencies(_audit([], deductions=[dup])) == [dup]
+    assert signals.bill_inconsistencies(_audit([{"row_id": "R1", "kind": "duplicate"}], deductions=[dup])) == []
+
+
+def test_a_letter_that_disagrees_with_the_bill_is_an_inconsistency():
+    audit = {**_audit([]), "document_disagreements": ["The letter gives the admission date as 14-Aug-2025, the bill as 14-Aug-2026."]}
+    assert [d["description"] for d in signals.bill_inconsistencies(audit)] == audit["document_disagreements"]

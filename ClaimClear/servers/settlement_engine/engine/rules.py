@@ -48,6 +48,10 @@ RULE_REFS: dict[str, dict[str, str]] = {
         "summary": "Cataract treatment is limited per eye per policy period to the lower of a % of sum insured and a rupee maximum.",
         "clause": "",
     },
+    "modern_treatment_limit": {
+        "summary": "Listed modern treatment methods are covered up to a % of the sum insured per policy period.",
+        "clause": "",
+    },
     "initial_waiting_period": {
         "summary": "Illness treated within the first days of first inception is excluded (accidents are not).",
         "clause": "",
@@ -116,6 +120,7 @@ def rules_from_dict(raw: dict) -> PolicyRules:
         pre_hospitalisation_days=int(raw.get("pre_hospitalisation_days", 30)),
         post_hospitalisation_days=int(raw.get("post_hospitalisation_days", 60)),
         ambulance_max_inr=D(raw.get("ambulance_per_hospitalisation_max_inr", 2000)),
+        modern_treatment_pct_of_si=D(raw.get("modern_treatment_pct_of_sum_insured", 50)),
     )
 
 
@@ -139,5 +144,6 @@ def default_rules() -> PolicyRules:
             "pre_hospitalisation_days": 30,
             "post_hospitalisation_days": 60,
             "ambulance_per_hospitalisation_max_inr": 2000,
+            "modern_treatment_pct_of_sum_insured": 50,
         }
     )

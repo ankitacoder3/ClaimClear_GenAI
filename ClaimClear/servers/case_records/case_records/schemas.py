@@ -60,6 +60,8 @@ class PolicyOut(_Out):
     wording_uin: str = Field(description="The policy wording to cite: an IRDAI UIN from the catalogue, or "
                                          "upload:doc_<id> for a policy the user uploaded. Pass it to policy-kb.")
     wording_source: Literal["catalogue", "uploaded"]
+    cumulative_bonus: float = Field(default=0, description="Cumulative bonus on the schedule, in rupees: added to "
+                                                           "the sum insured for the policy year (0 if none).")
 
 
 class PastClaimOut(_Out):

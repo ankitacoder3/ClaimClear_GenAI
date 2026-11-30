@@ -34,6 +34,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import Iterable, Optional
 
+from .categories import conditionally_payable
 from .engine import _inr, compute_settlement
 from .hypotheses import (
     HYPOTHESES,
@@ -97,6 +98,7 @@ ROW_PATTERNS: list[tuple[RowKind, re.Pattern[str]]] = [
     (RowKind.ROOM_RENT, re.compile(r"\b(room rent|room charges?|room category|ward charges?|accommodation)\b", re.I)),
     (RowKind.NON_PAYABLE, re.compile(r"\b(non-?payable|not payable|inadmissible items?|consumables?)\b", re.I)),
     (RowKind.CATARACT, re.compile(r"\b(cataract)\b", re.I)),
+    (RowKind.MODERN_TREATMENT, re.compile(r"\bmodern treatment\b", re.I)),
     (RowKind.WAITING_PERIOD, re.compile(r"\b(waiting period|pre-?existing|not completed)\b", re.I)),
     (RowKind.SUM_INSURED, re.compile(r"\b(sum insured|exhausted|balance sum)\b", re.I)),
 ]
@@ -283,7 +285,7 @@ def reproduce_row(
     #    claim doesn't show there wasn't one.
     if (exhaustive and kind not in (RowKind.UNSPECIFIED, RowKind.ALREADY_PAID)
             and amount - policy_amount > TOLERANCE):
-        if kind in (RowKind.SUM_INSURED, RowKind.CATARACT) and not ctx.history:
+        if kind in (RowKind.SUM_INSURED, RowKind.CATARACT, RowKind.MODERN_TREATMENT) and not ctx.history:
             # The figure depends on earlier claims this policy year, and the engine was given none.
             q = Question(f"Q-HISTORY-{row.row_id}",
                          "Were there earlier claims on this policy in the same policy year? The insurer's "
@@ -308,6 +310,18 @@ def reproduce_row(
             return audit(Verdict.NOT_VERIFIABLE, None,
                          f"{_inr(amount)} is part of {names} ({_inr(named_total)}), and the bill doesn't show which "
                          "items it covers, so it can't be checked yet.", policy_amount, [q])
+        conditional = [v for v in named if conditionally_payable(v.description)]
+        if kind == RowKind.NON_PAYABLE and conditional and not unknown:
+            # Annexure A pays these items in some cases only (ECG electrodes: a set every second day in ICU, ...).
+            # The bill can't show whether this was such a case, so the deduction is neither confirmed nor disputed.
+            names = ", ".join(f"'{v.description}'" for v in conditional)
+            q = Question(f"Q-ITEM-{row.row_id}",
+                         f"Annexure A pays {names} only in some cases. Ask the insurer why none of it was payable here.",
+                         "The policy's list pays this item in some cases, and the bill doesn't show which applies.",
+                         tuple(v.line_id for v in conditional))
+            return audit(Verdict.NOT_VERIFIABLE, None,
+                         f"The policy's list pays {names} only in some cases, so the bill alone can't show whether "
+                         f"deducting {_inr(amount)} is right.", policy_amount, [q])
         if not unknown:
             q = Question(f"Q-BREAKDOWN-{row.row_id}",
                          f"Ask the insurer how it worked out '{row.particulars}' ({_inr(amount)}) and which policy "
@@ -465,6 +479,12 @@ def audit_letter(
     if abs(D(letter.claimed_amount) - result.claimed_amount) > TOLERANCE:
         warnings.append(f"The letter's claimed amount {_inr(D(letter.claimed_amount))} differs from the bill's "
                         f"{_inr(result.claimed_amount)}.")
+    # The letter and the bill state different facts about the same stay: the documents disagree with themselves.
+    disagreements: list[str] = []
+    if letter.admission and claim.admission and letter.admission != claim.admission:
+        disagreements.append(f"The letter gives the admission date as {letter.admission:%d-%b-%Y}, the bill as "
+                             f"{claim.admission:%d-%b-%Y}.")
+    warnings += disagreements
 
     present = set(explicit) | {a.kind for a in audits}
     matched_ids = {a.method for a in audits if a.method}
@@ -491,11 +511,12 @@ def audit_letter(
         gap = round_paise(-paid)
         return LetterAudit(letter.letter_id, result, audits, ZERO, paid, gap, ZERO, ZERO,
                            round_paise(max(ZERO, -gap)), arithmetic, not_on_letter,
-                           [q for q in questions if q.question_id != "Q-ADMISSION"], warnings)
+                           [q for q in questions if q.question_id != "Q-ADMISSION"], warnings,
+                           document_disagreements=disagreements)
 
     if result.status == Status.NEEDS_INFORMATION:
         return LetterAudit(letter.letter_id, result, audits, None, paid, None, None, None, None,
-                           arithmetic, not_on_letter, questions, warnings)
+                           arithmetic, not_on_letter, questions, warnings, document_disagreements=disagreements)
 
     payable = result.payable_amount
     gap = round_paise(payable - paid)
@@ -515,4 +536,4 @@ def audit_letter(
     disputable = round_paise(max(ZERO, gap - unverified))
     overpaid = round_paise(max(ZERO, -gap))
     return LetterAudit(letter.letter_id, result, audits, payable, paid, gap, unverified, disputable, overpaid,
-                       arithmetic, not_on_letter, questions, warnings)
+                       arithmetic, not_on_letter, questions, warnings, document_disagreements=disagreements)

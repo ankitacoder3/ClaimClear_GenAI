@@ -149,14 +149,33 @@ def breakdown_requests(rows: Iterable[dict]) -> list[dict]:
 
 
 def bill_inconsistencies(letter_audit: dict) -> list[dict]:
-    """Charges the bill repeats for the same day that the insurer paid twice (no letter row removes them).
+    """Where the documents disagree with themselves, so the overall verdict is ``inconsistent_documents``.
 
-    The documents disagree with themselves, so the overall verdict is ``inconsistent_documents``: ask the
-    hospital or insurer whether the service was really given twice before calling it an overpayment.
+    * Charges the bill repeats for the same day that the insurer paid twice (no letter row removes them): ask the
+      hospital or insurer whether the service was really given twice before calling it an overpayment.
+    * The bill's printed total is not what its lines add up to (engine fact ``F-TOTAL-MISMATCH``) and no letter row
+      addresses the gap: the bill and the letter cannot both be read as they stand. When the letter has an
+      "amount not supported by the itemised charges" row, the insurer has dealt with the gap and it is audited as
+      that row instead.
+    * The letter and the bill give different facts about the stay (``document_disagreements``: an admission date).
+
+    Charges dated outside the stay are reported by the engine but not counted here: the claim may combine separate
+    pre- and post-hospitalisation bills, whose dates are legitimately outside it.
+
+    Each item has a ``description``.
     """
-    if any(r.get("kind") == "duplicate" for r in letter_audit.get("rows", [])):
-        return []
-    return [d for d in (letter_audit.get("settlement") or {}).get("deductions", []) if d.get("kind") == "duplicate_line"]
+    settlement = letter_audit.get("settlement") or {}
+    rows = letter_audit.get("rows", [])
+    out: list[dict] = []
+    if not any(r.get("kind") == "duplicate" for r in rows):
+        out += [d for d in settlement.get("deductions", []) if d.get("kind") == "duplicate_line"]
+    if not any(r.get("kind") == "unitemised" for r in rows):
+        out += [{**f, "description": f.get("text", "")} for f in settlement.get("facts", [])
+                if f.get("fact_id") == "F-TOTAL-MISMATCH"]
+    # the letter and the bill state different facts about the same stay (an admission date)
+    out += [{"kind": "letter_bill_disagreement", "description": text}
+            for text in letter_audit.get("document_disagreements", [])]
+    return out
 
 
 def after_letter_audit(letter_audit: dict) -> str:

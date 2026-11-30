@@ -111,7 +111,10 @@ def parse_schedule(path: Path) -> dict:
     t = pdf_text(path)
     lines = [l.strip() for l in t.splitlines() if l.strip()]
     period = must(rf"Period of insurance\s+{DATE}\s+to\s+{DATE}", t, "period", path)
+    # "Cumulative bonus 10% (₹40,000.00)": the rupee figure in brackets is added to the sum insured for the year
+    bonus = re.search(rf"Cumulative bonus\s+[\d.]+%\s+\(\s*{MONEY}\s*\)", t, re.I)
     return {
+        "cumulative_bonus": amount(bonus.group(1)) if bonus else 0,
         "policy_no": must(r"Policy number\s+(\S+)", t, "policy number", path).group(1),
         "holder": must(r"Pre-existing disease declared\s+(.+)", t, "insured person", path).group(1).strip(),
         "sum_insured": amount(must(rf"Sum insured\s+{MONEY}", t, "sum insured", path).group(1)),

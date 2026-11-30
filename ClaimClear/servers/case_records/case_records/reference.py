@@ -30,7 +30,8 @@ from .store import StoreError
 
 REFERENCE_ENV = "CLAIMCLEAR_REFERENCE_DIR"
 
-POLICY_FIELDS = ("policy_no", "sum_insured", "period_start", "period_end", "first_inception", "holder", "insurer", "product")
+POLICY_FIELDS = ("policy_no", "sum_insured", "period_start", "period_end", "first_inception", "holder", "insurer", "product",
+                 "cumulative_bonus")   # cumulative bonus: rupees added to the sum insured (0 when the schedule shows none)
 NEEDED = ("sum_insured", "period_start", "period_end", "first_inception")   # a settlement needs these
 CLAIM_FIELDS = ("claim_id", "policy_no", "admission", "status", "settled_amount", "diagnosis", "procedure")
 
@@ -64,7 +65,7 @@ class ReferenceData:
         if not (own or shared):
             raise StoreError("POLICY_NOT_FOUND", f"no policy {policy_no!r} on record")
         p = (own or shared)[0]
-        return {k: p.get(k, "") for k in POLICY_FIELDS}
+        return {k: (p.get(k) or 0) if k == "cumulative_bonus" else p.get(k, "") for k in POLICY_FIELDS}
 
     def case_policy(self, policy_no: str, case_key: str = "", uploaded: Optional[dict] = None) -> tuple[dict, str]:
         """The policy for a case: the user's uploaded schedule first, the record on file for what it does not show.
@@ -77,6 +78,7 @@ class ReferenceData:
             record = {}
         policy = {k: uploaded.get(k, record.get(k, "")) for k in POLICY_FIELDS}
         policy["policy_no"] = policy["policy_no"] or policy_no
+        policy["cumulative_bonus"] = policy.get("cumulative_bonus") or 0
         missing = [k for k in NEEDED if policy.get(k) in (None, "")]
         if missing:
             raise StoreError("POLICY_NOT_FOUND", f"policy {policy_no!r}: the uploaded schedule does not show "

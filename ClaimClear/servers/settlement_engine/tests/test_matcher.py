@@ -240,3 +240,13 @@ def test_reproduce_letter_row_uses_the_other_rows(rules):
 def test_reproduce_letter_row_unknown_row(rules):
     with pytest.raises(KeyError):
         reproduce_letter_row(worked_letter(), claim(worked_example_lines()), policy(), rules, row_id="R9")
+
+
+def test_a_deducted_conditionally_payable_item_is_not_verifiable_not_disputed():
+    # Annexure A pays ECG electrodes in some cases (30 Nov 2026 held-out fix): neither confirmed nor disputed
+    from engine import Verdict, compute_settlement, default_rules, reproduce_letter_row
+    from factories import claim, letter, line, policy, row
+    c = claim([line("L01", "Surgeon fee", 20000), line("L02", "ECG electrodes", 600)])
+    lt = letter([row("R1", "ECG electrodes - List I (not payable)", 600)], claimed=20600, paid=20000)
+    r = reproduce_letter_row(lt, c, policy(si=500000), default_rules(), [], row_id="R1")
+    assert r.verdict == Verdict.NOT_VERIFIABLE and r.questions[0].question_id == "Q-ITEM-R1"

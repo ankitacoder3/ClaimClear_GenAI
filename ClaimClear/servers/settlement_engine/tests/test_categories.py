@@ -64,3 +64,22 @@ def test_override_cannot_switch_on_an_irdai_exclusion():
 def test_override_can_switch_off_or_settle():
     assert room_linked(Category.NURSING, {Category.NURSING: False}) is False
     assert room_linked(Category.BLOOD_PRODUCTS, {Category.BLOOD_PRODUCTS: True}) is True
+
+
+# --- held-out fixes, 30 Nov 2026 ---------------------------------------------------------
+
+
+def test_high_dependency_unit_is_icu_in_full_or_short():
+    assert categorise("High dependency unit - room rent")[0] == Category.ICU
+    assert categorise("HDU charges")[0] == Category.ICU
+
+
+def test_a_walker_is_an_annexure_a_list_i_walking_aid():
+    from engine.categories import annexure_list
+    assert annexure_list("Walker") == "List I" and looks_non_payable("Walker", Category.UNKNOWN)
+
+
+def test_conditionally_payable_items_are_never_disallowed_on_a_keyword():
+    from engine.categories import annexure_list, conditionally_payable
+    assert conditionally_payable("ECG electrodes") and conditionally_payable("X-ray film")
+    assert annexure_list("ECG electrodes") is None and not conditionally_payable("Walker")

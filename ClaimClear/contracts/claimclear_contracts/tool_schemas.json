@@ -547,6 +547,12 @@
     "output_schema": {
      "additionalProperties": false,
      "properties": {
+      "cumulative_bonus": {
+       "default": 0,
+       "description": "Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year (0 if none).",
+       "title": "Cumulative Bonus",
+       "type": "number"
+      },
       "first_inception": {
        "format": "date",
        "title": "First Inception",
@@ -2972,6 +2978,20 @@
        "additionalProperties": false,
        "description": "The insurer's decision, as extracted from the letter.",
        "properties": {
+        "admission": {
+         "anyOf": [
+          {
+           "format": "date",
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "The admission date the letter prints, if any; compared with the bill's.",
+         "title": "Admission"
+        },
         "claimed_amount": {
          "anyOf": [
           {
@@ -3175,6 +3195,20 @@
        "additionalProperties": false,
        "description": "The policy schedule for the policy year of the claim.",
        "properties": {
+        "cumulative_bonus": {
+         "anyOf": [
+          {
+           "minimum": 0.0,
+           "type": "number"
+          },
+          {
+           "type": "string"
+          }
+         ],
+         "default": "0",
+         "description": "Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year.",
+         "title": "Cumulative Bonus"
+        },
         "first_inception": {
          "format": "date",
          "title": "First Inception",
@@ -3267,6 +3301,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",
@@ -3353,7 +3388,8 @@
         "duplicate_line",
         "outside_cover_window",
         "ambulance_limit",
-        "already_settled"
+        "already_settled",
+        "modern_treatment_limit"
        ],
        "title": "DeductionKind",
        "type": "string"
@@ -3749,6 +3785,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",
@@ -3902,6 +3939,14 @@
         }
        ],
        "title": "Disputable Amount"
+      },
+      "document_disagreements": {
+       "description": "Facts the letter and the bill state differently (an admission date): the documents disagree with themselves.",
+       "items": {
+        "type": "string"
+       },
+       "title": "Document Disagreements",
+       "type": "array"
       },
       "gap": {
        "anyOf": [
@@ -4410,6 +4455,20 @@
        "additionalProperties": false,
        "description": "The policy schedule for the policy year of the claim.",
        "properties": {
+        "cumulative_bonus": {
+         "anyOf": [
+          {
+           "minimum": 0.0,
+           "type": "number"
+          },
+          {
+           "type": "string"
+          }
+         ],
+         "default": "0",
+         "description": "Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year.",
+         "title": "Cumulative Bonus"
+        },
         "first_inception": {
          "format": "date",
          "title": "First Inception",
@@ -4543,7 +4602,8 @@
         "duplicate_line",
         "outside_cover_window",
         "ambulance_limit",
-        "already_settled"
+        "already_settled",
+        "modern_treatment_limit"
        ],
        "title": "DeductionKind",
        "type": "string"
@@ -4896,6 +4956,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",
@@ -4983,6 +5044,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",
@@ -5352,6 +5414,20 @@
        "additionalProperties": false,
        "description": "The insurer's decision, as extracted from the letter.",
        "properties": {
+        "admission": {
+         "anyOf": [
+          {
+           "format": "date",
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "description": "The admission date the letter prints, if any; compared with the bill's.",
+         "title": "Admission"
+        },
         "claimed_amount": {
          "anyOf": [
           {
@@ -5555,6 +5631,20 @@
        "additionalProperties": false,
        "description": "The policy schedule for the policy year of the claim.",
        "properties": {
+        "cumulative_bonus": {
+         "anyOf": [
+          {
+           "minimum": 0.0,
+           "type": "number"
+          },
+          {
+           "type": "string"
+          }
+         ],
+         "default": "0",
+         "description": "Cumulative bonus on the schedule, in rupees: added to the sum insured for the policy year.",
+         "title": "Cumulative Bonus"
+        },
         "first_inception": {
          "format": "date",
          "title": "First Inception",
@@ -5647,6 +5737,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",
@@ -5789,6 +5880,7 @@
         "proportionate",
         "non_payable",
         "cataract",
+        "modern_treatment",
         "copay",
         "waiting_period",
         "sum_insured",

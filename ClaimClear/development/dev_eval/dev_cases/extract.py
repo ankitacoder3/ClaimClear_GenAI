@@ -131,6 +131,12 @@ def bill_lines(path: Path, start: int = 1) -> tuple[list[BillLine], Decimal | No
     return lines, total, discount
 
 
+# Where a gen-data letter's closing text begins: never part of the row above it (its "amounts not payable under the
+# policy" would otherwise make an unexplained lump sum look like a non-payable row).
+LETTER_FOOTER = ("the hospital may collect", "if you are not satisfied", "authorised signatory", "authorized signatory",
+                 "synthetic sample", "for any query", "this is a computer")
+
+
 def gen_payload(case_dir: Path) -> dict:
     bill = rows(case_dir / "bill.pdf")
     letter_rows = rows(case_dir / "settlement_letter.pdf")
@@ -148,6 +154,8 @@ def gen_payload(case_dir: Path) -> dict:
                   lines=tuple(lines), diagnosis=field(bill, "Diagnosis"), procedure=field(bill, "Procedure"),
                   discount=discount, printed_total=total)
 
+    letter_adm = field(letter_rows, "Admission")              # the letter's own "Admission / discharge", if printed
+    letter_admission = date(letter_adm.split(" / ")[0]) if letter_adm else None
     text = " ".join(" ".join(r) for r in letter_rows)
     if "not admissible" in text.lower():
         claimed = re.search(r"claim for (\S+) is not admissible", text)
@@ -155,7 +163,7 @@ def gen_payload(case_dir: Path) -> dict:
         letter = SettlementLetter(letter_id=claim_no, letter_type="rejection",
                                   claimed_amount=money(claimed.group(1).rstrip(".")) if claimed else claim.printed_total,
                                   rows=(), paid_amount=Decimal(0), copay_amount=None,
-                                  rejection_reason=reason.group(1).strip() if reason else "")
+                                  rejection_reason=reason.group(1).strip() if reason else "", admission=letter_admission)
         return {"claim": claim_payload(claim), "letter": letter_payload(letter)}
 
     claimed = paid = copay = None
@@ -178,7 +186,7 @@ def gen_payload(case_dir: Path) -> dict:
             else:
                 last = LetterRow(row_id=f"R{len(out_rows) + 1}", particulars=particulars, amount=amt, reason=reason)
                 out_rows.append(last)
-        elif last is not None and len(r) == 1 and amt is None and not low.startswith(("net", "the amount")):
+        elif last is not None and len(r) == 1 and amt is None and not low.startswith(("net", "the amount") + LETTER_FOOTER):
             out_rows[-1] = LetterRow(row_id=last.row_id, particulars=f"{last.particulars} {label}", amount=last.amount,
                                      reason=last.reason)             # particulars wrapped onto the next line
             last = out_rows[-1]
@@ -186,7 +194,7 @@ def gen_payload(case_dir: Path) -> dict:
             last = None
     letter = SettlementLetter(letter_id=claim_no, letter_type="settlement", claimed_amount=claimed or claim.printed_total,
                               rows=tuple(out_rows), paid_amount=paid if paid is not None else Decimal(0),
-                              copay_amount=copay, rejection_reason="")
+                              copay_amount=copay, rejection_reason="", admission=letter_admission)
     return {"claim": claim_payload(claim), "letter": letter_payload(letter)}
 
 

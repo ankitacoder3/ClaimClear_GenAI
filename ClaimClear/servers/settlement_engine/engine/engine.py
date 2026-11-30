@@ -415,7 +415,27 @@ def _rest(claim: Claim, policy: Policy, rules: PolicyRules, history: list[PastCl
     if calc.is_cataract(claim.diagnosis, claim.procedure, *(line.description for line in claim.lines)):
         _cataract(claim, policy, rules, history, b, claimed, si)
 
+    # 9b. modern treatment methods (Go Digit C.6): a share of the sum insured per policy period -----------
+    if calc.is_modern_treatment(claim.diagnosis, claim.procedure, *(line.description for line in claim.lines)):
+        _modern_treatment(claim, policy, rules, history, b, claimed, si)
+
     return _finish(claim, b, lines, claimed, rules, policy, history)
+
+
+def _modern_treatment(claim: Claim, policy: Policy, rules: PolicyRules, history: list[PastClaim],
+                      b: _Builder, claimed: Decimal, si: Decimal) -> None:
+    """Cap a claim for a listed modern treatment method at the limit left this policy period, before co-pay."""
+    limit = calc.modern_treatment_limit(rules, si)
+    used = calc.modern_used_this_period(policy, history, claim.claim_id)
+    remaining = max(ZERO, limit - used)
+    b.fact("F-MODERN-LIMIT", "limit", f"Modern treatment limit left this policy period: {_inr(remaining)}", remaining,
+           formula=f"{rules.modern_treatment_pct_of_si}% of {_num(si)} = {_num(limit)}, less {_num(used)} used",
+           rule_ref="modern_treatment_limit", sum_insured=si, used=used)
+    so_far = claimed - b.deducted()
+    if so_far > remaining:
+        b.deduct("D-MODERN", DeductionKind.MODERN_TREATMENT_LIMIT, so_far - remaining,
+                 f"Modern treatment above the limit left ({_inr(remaining)})",
+                 formula=f"{_num(so_far)} - {_num(remaining)}", rule_ref="modern_treatment_limit")
 
 
 def _cataract(claim: Claim, policy: Policy, rules: PolicyRules, history: list[PastClaim],
@@ -470,8 +490,10 @@ def _finish(claim: Claim, b: _Builder, lines: list[LineView], claimed: Decimal, 
     payable = admissible - co
 
     remaining_si = calc.remaining_sum_insured(policy, history, claim.claim_id)
+    bonus = D(policy.cumulative_bonus)
+    base = f"{_num(policy.sum_insured)} + cumulative bonus {_num(bonus)}" if bonus else _num(policy.sum_insured)
     b.fact("F-SI-REMAINING", "limit", f"Sum insured left this policy period: {_inr(remaining_si)}",
-           remaining_si, formula=f"{_num(policy.sum_insured)} - earlier claims this period",
+           remaining_si, formula=f"{base} - earlier claims this period",
            rule_ref="sum_insured")
     formula = f"admissible {_num(admissible)} - co-pay {_num(co)}"
     if payable > remaining_si:

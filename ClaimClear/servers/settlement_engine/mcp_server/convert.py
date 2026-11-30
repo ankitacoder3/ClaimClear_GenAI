@@ -69,6 +69,7 @@ def to_policy(p: PolicyIn) -> Policy:
         product=p.product,
         wording_uin=p.wording_uin,
         wording_source=p.wording_source,
+        cumulative_bonus=p.cumulative_bonus,
     )
 
 
@@ -97,6 +98,7 @@ def to_letter(lt: LetterIn) -> SettlementLetter:
         paid_amount=lt.paid_amount,
         copay_amount=lt.copay_amount,
         rejection_reason=lt.rejection_reason,
+        admission=lt.admission,
     )
 
 
@@ -154,6 +156,7 @@ def policy_payload(p: Policy) -> dict:
         "product": p.product,
         "wording_uin": p.wording_uin,
         "wording_source": p.wording_source,
+        "cumulative_bonus": str(p.cumulative_bonus),
     }
 
 
@@ -192,4 +195,5 @@ def letter_payload(lt: SettlementLetter) -> dict:
         "paid_amount": str(lt.paid_amount),
         "copay_amount": _money(lt.copay_amount),
         "rejection_reason": lt.rejection_reason,
+        "admission": None if lt.admission is None else lt.admission.isoformat(),
     }

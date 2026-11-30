@@ -196,3 +196,11 @@ def test_si_mixes_policy_years(rules):
     ctx = ctx_for(claim([line("L01", "Surgeon fee", 50000)]), policy(si=300000), rules, history)
     assert amounts("sum_insured_policy", ctx) == [Decimal("0")]
     assert amounts("si_mixes_policy_years", ctx) == [Decimal("27500.00")]   # 47,500 - 20,000
+
+
+def test_nonpay_payable_item_listed_never_accuses_a_conditionally_payable_item(rules):
+    # Annexure A pays ECG electrodes in some cases: an insurer that deducts them is not shown to be wrong
+    c = claim([line("L01", "Surgeon fee", 20000), line("L02", "ECG electrodes", 600),
+               line("L03", "Consumables - gloves, masks", 3360, non_payable=True)])
+    ctx = ctx_for(c, policy(si=500000), rules)
+    assert sorted(amounts("nonpay_payable_item_listed", ctx)) == [Decimal("23360.00")]      # the surgeon line only

@@ -19,6 +19,7 @@
       "where": "C.7 points to Annexure A: List I optional (non-payable) items, Lists II-IV items subsumed into room, procedure or treatment charges, List V additional non-payable items"
     },
     "cataract_limit": {"clauses": ["C.3"], "where": "C.3: 25% of sum insured or Rs. 40,000, whichever is lower, per eye per policy year"},
+    "modern_treatment_limit": {"clauses": ["C.6"], "where": "C.6: the listed modern treatment methods (A-L) up to 50% of sum insured during the policy period"},
     "initial_waiting_period": {"clauses": ["D.2"], "where": "D.2 (Code Excl03): first 30 days, except accidents"},
     "listed_illness_waiting_period": {"clauses": ["D.3"], "where": "D.3 (Code Excl02): 24 months for the listed conditions, 36 months for joint replacement and age-related osteoarthritis/osteoporosis; continuity of cover counts"},
     "pre_existing_waiting_period": {"clauses": ["D.1", "B.34"], "where": "D.1 (Code Excl01): 36 months of continuous coverage from first inception"},

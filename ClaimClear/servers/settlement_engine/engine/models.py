@@ -60,6 +60,7 @@ class DeductionKind(str, Enum):
     OUTSIDE_COVER_WINDOW = "outside_cover_window"  # a bill dated outside the pre/post-hospitalisation days
     AMBULANCE_LIMIT = "ambulance_limit"        # road ambulance above its limit per hospitalisation
     ALREADY_SETTLED = "already_settled"        # the same hospitalisation was settled under an earlier claim
+    MODERN_TREATMENT_LIMIT = "modern_treatment_limit"  # a modern treatment above its share of the sum insured
 
 
 class Status(str, Enum):
@@ -88,6 +89,7 @@ class PolicyRules:
     pre_hospitalisation_days: int = 30
     post_hospitalisation_days: int = 60
     ambulance_max_inr: Decimal = D(2000)   # road ambulance, per hospitalisation
+    modern_treatment_pct_of_si: Decimal = D(50)  # modern treatment methods, per policy period (Go Digit C.6)
 
 
 @dataclass(frozen=True)
@@ -102,6 +104,7 @@ class Policy:
     product: str = ""
     wording_uin: str = ""         # selects the wording's limits (policy rules); "" = standard limits
     wording_source: str = ""      # "catalogue" or "uploaded"
+    cumulative_bonus: Decimal = D(0)  # added to the sum insured for the policy year (schedule; Go Digit B.11, B.51)
 
 
 @dataclass(frozen=True)
@@ -334,6 +337,7 @@ class RowKind(str, Enum):
     PROPORTIONATE = "proportionate"
     NON_PAYABLE = "non_payable"
     CATARACT = "cataract"
+    MODERN_TREATMENT = "modern_treatment"  # "modern treatment limit, balance available ..."
     COPAY = "copay"
     WAITING_PERIOD = "waiting_period"
     SUM_INSURED = "sum_insured"
@@ -380,6 +384,7 @@ class SettlementLetter:
     paid_amount: Decimal
     copay_amount: Optional[Decimal] = None
     rejection_reason: str = ""
+    admission: Optional[date] = None     # the admission date the letter prints, when it prints one
 
 
 # --------------------------------------------------------------------------- matcher output
@@ -470,6 +475,7 @@ class LetterAudit:
     policy_deductions_not_on_letter: list[str]
     questions: list[Question]
     warnings: list[str] = field(default_factory=list)
+    document_disagreements: list[str] = field(default_factory=list)  # the letter and the bill state different facts
 
     def row(self, row_id: str) -> Optional[RowAudit]:
         return next((r for r in self.rows if r.row_id == row_id), None)
@@ -488,6 +494,7 @@ class LetterAudit:
             "policy_deductions_not_on_letter": list(self.policy_deductions_not_on_letter),
             "questions": [q.to_dict() for q in self.questions],
             "warnings": list(self.warnings),
+            "document_disagreements": list(self.document_disagreements),
             "settlement": self.settlement.to_dict(),
         }
 

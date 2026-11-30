@@ -165,7 +165,13 @@ async def run_case(tk: ClaimClearToolkit, case_id: str, extracted: dict) -> dict
     for r in rows.values():
         if not r.get("rule_ref"):
             continue
-        found = await tk.clauses_for_rule(r["rule_ref"], wording_uin=policy["wording_uin"])
+        try:
+            # case_id: an uploaded wording (upload:doc_...) belongs to its case, and policy-kb refuses it without
+            # one; an upload has no rule map (NO_RULE_MAP), which counts as a rule without a clause, as in the
+            # graph's explainer
+            found = await tk.clauses_for_rule(r["rule_ref"], wording_uin=policy["wording_uin"], case_id=case_id)
+        except ClaimClearToolError:
+            found = {}
         if found.get("clauses"):
             cited += 1
         else:

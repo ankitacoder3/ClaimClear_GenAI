@@ -252,6 +252,7 @@
     "insurer": "Aarohan General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/635471/60",
     "holder": "Suresh S. Bose",
     "sum_insured": 150000.0,
@@ -262,6 +263,7 @@
     "insurer": "Narmada Health & General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2025/658678/79",
     "holder": "Prakash N. Reddy",
     "sum_insured": 150000.0,
@@ -273,6 +275,7 @@
     "case_id": "gen-dev-147e01"
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2025/658678/79",
     "holder": "Prakash N. Reddy",
     "sum_insured": 150000.0,
@@ -284,6 +287,7 @@
     "case_id": "gen-dev-821b7c"
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2025/658678/79",
     "holder": "Prakash N. Reddy",
     "sum_insured": 100000.0,
@@ -295,6 +299,7 @@
     "case_id": "gen-dev-acf2ec"
   },
   {
+    "cumulative_bonus": 10000.0,
     "policy_no": "AS/2026/293036/69",
     "holder": "Arvind S. Joshi",
     "sum_insured": 200000.0,
@@ -305,6 +310,7 @@
     "insurer": "Narmada Health & General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/661794/75",
     "holder": "Neha D. Menon",
     "sum_insured": 300000.0,
@@ -315,6 +321,7 @@
     "insurer": "Narmada Health & General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/131805/71",
     "holder": "Rekha D. Rao",
     "sum_insured": 300000.0,
@@ -325,6 +332,7 @@
     "insurer": "Narmada Health & General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/320305/49",
     "holder": "Imran S. Khan",
     "sum_insured": 250000.0,
@@ -336,6 +344,7 @@
     "case_id": "gen-dev-81d177"
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/320305/49",
     "holder": "Imran S. Khan",
     "sum_insured": 250000.0,
@@ -347,6 +356,7 @@
     "case_id": "gen-dev-e8b46c"
   },
   {
+    "cumulative_bonus": 0.0,
     "policy_no": "AS/2026/429903/68",
     "holder": "Sunita P. Joshi",
     "sum_insured": 200000.0,
@@ -357,6 +367,7 @@
     "insurer": "Narmada Health & General Insurance Ltd."
   },
   {
+    "cumulative_bonus": 50000.0,
     "policy_no": "AS/2025/504009/12",
     "holder": "Deepa K. Bose",
     "sum_insured": 500000.0,

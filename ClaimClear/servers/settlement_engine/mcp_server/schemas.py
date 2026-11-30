@@ -111,6 +111,9 @@ class PolicyIn(_In):
                              description="The policy wording (from case-records get_policy). Selects that wording's "
                                          "limits; empty or unknown uses the standard Arogya Sanjeevani limits.")
     wording_source: Literal["catalogue", "uploaded", ""] = ""
+    cumulative_bonus: Money = Field(default=Decimal(0), ge=0,
+                                    description="Cumulative bonus on the schedule, in rupees: added to the sum insured "
+                                                "for the policy year.")
 
     @model_validator(mode="after")
     def _check(self) -> "PolicyIn":
@@ -161,6 +164,8 @@ class LetterIn(_In):
     paid_amount: Money = Field(ge=0)
     copay_amount: Optional[Money] = Field(default=None, ge=0)
     rejection_reason: str = Field(default="", max_length=LONG_TEXT)
+    admission: Optional[dt.date] = Field(default=None, description="The admission date the letter prints, if any; "
+                                                                   "compared with the bill's.")
 
     @model_validator(mode="after")
     def _check(self) -> "LetterIn":
@@ -278,6 +283,9 @@ class LetterAuditOut(_Out):
     policy_deductions_not_on_letter: list[str]
     questions: list[QuestionOut]
     warnings: list[str]
+    document_disagreements: list[str] = Field(default_factory=list,
+                                              description="Facts the letter and the bill state differently (an "
+                                                          "admission date): the documents disagree with themselves.")
     settlement: SettlementOut
 
 

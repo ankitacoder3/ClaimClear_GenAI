@@ -128,7 +128,7 @@ def test_get_policy(server, registered):
     assert s == {"policy_no": "AS-2025-100478", "sum_insured": 300000.0, "period_start": "2025-07-15",
                  "period_end": "2026-07-14", "first_inception": "2022-07-15", "holder": "Rudransh Kelapure",
                  "insurer": "Aarohan General Insurance Ltd.", "product": "Arogya Sanjeevani Policy",
-                 "wording_uin": "GODHLIP24179V022324", "wording_source": "catalogue"}
+                 "wording_uin": "GODHLIP24179V022324", "wording_source": "catalogue", "cumulative_bonus": 0.0}
 
 
 def test_documents_carry_their_role(server, registered):

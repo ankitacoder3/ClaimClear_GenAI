@@ -133,7 +133,7 @@ def test_audit_settlement_letter(doc_id, dataset_dir):
 
 def test_list_hypotheses():
     everything = call("list_hypotheses", {}).structured_content["hypotheses"]
-    assert len(everything) == 51                 # 49 + the two that confirm a rejection from the bill (18 Nov 2026)
+    assert len(everything) == 52                 # 49 + two that confirm a rejection (18 Nov) + modern treatment (30 Nov 2026)
     prop = call("list_hypotheses", {"kind": "proportionate"}).structured_content["hypotheses"]
     assert {h["kind"] for h in prop} == {"proportionate"} and prop[0]["correct"] is True
 
