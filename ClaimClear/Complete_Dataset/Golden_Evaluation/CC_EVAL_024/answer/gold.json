@@ -1,7 +1,7 @@
 {
   "case_id": "CC_EVAL_024",
-  "payable": 47991,
-  "insurer_paid": 47991,
+  "payable": 51031,
+  "insurer_paid": 51031,
   "overall": "matches",
   "letter_deductions": [
     {
@@ -27,10 +27,10 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 17833,
+      "amount": 14633,
       "verdict": "matches",
-      "correct_amount": 17833,
-      "why": "1/3 of 53,500 (non-medicine hospital charges), ratio 2,000/3,000 (cl. 4.1 Note 2)."
+      "correct_amount": 14633,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Ambulance charges above limit",
@@ -41,11 +41,11 @@
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 2526,
+      "amount": 2686,
       "verdict": "matches",
-      "correct_amount": 2526,
-      "why": "5% of 50,517 (cl. 9.3)."
+      "correct_amount": 2686,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Ambulance: the wording caps road ambulance at 2,000 per hospitalisation (cl. 4.1.1(v)) although List I item 67 says 'Ambulance'; the specific cover clause is read as overriding List I. Ambulance is treated as outside the Note 2 proportionate cut (transport, not a charge that varies with room category); if it were included, 2,000 x (1 - 2/3) = 667 more would be cut."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

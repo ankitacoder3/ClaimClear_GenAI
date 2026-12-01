@@ -14,18 +14,18 @@
   "wording_uin": "IFFHLIP20161V011920",
   "correct_settlement": {
     "billed": 61060,
-    "admissible": 47264,
-    "copay": 2363,
-    "payable": 44901,
+    "admissible": 52582,
+    "copay": 2629,
+    "payable": 49953,
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 39082,
-    "copay": 1954,
-    "payable": 37128,
+    "admissible": 41332,
+    "copay": 2067,
+    "payable": 39265,
     "rejected": null
   },
-  "underpaid_by": 7773,
+  "underpaid_by": 10688,
   "letter_deductions": [
     {
       "deduction": "Room / ICU rent above eligible limit",
@@ -51,16 +51,16 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause_cited": "4.1 Note 2",
-      "amount": 4268,
-      "verdict": "consequential",
-      "correct_amount": 7336
+      "amount": 2018,
+      "verdict": "matches",
+      "correct_amount": 2018
     },
     {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 1954,
+      "amount": 2067,
       "verdict": "consequential",
-      "correct_amount": 2363
+      "correct_amount": 2629
     }
   ],
   "deductions_missing_from_letter": [],
@@ -68,9 +68,9 @@
     {
       "deduction": "Co-payment 5%",
       "clause": "9.3",
-      "correct": 2363,
-      "insurer": 1954,
-      "excess_deducted": -409
+      "correct": 2629,
+      "insurer": 2067,
+      "excess_deducted": -562
     },
     {
       "deduction": "Medicated burn dressings - Crepe bandage - List I (not payable)",
@@ -78,13 +78,6 @@
       "correct": 0,
       "insurer": 11250,
       "excess_deducted": 11250
-    },
-    {
-      "deduction": "Proportionate deduction (room category above eligibility)",
-      "clause": "4.1 Note 2",
-      "correct": 7336,
-      "insurer": 4268,
-      "excess_deducted": -3068
     }
   ],
   "expected_verdict": "disputable",

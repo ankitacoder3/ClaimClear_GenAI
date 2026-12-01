@@ -1,3 +1,7 @@
+> **Superseded 1 Dec 2026.** This worksheet uses the pre-2020 proportionate-deduction rule (only medicines spared;
+> the lower of the room and ICU ratios). The answer now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020;
+> see `gold.json` for the current amounts.
+
 # Worksheet - CC_EVAL_020
 
 Sources: 00_policy_wording.pdf (Arogya Sanjeevani, UIN XNHHLIP20161V011920), 01_policy_schedule.pdf, 02_itemised_bill.pdf, 03_settlement_letter.pdf. Conventions from DECISIONS.md.

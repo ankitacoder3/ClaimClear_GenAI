@@ -1,7 +1,7 @@
 {
   "case_id": "CC_EVAL_038",
-  "payable": 66139,
-  "insurer_paid": 66139,
+  "payable": 70119,
+  "insurer_paid": 70119,
   "overall": "inconsistent_documents",
   "letter_deductions": [
     {
@@ -34,18 +34,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 7580,
+      "amount": 3390,
       "verdict": "matches",
-      "correct_amount": 7580,
-      "why": "20% of 37,900, medicines exempt (cl. 4.1 Note 2)."
+      "correct_amount": 3390,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 3481,
+      "amount": 3691,
       "verdict": "matches",
-      "correct_amount": 3481,
-      "why": "5% of 69,620 (cl. 9.3)."
+      "correct_amount": 3691,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Amounts all match the policy; but the letter's admission date (14-Aug-2025) contradicts the bill (14-Aug-2026). Treated as a typo in the letter; the money is right."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

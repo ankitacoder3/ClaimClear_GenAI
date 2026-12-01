@@ -13,15 +13,15 @@
   "wording_uin": "IFFHLIP20161V011920",
   "correct_settlement": {
     "billed": 72600,
-    "admissible": 50517,
-    "copay": 2526,
-    "payable": 47991,
+    "admissible": 53717,
+    "copay": 2686,
+    "payable": 51031,
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 50517,
-    "copay": 2526,
-    "payable": 47991,
+    "admissible": 53717,
+    "copay": 2686,
+    "payable": 51031,
     "rejected": null
   },
   "underpaid_by": 0,
@@ -50,9 +50,9 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause_cited": "4.1 Note 2",
-      "amount": 17833,
+      "amount": 14633,
       "verdict": "matches",
-      "correct_amount": 17833
+      "correct_amount": 14633
     },
     {
       "deduction": "Ambulance charges above limit",
@@ -64,9 +64,9 @@
     {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 2526,
+      "amount": 2686,
       "verdict": "matches",
-      "correct_amount": 2526
+      "correct_amount": 2686
     }
   ],
   "deductions_missing_from_letter": [],

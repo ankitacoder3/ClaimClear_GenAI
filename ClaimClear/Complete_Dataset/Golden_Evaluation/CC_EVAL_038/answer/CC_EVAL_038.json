@@ -14,15 +14,15 @@
   "wording_uin": "IFFHLIP20161V011920",
   "correct_settlement": {
     "billed": 82120,
-    "admissible": 69620,
-    "copay": 3481,
-    "payable": 66139,
+    "admissible": 73810,
+    "copay": 3691,
+    "payable": 70119,
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 69620,
-    "copay": 3481,
-    "payable": 66139,
+    "admissible": 73810,
+    "copay": 3691,
+    "payable": 70119,
     "rejected": null
   },
   "underpaid_by": 0,
@@ -58,16 +58,16 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause_cited": "4.1 Note 2",
-      "amount": 7580,
+      "amount": 3390,
       "verdict": "matches",
-      "correct_amount": 7580
+      "correct_amount": 3390
     },
     {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 3481,
+      "amount": 3691,
       "verdict": "matches",
-      "correct_amount": 3481
+      "correct_amount": 3691
     }
   ],
   "deductions_missing_from_letter": [],

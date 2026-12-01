@@ -13,18 +13,18 @@
   "wording_uin": "IFFHLIP20161V011920",
   "correct_settlement": {
     "billed": 97850,
-    "admissible": 80792,
-    "copay": 4040,
-    "payable": 76752,
+    "admissible": 84325,
+    "copay": 4216,
+    "payable": 80109,
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 68433,
-    "copay": 3422,
-    "payable": 65011,
+    "admissible": 75500,
+    "copay": 3775,
+    "payable": 71725,
     "rejected": null
   },
-  "underpaid_by": 11741,
+  "underpaid_by": 8384,
   "letter_deductions": [
     {
       "deduction": "Room / ICU rent above eligible limit",
@@ -57,16 +57,16 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause_cited": "4.1 Note 2",
-      "amount": 24717,
+      "amount": 17650,
       "verdict": "disputable",
-      "correct_amount": 12358
+      "correct_amount": 8825
     },
     {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 3422,
+      "amount": 3775,
       "verdict": "consequential",
-      "correct_amount": 4040
+      "correct_amount": 4216
     }
   ],
   "deductions_missing_from_letter": [],
@@ -74,16 +74,16 @@
     {
       "deduction": "Co-payment 5%",
       "clause": "9.3",
-      "correct": 4040,
-      "insurer": 3422,
-      "excess_deducted": -618
+      "correct": 4216,
+      "insurer": 3775,
+      "excess_deducted": -441
     },
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause": "4.1 Note 2",
-      "correct": 12358,
-      "insurer": 24717,
-      "excess_deducted": 12359
+      "correct": 8825,
+      "insurer": 17650,
+      "excess_deducted": 8825
     }
   ],
   "expected_verdict": "disputable",

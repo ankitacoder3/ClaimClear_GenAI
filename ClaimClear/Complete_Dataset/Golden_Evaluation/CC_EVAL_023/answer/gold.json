@@ -1,7 +1,7 @@
 {
   "case_id": "CC_EVAL_023",
-  "payable": 228752,
-  "insurer_paid": 186944,
+  "payable": 246779,
+  "insurer_paid": 222996,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -27,18 +27,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 78017,
+      "amount": 40067,
       "verdict": "consequential",
-      "correct_amount": 39008,
-      "why": "Method right (medicines exempt, implant included per DECISIONS 1) but ratio must be 5,000/6,000, not 4,000/6,000 (cl. 4.1 Note 2)."
+      "correct_amount": 20033,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 9839,
+      "amount": 11737,
       "verdict": "consequential",
-      "correct_amount": 12040,
-      "why": "5% of admissible (cl. 9.3); differs because of the wrong room cap."
+      "correct_amount": 12988,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Insurer used a 4,000/day room cap (as if SI were 2,00,000); with SI 4,00,000 the cap is 5,000. Implant (89,100) is subject to the proportionate cut because the wording exempts only medicines (DECISIONS 1). Underpaid by 41,808."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

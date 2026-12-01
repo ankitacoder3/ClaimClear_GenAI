@@ -14,9 +14,9 @@
   "wording_uin": "IFFHLIP20161V011920",
   "correct_settlement": {
     "billed": 49940,
-    "admissible": 38819,
-    "copay": 1941,
-    "payable": 36878,
+    "admissible": 40181,
+    "copay": 2009,
+    "payable": 38172,
     "rejected": null
   },
   "insurer_settlement": {
@@ -28,7 +28,7 @@
       "clause": "6.3"
     }
   },
-  "underpaid_by": 36878,
+  "underpaid_by": 38172,
   "letter_deductions": [
     {
       "deduction": "Claim not admissible: Tonsillectomy: 24-month specific waiting period not completed",
@@ -43,9 +43,9 @@
     {
       "deduction": "Co-payment 5%",
       "clause": "9.3",
-      "correct": 1941,
+      "correct": 2009,
       "insurer": 0,
-      "excess_deducted": -1941
+      "excess_deducted": -2009
     },
     {
       "deduction": "Gloves and masks - List I (not payable)",
@@ -57,9 +57,9 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause": "4.1 Note 2",
-      "correct": 8931,
+      "correct": 7569,
       "insurer": 0,
-      "excess_deducted": -8931
+      "excess_deducted": -7569
     },
     {
       "deduction": "Claim not admissible: Tonsillectomy: 24-month specific waiting period not completed",

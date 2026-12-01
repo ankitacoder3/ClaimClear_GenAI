@@ -1,7 +1,7 @@
 {
   "case_id": "CC_EVAL_021",
-  "payable": 66139,
-  "insurer_paid": 61712,
+  "payable": 70119,
+  "insurer_paid": 65692,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -34,18 +34,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 12240,
+      "amount": 8050,
       "verdict": "disputable",
-      "correct_amount": 7580,
-      "why": "Cl. 4.1 Note 2 exempts cost of medicines; insurer cut 20% of 61,200 incl. pharmacy 23,300; correct 20% of 37,900."
+      "correct_amount": 3390,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 3248,
+      "amount": 3458,
       "verdict": "consequential",
-      "correct_amount": 3481,
-      "why": "5% of admissible (cl. 9.3); differs only because the proportionate cut was too large."
+      "correct_amount": 3691,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Insurer applied the proportionate deduction to the pharmacy line (23,300) as well; cl. 4.1 Note 2 exempts cost of medicines, so the cut should be on 37,900 only. Underpaid by 4,427."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "CC_EVAL_002",
-  "payable": 76752,
-  "insurer_paid": 65011,
+  "payable": 80109,
+  "insurer_paid": 71725,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -34,18 +34,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 24717,
+      "amount": 17650,
       "verdict": "disputable",
-      "correct_amount": 12358,
-      "why": "Ratio 5,000/6,000 applied to non-medicine hospital charges Rs 74,150 gives Rs 12,358 (Cl. 4.1 Note 2); letter deducts about double"
+      "correct_amount": 8825,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 3422,
+      "amount": 3775,
       "verdict": "consequential",
-      "correct_amount": 4040,
-      "why": "5% co-pay (Cl. 9.3) right; on correct admissible Rs 80,792 it is Rs 4,040"
+      "correct_amount": 4216,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Proportionate deduction: base = surgeon 29,350 + anaesthetist 8,500 + OT 15,100 + mesh 13,300 + consumables 4,650 + USG/blood/ECG 3,250 = Rs 74,150 (pharmacy exempt; List I/II items and outside-hospital post-hospitalisation bills excluded). Letter figure Rs 24,717 is about one-third of the base, consistent with neither the Rs 5,000 cap used in its own room-excess line nor any other ratio in the documents. Room cap: 2% of SI is Rs 5,000 whether or not CB is added (max Rs 5,000). Correct payable Rs 76,752 vs Rs 65,011 paid."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }
