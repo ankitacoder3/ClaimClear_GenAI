@@ -22,6 +22,7 @@ from typing import Callable, Optional
 REPO = Path(__file__).resolve().parents[1]
 GEN = REPO / "additional_resources" / "generate_data" / "data"
 TEAM = REPO / "development" / "dev_data" / "dataset"
+COMPLETE = REPO / "Complete_Dataset"                      # Golden_Development / Golden_Evaluation: CC_DEV_*, CC_EVAL_*
 
 ROW_VERDICT = {"matches": "matches_policy", "disputable": "does_not_match_policy", "not_verifiable": "not_verifiable",
                "consequential": "method_matches", "matches_policy": "matches_policy",
@@ -91,7 +92,27 @@ def from_generator_meta(name: str) -> Optional[Expected]:
     return _from_case_meta(dirs[0], meta, _json(GEN / "gold" / name / "gold.json"), "", "generator meta")
 
 
-LOOKUPS: list[Callable[[str], Optional[Expected]]] = [from_answer_folder, from_dev_data, from_generator_meta]
+def from_complete_dataset(name: str) -> Optional[Expected]:
+    """Complete_Dataset cases (``CC_DEV_*``, ``CC_EVAL_*``): ``answer/<case>.json`` in the generator's format, with
+    ``answer/gold.json``'s payable, insurer paid and verdicts taking precedence (the reviewed answer key)."""
+    for d in _candidates(name, [p for p in sorted(COMPLETE.glob("Golden_*")) if p.is_dir()]):
+        meta = _json(d / "answer" / f"{d.name}.json")
+        if meta is None:
+            continue
+        gold = _json(d / "answer" / "gold.json")
+        e = _from_case_meta(d, dict(meta, case_id=d.name), gold, "", "complete dataset")
+        if gold:
+            e.payable, e.paid = gold.get("payable"), gold.get("insurer_paid")
+            e.verdict = OVERALL_VERDICT.get(gold.get("overall"), e.verdict)
+            e.disputable = _gap(gold.get("overall"), e.payable, e.paid)
+            e.rows = [_row(x.get("deduction"), x.get("amount"), x.get("verdict"), x.get("correct_amount"), x.get("why"))
+                      for x in gold.get("letter_deductions", [])] or e.rows
+        return e
+    return None
+
+
+LOOKUPS: list[Callable[[str], Optional[Expected]]] = [from_answer_folder, from_dev_data, from_complete_dataset,
+                                                      from_generator_meta]
 
 
 def find(name: str) -> Expected:
