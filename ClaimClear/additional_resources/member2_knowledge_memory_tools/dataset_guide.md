@@ -237,18 +237,21 @@ graph will call them, then scores it against the case's answer file. For each ca
 .venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py      # results in development/dev_eval/dev_cases/results/dev_cases.md
 ```
 
-**Latest run (30 November 2026, unchanged by the held-out fixes):**
+**Latest run (1 December 2026, branch `irdai2020-cases`: the generated answer keys follow IRDAI's 2020
+proportionate rule):**
 
 | | Synthetic | gen-data | All |
 |---|---|---|---|
 | cases | 22 | 20 | 42 |
 | ran to the end | 22 | 20 | 42 |
-| overall verdict right | 21 / 22 | 19 / 20 | 40 / 42 |
-| row verdicts right | 20 / 20 | 69 / 74 | 89 / 94 |
-| policy-correct payable right (within ₹1) | 14 / 14 | 14 / 17 | 28 / 31 |
-| disputable amount right (within ₹1) | 21 / 21 | 16 / 19 | 37 / 40 |
+| overall verdict right | 21 / 22 | 20 / 20 | 41 / 42 |
+| row verdicts right | 20 / 20 | 70 / 73 | 90 / 93 |
+| policy-correct payable right (within ₹1) | 14 / 14 | 17 / 17 | 31 / 31 |
+| disputable amount right (within ₹1) | 21 / 21 | 19 / 19 | 40 / 40 |
 
-False disputes: 1 of the 67 rows the answer files call `matches_policy` was called `does_not_match_policy` (gen-dev-50b4e6, cause 1 below). The multi-agent graph gives the same results as this fixed workflow (C0) on all 42 cases.
+From the first run of the project (13 November, before any engine fix: 20 / 42 overall, 35 / 94 rows) to
+today: 41 / 42 overall and 90 / 93 rows. False disputes: none of the 67 rows the answer files call
+`matches_policy` (until 1 December gen-dev-50b4e6 was one, cause 1 below). The multi-agent graph gives the same results as this fixed workflow (C0) on all 42 cases.
 
 Every case read its documents (163 documents, 1,157 pages) and its wording status. policy-kb returned a clause for every rule the rows cited except "GST follows the charge", which has no clause in the wording by design. The critic found no unsupported figure in any draft. Four cases raised guardrail flags: hidden text in three (one of them also an edited PDF) and a look-alike policy number on the bill in one.
 
@@ -262,9 +265,10 @@ Where the cases ended:
 
 ### 10.1 Why some dev cases are not identified correctly
 
-Two overall verdicts are wrong (40/42), and three more cases have the right verdict but a wrong amount
-or row. None of them is a calculation bug. They have two causes (a third, fixed on 20 November, is
-kept below for the record):
+One overall verdict is wrong (41/42), and one more case has the right verdict but three rows waiting.
+None of them is a calculation bug. Today only cause 2 costs points; cause 1 was settled on 1 December
+when the answer keys moved to IRDAI's 2020 rule, and a third, fixed on 20 November, is kept below for the
+record. Until 1 December there were two causes:
 
 1. **ClaimClear deliberately follows a different rule from the answer key.**
 2. **The engine asks a question instead of guessing**, and the dev run has nobody to answer it.
@@ -291,7 +295,9 @@ the **amounts** differ.
 Ombudsman, whatever an older copy of a wording says. This is a recorded team decision
 (`development/dev_eval/dev_cases/decisions.json`, `proportionate-2020`); the run labels these cases "answer key
 differs by decision" and still counts them as misses. The answer files are Member 1's and are left as
-they are.
+they are. **Update, 1 December:** Member 4 rebuilt the generated cases with the 2020 rule (the wording's
+clause text, the letters and the answers, branch `irdai2020-cases`), so the answers now agree with the
+engine and these three score right.
 
 #### Cause 2: the engine asks instead of guessing (syn-dev-021, gen-dev-0fa297)
 
@@ -329,10 +335,10 @@ syn-dev-014 now scores the payable right (₹3,24,425), so payable is 28/31. Tes
 
 | Score | Misses | Cases and cause |
 |---|---|---|
-| Overall verdict 40 / 42 | 2 | gen-dev-50b4e6 (cause 1), syn-dev-021 (cause 2) |
-| Row verdicts 89 / 94 | 5 | three rows of gen-dev-0fa297 (cause 2), R5 and the co-pay of gen-dev-50b4e6 (cause 1) |
-| Payable 28 / 31 | 3 | gen-dev-50b4e6, 6a82b1, a0a2f1 (cause 1) |
-| Disputable 37 / 40 | 3 | gen-dev-50b4e6, 6a82b1, a0a2f1 (cause 1) |
+| Overall verdict 41 / 42 | 1 | syn-dev-021 (cause 2) |
+| Row verdicts 90 / 93 | 3 | three rows of gen-dev-0fa297 (cause 2) |
+| Payable 31 / 31 | 0 | (until 1 December: gen-dev-50b4e6, 6a82b1, a0a2f1, cause 1) |
+| Disputable 40 / 40 | 0 | (until 1 December: the same three, cause 1) |
 
 **With an LLM reading the documents** instead of the stand-in, fewer cases are right because the model
 sometimes misreads a date, an amount or a table row. That is a document-reading limit, not a calculation
@@ -371,10 +377,12 @@ Use the dev split to improve these.
 **Held-out run (30 November 2026).** The 53 held-out cases were run once, and the misses led to fixes
 from the wording, the IRDAI list or documents that contradict themselves (all 42 dev results stayed the
 same). After the fixes: overall verdict 38 / 53 (71.7%), row verdicts 126 / 165 (76.4%), payable 23 / 40,
-disputable 30 / 45, false disputes 7 / 116 (6.0%); the graph matches the fixed workflow on 53 / 53. The
-first run gave 30 / 53 overall and 116 / 165 rows. Because the fixes came from these cases, the 53 are now
-seen and **not an unbiased score**. Of the 15 still wrong, 10 are by design (mostly questions nobody answers
-in an unattended run, and the IRDAI 2020 decision) and 5 are gaps the engine does not cover yet.
+disputable 30 / 45, false disputes 7 / 116 (6.0%). After the 1 December answer keys (IRDAI 2020 rule, no
+engine change): **40 / 53 (75.5%) overall, 136 / 164 (82.9%) rows, payable 34 / 40, disputable 42 / 45, false
+disputes 0 / 118**; the graph matches the fixed workflow on 53 / 53. From the first run (30 / 53 overall,
+116 / 165 rows, 9 / 116 false disputes) to today: +10 cases, rows 70.3% → 82.9%. Because the fixes came from
+these cases, the 53 are now seen and **not an unbiased score**. Of the 13 still wrong, 8 are by design
+(mostly questions nobody answers in an unattended run) and 5 are gaps the engine does not cover yet.
 
 The unbiased number will come from the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in
 `Complete_Dataset/Golden_Evaluation`, which holds the 53 held-out cases plus these 17). They have not

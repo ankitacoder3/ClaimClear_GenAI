@@ -59,11 +59,12 @@ Written to [`results/dev_cases.md`](../../development/dev_eval/dev_cases/results
 | Source | Cases | Ran to the end | Overall verdict right | Row verdicts right | Payable right (±₹1) | Disputable right (±₹1) |
 |---|---|---|---|---|---|---|
 | synthetic | 22 | 22 | 21/22 | 20/20 | 14/14 | 21/21 |
-| gen-data | 20 | 20 | 19/20 | 69/74 | 14/17 | 16/19 |
-| all | 42 | 42 | 40/42 | 89/94 | 28/31 | 37/40 |
+| gen-data | 20 | 20 | 20/20 | 70/73 | 17/17 | 19/19 |
+| all | 42 | 42 | 41/42 | 90/93 | 31/31 | 40/40 |
 
-False disputes: 1 of the 67 rows the answer files call `matches_policy` is called
-`does_not_match_policy` (gen-dev-50b4e6, a recorded decision, see below). The multi-agent graph gives
+False disputes: none of the 67 rows the answer files call `matches_policy` is called
+`does_not_match_policy`. Until 1 December gen-dev-50b4e6 was one (a recorded decision, see below); Member 4's
+rebuild of the generated answer keys to IRDAI's 2020 proportionate rule settled it. The multi-agent graph gives
 the same results as this fixed workflow (C0) on all 42 cases. The 30 November held-out fixes changed no
 dev result.
 
@@ -71,6 +72,23 @@ The first run, before the engine fixes below, gave synthetic 12/22 overall and 1
 8/20 overall, 18/74 rows, 3/14 payable and 3/15 disputable. The run before the 18 November fixes (integrity
 checks, rejection evidence, the condition the insurer accepted, co-pay order) gave 34/42 overall, 88/94 rows,
 26/30 payable and 34/38 disputable.
+
+### From the first run to today
+
+| Run | Dev (42): overall · rows · payable · disputable · false disputes | Held-out (53): overall · rows · payable · disputable · false disputes |
+|---|---|---|
+| **First run** (dev 13 Nov, before any engine fix; held-out 30 Nov) | 20/42 (47.6%) · 35/94 (37.2%) · gen-data 3/14 · gen-data 3/15 · – | 30/53 (56.6%) · 116/165 (70.3%) · 18/40 · 24/45 · 9/116 |
+| After the first engine fixes (13 Nov) | 34/42 · 88/94 · 26/30 · 34/38 · – | – |
+| After the integrity checks and multi-invoice stays (18–20 Nov) | 40/42 · 89/94 · 28/31 · 37/40 · 1/67 | – |
+| After the held-out fixes (30 Nov) | 40/42 · 89/94 · 28/31 · 37/40 · 1/67 (unchanged) | 38/53 (71.7%) · 126/165 (76.4%) · 23/40 · 30/45 · 7/116 |
+| **Today**: answer keys follow the IRDAI 2020 rule (1 Dec, branch `irdai2020-cases`) | **41/42 (97.6%) · 90/93 (96.8%) · 31/31 · 40/40 · 0/67** | **40/53 (75.5%) · 136/164 (82.9%) · 34/40 · 42/45 · 0/118** |
+
+The first dev run's payable and disputable figures were recorded for the gen-data cases only. Row totals move by
+one (94 → 93, 165 → 164) because the rebuilt letters list one row fewer. On 1 December no engine code changed:
+Member 4 found the case generator applied the pre-2020 proportionate rule (only medicines spared; ICU above its cap
+triggers the cut) and rebuilt the generated cases' wordings, letters and answers with IRDAI's 2020 rule, the rule
+the engine already applied (5 dev and 16 held-out answers; verdicts unchanged, only amounts). The graph gives the
+same results as C0 on 42/42 dev and 53/53 held-out.
 
 Every case read its documents, its wording status and, where a policy is on record, its policy and
 history. policy-kb returned a clause for every rule a row cited except "GST follows the charge", which
@@ -95,7 +113,7 @@ the engine was narrow. Every fix has hand-worked tests in
 
 | Case | What differs | Why |
 |---|---|---|
-| gen-dev-50b4e6, 6a82b1, a0a2f1 | The proportionate deduction (₹15,046.15 vs the answer's ₹17,988 on 50b4e6), so the payable and disputable amounts; only 50b4e6's overall verdict differs | Decided: ClaimClear follows IRDAI's 2020 rule, the answer key doesn't (see below and `decisions.json`) |
+| gen-dev-50b4e6, 6a82b1, a0a2f1 | **Settled on 1 December.** Until then: the proportionate deduction (₹15,046.15 vs the answer's ₹17,988 on 50b4e6), so the payable and disputable amounts; only 50b4e6's overall verdict differed | The answer keys now follow IRDAI's 2020 rule too (Member 4's rebuild, branch `irdai2020-cases`); all three score right |
 | gen-dev-0fa297 | Rows wait for an answer | The bill has fresh frozen plasma. IRDAI's circular doesn't say whether blood products may be cut, so the engine asks whether the hospital prices them by room type. The overall verdict (`not_verifiable`) is right |
 | syn-dev-021 | A pharmacy bill with no admission date asks for it (`not_verifiable`; the answer says `matches_policy`) | By design (`Q-ADMISSION`): settling it needs a judgement about the admission that the documents don't give |
 
@@ -155,7 +173,9 @@ An insurer following its printed wording could defend ₹17,988.
 **Decided: keep the 2020 rule.** The engine applies IRDAI's circular whatever an older copy of a wording
 says, and the policyholder can rely on it in a grievance. The three answers are left as they are (they
 are Member 1's). [`decisions.json`](../../development/dev_eval/dev_cases/decisions.json) records the decision, and the run labels these cases
-"answer key differs by decision" and still counts them as misses. The alternative was to follow each
+"answer key differs by decision" and still counts them as misses. **Update, 1 December:** Member 4 rebuilt
+the generated cases with the 2020 rule (wording text, letters and answers), so the answers and the engine now
+agree and these cases are no longer misses. The alternative was to follow each
 case's printed wording: its exempt categories and ICU trigger would go into its rules file, and the
 engine would apply the narrower rule for that wording.
 
@@ -209,9 +229,12 @@ checked on the dev cases first.
 | first run | 30/53 (56.6%) | 116/165 (70.3%) | 18/40 | 24/45 | 9/116 |
 | after the first batch of fixes | 34/53 | 122/165 (73.9%) | 20/40 | 28/45 | 7/116 |
 | after the second batch | 38/53 (71.7%) | 126/165 (76.4%) | 23/40 | 30/45 | 7/116 (6.0%) |
+| answer keys follow the IRDAI 2020 rule (1 December) | **40/53 (75.5%)** | **136/164 (82.9%)** | **34/40** | **42/45** | **0/118** |
 
-The graph gives the same results as C0 on 53/53. Of the 15 still wrong, 10 are by design (mostly
-questions nobody answers in an unattended run, and the IRDAI 2020 decision) and 5 are gaps. Because the
+The graph gives the same results as C0 on 53/53. From the first run to today: overall 30 → 40 of 53,
+rows 70.3% → 82.9%, false disputes 9 → 0. Of the 13 still wrong, 8 are by design (mostly questions nobody
+answers in an unattended run) and 5 are gaps; the two IRDAI 2020 decisions became right once the answer keys
+followed the same rule (no engine change). Because the
 fixes came from these cases, the 53 are now seen and **not an unbiased score**.
 
 The unbiased number will come from the 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in

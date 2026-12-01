@@ -75,7 +75,7 @@ ClaimClear checks a health-insurance settlement letter against the policy: it wo
 
 All five servers answered over HTTP (`scripts/dev_servers.py --check`). Member 3's orchestration suite: 572 passed, 2 skipped, 0 failed, including the four live graph tests. The live tests used to fail on Windows because `python -m mcp_server --case-payload` printed ₹ to a cp1252 pipe; it (and `--dump-schemas`) now always writes UTF-8 (test `test_case_payload_prints_utf8_through_a_pipe`). The one test that failed before (`test_rewriter_output_is_what_the_user_reads_and_is_checked`) now expects the explainer's current summary wording.
 
-**Whole-application run over the 42 dev cases** (`development/dev_eval/dev_cases/run.py`, details in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`): all 42 ran to the end; 40/42 overall verdicts, 89/94 row verdicts, 28/31 payables and 37/40 disputable amounts right. Synthetic cases: 21/22 overall, 20/20 rows, 21/21 disputable amounts. gen-data cases, which use another insurer's wording and phrasing: 19/20 overall, 69/74 rows, 16/19 disputable amounts. Section 16.1 has the full result. The README lists what the gen-data cases showed, what was fixed in the engine, what still differs, and where the answer key may be wrong. Decided: the proportionate deduction keeps IRDAI's 2020 rule, so three gen-data answers that cut consumables and diagnostics are labelled as decided disagreements (`development/dev_eval/dev_cases/decisions.json`). The dataset itself is explained in `additional_resources/member2_knowledge_memory_tools/dataset_guide.md`. The held-out run, the fixes it led to and why it is no longer an unbiased score are in section 16.2.
+**Whole-application run over the 42 dev cases** (`development/dev_eval/dev_cases/run.py`, details in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`): all 42 ran to the end; on 1 December (branch `irdai2020-cases`, answer keys on IRDAI's 2020 proportionate rule) 41/42 overall verdicts, 90/93 row verdicts, 31/31 payables and 40/40 disputable amounts right; the first run of the project (13 November, before any engine fix) gave 20/42 overall and 35/94 rows. Synthetic cases: 21/22 overall, 20/20 rows, 21/21 disputable amounts. gen-data cases, which use another insurer's wording and phrasing: 20/20 overall, 70/73 rows, 19/19 disputable amounts. Section 16.1 has the full result. The README lists what the gen-data cases showed, what was fixed in the engine, what still differs, and where the answer key may be wrong. Decided: the proportionate deduction keeps IRDAI's 2020 rule, so three gen-data answers that cut consumables and diagnostics are labelled as decided disagreements (`development/dev_eval/dev_cases/decisions.json`). The dataset itself is explained in `additional_resources/member2_knowledge_memory_tools/dataset_guide.md`. The held-out run, the fixes it led to and why it is no longer an unbiased score are in section 16.2.
 
 ## 2. System architecture
 
@@ -2951,18 +2951,20 @@ export CLAIMCLEAR_S3_ACCESS_KEY=claimclear CLAIMCLEAR_S3_SECRET_KEY=claimclear-s
 | Explain and check | explainer, critic | `clauses_for_rule`, `audit_settlement_letter`, the critic's figure check |
 | Score | evaluation | overall verdict, row verdicts, payable and disputable amount |
 
-**Latest run** (30 November 2026, unchanged by the held-out fixes):
+**Latest run** (1 December 2026, branch `irdai2020-cases`: the generated answer keys follow IRDAI's 2020 proportionate rule; no engine change):
 
 | | Synthetic | gen-data | All |
 |---|---|---|---|
 | cases | 22 | 20 | 42 |
 | ran to the end | 22 | 20 | 42 |
-| overall verdict right | 21 / 22 | 19 / 20 | 40 / 42 |
-| row verdicts right | 20 / 20 | 69 / 74 | 89 / 94 |
-| policy-correct payable right (within ₹1) | 14 / 14 | 14 / 17 | 28 / 31 |
-| disputable amount right (within ₹1) | 21 / 21 | 16 / 19 | 37 / 40 |
+| overall verdict right | 21 / 22 | 20 / 20 | 41 / 42 |
+| row verdicts right | 20 / 20 | 70 / 73 | 90 / 93 |
+| policy-correct payable right (within ₹1) | 14 / 14 | 17 / 17 | 31 / 31 |
+| disputable amount right (within ₹1) | 21 / 21 | 19 / 19 | 40 / 40 |
 
-False disputes: 1 of 67. The same cases through Member 3's graph (C0 = graph) agree on all 42.
+False disputes: 0 of 67 (1 until 1 December). The same cases through Member 3's graph (C0 = graph) agree on all 42.
+
+From the first run to today (dev): 20 / 42 → 34 / 42 (13 Nov, first engine fixes) → 40 / 42 (18–20 Nov, integrity checks, multi-invoice stays) → **41 / 42** (1 Dec); rows 35 / 94 → 88 / 94 → 89 / 94 → **90 / 93**.
 
 Every case read its documents (163 documents, 1,157 pages) and its wording status. policy-kb returned a clause for 110 of the 111 rules the rows cited; the other is "GST follows the charge", which has no clause in the wording by design. The critic found no unsupported figure in any draft. Four cases raised guardrail flags: hidden text in three (one of them also an edited PDF) and a look-alike policy number on the bill in one.
 
@@ -2972,28 +2974,28 @@ Every case read its documents (163 documents, 1,157 pages) and its wording statu
 | `no_grievance`: nothing disputable | 16 | 2 |
 | `ask_user`: the engine needs an answer first | 1 | 2 |
 
-**What still differs from the answer key** (the 2 overall misses, both by design):
+**What still differs from the answer key** (the overall miss, by design; the first row was settled on 1 December when the answer keys moved to the 2020 rule):
 
 | Case | What differs | Why |
 |---|---|---|
-| gen-dev-50b4e6 (and the amounts of 6a82b1, a0a2f1) | the proportionate deduction | the answer key cuts consumables and diagnostics; ClaimClear keeps IRDAI's 2020 rule (decided, labelled from `development/dev_eval/dev_cases/decisions.json`) |
+| gen-dev-50b4e6 (and the amounts of 6a82b1, a0a2f1) | settled 1 December | until then the answer key cut consumables and diagnostics while ClaimClear keeps IRDAI's 2020 rule (`decisions.json`); Member 4 rebuilt the answers with the 2020 rule |
 | syn-dev-021 | asks for the admission date | a pharmacy bill with no admission date; in an evaluation nobody answers the question, by design |
 
 Results per case: `development/dev_eval/dev_cases/results/dev_cases.md` (and `.json` with every step's output). The fixes these cases led to, and the reasoning on the answer key, are in `additional_resources/member2_knowledge_memory_tools/evaluation_dev_cases.md`.
 
-### 16.2 Held-out run (30 November)
+### 16.2 Held-out run (30 November; answer keys updated 1 December)
 
 The 53 held-out cases (40 gen-data, 13 synthetic) went through the same run once; the misses led to the fixes in section 7 ("Fixes from the held-out run").
 
-| | First run | After the first fixes | After the second fixes |
-|---|---|---|---|
-| overall verdict right | 30 / 53 | 34 / 53 | 38 / 53 |
-| row verdicts right | 116 / 165 | 122 / 165 | 126 / 165 |
-| payable right (within ₹1) | 18 / 40 | 20 / 40 | 23 / 40 |
-| disputable amount right (within ₹1) | 24 / 45 | 28 / 45 | 30 / 45 |
-| false disputes | 9 / 116 | 7 / 116 | 7 / 116 |
+| | First run | After the first fixes | After the second fixes | IRDAI 2020 answer keys (1 Dec) |
+|---|---|---|---|---|
+| overall verdict right | 30 / 53 | 34 / 53 | 38 / 53 | **40 / 53** |
+| row verdicts right | 116 / 165 | 122 / 165 | 126 / 165 | **136 / 164** |
+| payable right (within ₹1) | 18 / 40 | 20 / 40 | 23 / 40 | **34 / 40** |
+| disputable amount right (within ₹1) | 24 / 45 | 28 / 45 | 30 / 45 | **42 / 45** |
+| false disputes | 9 / 116 | 7 / 116 | 7 / 116 | **0 / 118** |
 
-C0 and the graph agree on all 53. Of the 15 still wrong, 10 are by design (questions nobody answers in an evaluation, the IRDAI 2020 decision, a conditionally payable item, no policy on record) and 5 are engine gaps. Because the fixes were made after seeing these cases, the 53 are **no longer an unbiased score**. The 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in `Complete_Dataset/Golden_Evaluation`) have not been run, so they stay unbiased for Member 1's final run on the frozen system.
+C0 and the graph agree on all 53. The last column changed no engine code: Member 4 rebuilt the generated answer keys with IRDAI's 2020 proportionate rule, which the engine already applied. Of the 13 still wrong, 8 are by design (questions nobody answers in an evaluation, a conditionally payable item, no policy on record) and 5 are engine gaps; the two IRDAI 2020 decisions are now right. Because the fixes were made after seeing these cases, the 53 are **no longer an unbiased score**. The 17 new evaluation cases (`CC_EVAL_054`–`CC_EVAL_070` in `Complete_Dataset/Golden_Evaluation`) have not been run, so they stay unbiased for Member 1's final run on the frozen system.
 
 ## 17. Files and modules walkthrough
 

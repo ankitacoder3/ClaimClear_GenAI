@@ -35,15 +35,9 @@ ROLE = {"bill": "hospital bill", "settlement_letter": "settlement letter", "poli
         "earlier_settlement_1": "earlier settlement letter", "earlier_settlement_2": "second earlier settlement letter"}
 
 # Why a case differs from its answer key, in plain language (kept in step with dataset_guide.md, section 10.1).
-_PROPORTIONATE = ("ClaimClear follows IRDAI's 2020 circular for the proportionate deduction: medicines, consumables, "
-                  "implants, tests and ICU charges are never cut, and only a room above its limit triggers the cut. The "
-                  "answer key follows the case's older printed wording, which spares only medicines. This is a recorded "
-                  "team decision (`development/dev_eval/dev_cases/decisions.json`, `proportionate-2020`); it still counts as a miss.")
+# gen-dev-50b4e6, 6a82b1 and a0a2f1 differed until 1 December (IRDAI 2020 proportionate rule vs the answer key); the
+# answer keys were rebuilt with the 2020 rule, so they now agree and need no note.
 DIFFERS = {
-    "gen-dev-50b4e6": _PROPORTIONATE + " Here it changes the overall verdict: ClaimClear finds ₹2,794.66 that may be "
-                                       "disputable where the answer key says the letter matches the policy.",
-    "gen-dev-6a82b1": _PROPORTIONATE + " Both say \"may be disputable\"; only the amounts differ.",
-    "gen-dev-a0a2f1": _PROPORTIONATE + " Both say \"may be disputable\"; only the amounts differ.",
     "syn-dev-021": ("The receipt has no admission or discharge date, so the engine can't check the 60-day "
                     "post-hospitalisation window and asks for the admission date instead of guessing. The dev run has "
                     "nobody to answer, so the case ends as \"can't be checked yet\"; with an answer it is decided."),
@@ -54,7 +48,6 @@ DIFFERS = {
 
 # Why a case fails, in one plain line (the table at the top and the case's "In short"). Held-out ones come from --short.
 WHY_SHORT = {
-    "gen-dev-50b4e6": "We follow the newer IRDAI rule on proportionate cuts; the answer key follows the older policy text.",
     "syn-dev-021": "The receipt has no admission date, so ClaimClear asks for it instead of guessing; nobody answered.",
 }
 
@@ -234,7 +227,9 @@ case contains, what the policy says should be paid, how ClaimClear should handle
 * **Evaluation only.** These answers are never given to an agent.
 * **Not an unbiased score any more.** The first held-out run (30 November) was studied and Member 2's engine fixed for
   the gaps it showed, each for a reason that stands without these answers and checked on the development cases first.
-  The unbiased number needs fresh cases or Member 1's single final run on a frozen system."""
+  The unbiased number needs fresh cases or Member 1's single final run on a frozen system.
+* **Answer keys follow IRDAI's 2020 rule (1 December).** The generated cases with a proportionate deduction got new
+  letters and answers computed with the 2020 circular, the rule the engine already applies; verdicts did not change."""
 
 
 def md(cases: list[dict], split: str = "dev") -> str:

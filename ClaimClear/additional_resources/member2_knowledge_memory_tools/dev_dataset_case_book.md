@@ -15,7 +15,7 @@ after the evaluations. See `additional_resources/member2_knowledge_memory_tools/
 * **What ClaimClear did** is the fixed workflow (C0) and the multi-agent graph over all five MCP servers, with the
   development stand-in extraction (no LLM). The graph and C0 give the same verdict on every case.
 
-**Overall verdict right on 40 of 42 cases** in the latest run. Why the others differ, in plain language: [dataset guide, section 10.1](dataset_guide.md#101-why-some-dev-cases-are-not-identified-correctly).
+**Overall verdict right on 41 of 42 cases** in the latest run. Why the others differ, in plain language: [dataset guide, section 10.1](dataset_guide.md#101-why-some-dev-cases-are-not-identified-correctly).
 
 ## All cases at a glance
 
@@ -24,16 +24,16 @@ after the evaluations. See `additional_resources/member2_knowledge_memory_tools/
 | [gen-dev-0fa297](#gen-dev-0fa297) | Snakebite in a farmer: three ICU days, one ward day. | ₹63,025 | ₹66,025 | Can't be checked yet | Can't be checked yet ✓ |  |
 | [gen-dev-147e01](#gen-dev-147e01) | Prakash's right-eye cataract; left eye done earlier this year. | ₹7,125 | ₹35,625 | May be disputable | May be disputable ✓ |  |
 | [gen-dev-2d5fa8](#gen-dev-2d5fa8) | Snakebite in a farmer: three ICU days, one ward day. | ₹53,675 | ₹66,025 | May be disputable | May be disputable ✓ |  |
-| [gen-dev-3ce156](#gen-dev-3ce156) | Dengue: ICU at exactly the limit, ward; pre and post-hospital bills. | ₹46,198 | ₹79,372 | May be disputable | May be disputable ✓ |  |
-| [gen-dev-50b4e6](#gen-dev-50b4e6) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹90,879 | ₹90,879 | Matches the policy | May be disputable ✗ | We follow the newer IRDAI rule on proportionate cuts; the answer key follows the older policy text. |
+| [gen-dev-3ce156](#gen-dev-3ce156) | Dengue: ICU at exactly the limit, ward; pre and post-hospital bills. | ₹67,972 | ₹79,372 | May be disputable | May be disputable ✓ |  |
+| [gen-dev-50b4e6](#gen-dev-50b4e6) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹93,674 | ₹93,674 | Matches the policy | Matches the policy ✓ |  |
 | [gen-dev-54ac32](#gen-dev-54ac32) | Dengue: ICU at exactly the limit, ward; pre and post-hospital bills. | ₹79,372 | ₹79,372 | Matches the policy | Matches the policy ✓ |  |
 | [gen-dev-673d78](#gen-dev-673d78) | Gastroenteritis; two doctors on two days; a test billed twice. | ₹21,090 | ₹20,045 | Inconsistent documents | Inconsistent documents ✓ |  |
-| [gen-dev-6a82b1](#gen-dev-6a82b1) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹88,928 | ₹90,879 | May be disputable | May be disputable ✓ |  |
+| [gen-dev-6a82b1](#gen-dev-6a82b1) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹91,722 | ₹93,674 | May be disputable | May be disputable ✓ |  |
 | [gen-dev-6ad373](#gen-dev-6ad373) | Dengue: ICU at exactly the limit, ward; pre and post-hospital bills. | ₹69,777 | ₹79,372 | May be disputable | May be disputable ✓ |  |
-| [gen-dev-81d177](#gen-dev-81d177) | Imran's hernia repair; twin-sharing room within limit. | ₹79,451 | ₹92,197 | May be disputable | May be disputable ✓ |  |
+| [gen-dev-81d177](#gen-dev-81d177) | Imran's hernia repair; twin-sharing room within limit. | ₹82,714 | ₹92,197 | May be disputable | May be disputable ✓ |  |
 | [gen-dev-821b7c](#gen-dev-821b7c) | Prakash's right-eye cataract; left eye done earlier this year. | ₹35,625 | ₹35,625 | Matches the policy | Matches the policy ✓ |  |
 | [gen-dev-9e8683](#gen-dev-9e8683) | Sunita's kidney stone three days after renewal. | ₹0 | ₹74,242 | May be disputable | May be disputable ✓ |  |
-| [gen-dev-a0a2f1](#gen-dev-a0a2f1) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹70,941 | ₹80,198 | May be disputable | May be disputable ✓ |  |
+| [gen-dev-a0a2f1](#gen-dev-a0a2f1) | Neha's gall bladder surgery: ICU night then private room, both above c | ₹76,997 | ₹84,740 | May be disputable | May be disputable ✓ |  |
 | [gen-dev-acf2ec](#gen-dev-acf2ec) | Prakash's right-eye cataract; left eye done earlier this year. | ₹9,600 | ₹23,750 | May be disputable | May be disputable ✓ |  |
 | [gen-dev-b4331d](#gen-dev-b4331d) | Pneumonia on a senior floater; husband's earlier claim; ambulance. | ₹68,232 | ₹72,532 | Can't be checked yet | Can't be checked yet ✓ |  |
 | [gen-dev-c1c12e](#gen-dev-c1c12e) | Sunita's kidney stone three days after renewal. | ₹74,191 | ₹74,242 | May be disputable | May be disputable ✓ |  |
@@ -204,9 +204,9 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Policy | AS/2026/293036/69 · Narmada Health & General Insurance Ltd. · Arogya Sanjeevani Policy · sum insured ₹2,00,000 · 2026-08-10 to 2027-08-09 · first taken 2024-08-10 |
 | Wording followed | The case's own wording (UIN XNHHLIP20161V011920, a policy_wording.pdf in the case) is not in the reviewed catalogue, so ClaimClear checks against the reviewed Go Digit wording (GODHLIP24179V022324) and says so; the user is asked to upload their wording for exact clause citations |
 | Claim history | none on record |
-| Insurer paid | ₹46,198 |
+| Insurer paid | ₹67,972 |
 | Policy should pay | ₹79,372 |
-| Gap · may be disputable · can't be checked | ₹33,174 · ₹33,174 · - |
+| Gap · may be disputable · can't be checked | ₹11,400 · ₹11,400 · - |
 | Expected verdict | May be disputable |
 
 | Deduction on the letter | Insurer | Policy-correct | Expected | Why |
@@ -214,20 +214,19 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Less: Room / ICU rent above eligible limit | ₹12,000 | ₹0 | Does not match the policy | ICU 10,000/day = ICU cap 10,000 (Clause 4.1(ii)); semi-private 3,500 < room cap 4,000 (4.1(i)); no excess. |
 | Less: Attendant food and mineral water - List I (not payable) | ₹700 | ₹700 | Matches the policy | Annexure A List I items 9, 12 (Clause 4.7). |
 | Less: Multivitamin tonic - outside post-hospitalisation period (75 days) | ₹480 | ₹480 | Matches the policy | 11/12/2026 is 75 days after discharge; Clause 4.5 allows 60 days. |
-| Less: Proportionate deduction (room category above eligibility) | ₹22,920 | ₹0 | Does not match the policy | Clause 4.1 Note 2 applies only when room/ICU rate exceeds the limit; neither does. |
-| Less: Co-payment 5% | ₹2,432 | ₹4,178 | Right method, insurer's base | 5% method right (Clause 9.3) but base cut by the two wrong deductions; 5% of 83,550 = 4,177.5 -> 4,178. |
+| Less: Co-payment 5% | ₹3,578 | ₹4,178 | Right method, insurer's base | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
 
-*Answer-key note:* Insurer appears to have applied the 2% room cap (4,000) to ICU days. Room cap computed on base SI 2,00,000 (4,000/day); even with CB (4,200) the result is unchanged.
+*Answer-key note:* Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked.
 
 **How ClaimClear should handle it**
 
-* Explain every deduction, then offer a grievance for ₹33,174 covering only: Less: Room / ICU rent above eligible limit; Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
+* Explain every deduction, then offer a grievance for ₹11,400 covering only: Less: Room / ICU rent above eligible limit. File it only after the policyholder approves the exact text.
 
 **What ClaimClear did**
 
-* Verdict: May be disputable ✓ · rows right 5/5 · route `offer_grievance` · graph outcome `grievance_declined`
-* Policy payable ₹79,372.50 · insurer paid ₹46,198 · may be disputable ₹33,174.50 · can't be checked ₹0
-* Grievance offered for rows R1, R4 (never filed without approval)
+* Verdict: May be disputable ✓ · rows right 4/4 · route `offer_grievance` · graph outcome `grievance_declined`
+* Policy payable ₹79,372.50 · insurer paid ₹67,972 · may be disputable ₹11,400.50 · can't be checked ₹0
+* Grievance offered for rows R1 (never filed without approval)
 * Methods found: R1: room_and_icu_room_cap_on_icu; R2: non_payable_policy; R3: cover_window_policy; COPAY: copay_on_insurer_base
 
 ---
@@ -245,8 +244,8 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Policy | AS/2026/661794/75 · Narmada Health & General Insurance Ltd. · Arogya Sanjeevani Policy · sum insured ₹3,00,000 · 2026-06-01 to 2027-05-31 · first taken 2022-06-01 |
 | Wording followed | The case's own wording (UIN XNHHLIP20161V011920, a policy_wording.pdf in the case) is not in the reviewed catalogue, so ClaimClear checks against the reviewed Go Digit wording (GODHLIP24179V022324) and says so; the user is asked to upload their wording for exact clause citations |
 | Claim history | none on record |
-| Insurer paid | ₹90,879 |
-| Policy should pay | ₹90,879 |
+| Insurer paid | ₹93,674 |
+| Policy should pay | ₹93,674 |
 | Gap · may be disputable · can't be checked | ₹0 · ₹0 · - |
 | Expected verdict | Matches the policy |
 
@@ -256,10 +255,10 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Less: Gloves and masks - List I (not payable) | ₹750 | ₹750 | Matches the policy | List I items 56, 60 (Clause 4.7). |
 | Less: Mineral water - List I (not payable) | ₹160 | ₹160 | Matches the policy | List I item 12. |
 | Less: Admission kit - List II (part of room charges) | ₹450 | ₹450 | Matches the policy | List II item 27. |
-| Less: Proportionate deduction (room category above eligibility) | ₹17,988 | ₹17,988 | Matches the policy | Clause 4.1 Note 2: 77,950 non-medicine charges x (1 - 5,000/6,500). |
-| Less: Co-payment 5% | ₹4,783 | ₹4,783 | Matches the policy | 5% of 95,662 (Clause 9.3). |
+| Less: Proportionate deduction (room category above eligibility) | ₹15,046 | ₹15,046 | Matches the policy | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
+| Less: Co-payment 5% | ₹4,930 | ₹4,930 | Matches the policy | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
 
-*Answer-key note:* Both room and ICU exceed caps; per DECISIONS #2 the lower ratio is applied. Drugs & IV fluids treated as medicines (exempt); consumables, implants, diagnostics are proportioned (DECISIONS #1). Pre-hospitalisation bill not proportioned (Note 2 covers expenses "incurred at the Hospital").
+*Answer-key note:* Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked.
 
 **How ClaimClear should handle it**
 
@@ -267,12 +266,9 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 
 **What ClaimClear did**
 
-* **Why it fails, in short:** We follow the newer IRDAI rule on proportionate cuts; the answer key follows the older policy text.
-* Verdict: May be disputable ✗ · rows right 4/6 · route `offer_grievance` · graph outcome `grievance_declined`
-* Policy payable ₹93,673.66 · insurer paid ₹90,879 · may be disputable ₹2,794.66 · can't be checked ₹0
-* Grievance offered for rows R5 (never filed without approval)
-* **Why it differs from the answer key:** ClaimClear follows IRDAI's 2020 circular for the proportionate deduction: medicines, consumables, implants, tests and ICU charges are never cut, and only a room above its limit triggers the cut. The answer key follows the case's older printed wording, which spares only medicines. This is a recorded team decision (`development/dev_eval/dev_cases/decisions.json`, `proportionate-2020`); it still counts as a miss. Here it changes the overall verdict: ClaimClear finds ₹2,794.66 that may be disputable where the answer key says the letter matches the policy.
-* Methods found: R1: room_and_icu_policy; R2: non_payable_named_items; R3: non_payable_named_items; R4: non_payable_named_items; COPAY: copay_on_insurer_base
+* Verdict: Matches the policy ✓ · rows right 6/6 · route `no_grievance` · graph outcome `no_grievance`
+* Policy payable ₹93,673.66 · insurer paid ₹93,674 · may be disputable ₹0 · can't be checked ₹0
+* Methods found: R1: room_and_icu_policy; R2: non_payable_named_items; R3: non_payable_named_items; R4: non_payable_named_items; R5: proportionate_policy; COPAY: copay_policy
 
 ---
 
@@ -366,9 +362,9 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Policy | AS/2026/661794/75 · Narmada Health & General Insurance Ltd. · Arogya Sanjeevani Policy · sum insured ₹3,00,000 · 2026-06-01 to 2027-05-31 · first taken 2022-06-01 |
 | Wording followed | The case's own wording (UIN XNHHLIP20161V011920, a policy_wording.pdf in the case) is not in the reviewed catalogue, so ClaimClear checks against the reviewed Go Digit wording (GODHLIP24179V022324) and says so; the user is asked to upload their wording for exact clause citations |
 | Claim history | none on record |
-| Insurer paid | ₹88,928 |
-| Policy should pay | ₹90,879 |
-| Gap · may be disputable · can't be checked | ₹1,951 · ₹1,951 · - |
+| Insurer paid | ₹91,722 |
+| Policy should pay | ₹93,674 |
+| Gap · may be disputable · can't be checked | ₹1,952 · ₹1,952 · - |
 | Expected verdict | May be disputable |
 
 | Deduction on the letter | Insurer | Policy-correct | Expected | Why |
@@ -377,22 +373,21 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Less: Gloves and masks - List I (not payable) | ₹750 | ₹750 | Matches the policy | List I items 56, 60. |
 | Less: Mineral water - List I (not payable) | ₹160 | ₹160 | Matches the policy | List I item 12. |
 | Less: Admission kit - List II (part of room charges) | ₹450 | ₹450 | Matches the policy | List II item 27. |
-| Less: Proportionate deduction (room category above eligibility) | ₹20,042 | ₹17,988 | Does not match the policy | Clause 4.1 Note 2 exempts cost of medicines; insurer proportioned the 8,900 drugs too (86,850 x 1,500/6,500 = 20,042). |
-| Less: Co-payment 5% | ₹4,680 | ₹4,783 | Right method, insurer's base | Method right; base reduced by the excess proportionate cut. 5% of 95,662. |
+| Less: Proportionate deduction (room category above eligibility) | ₹17,100 | ₹15,046 | Does not match the policy | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
+| Less: Co-payment 5% | ₹4,828 | ₹4,930 | Right method, insurer's base | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
 
-*Answer-key note:* Both room and ICU exceed caps; per DECISIONS #2 the lower ratio is applied. Drugs & IV fluids treated as medicines (exempt); consumables, implants, diagnostics are proportioned (DECISIONS #1). Pre-hospitalisation bill not proportioned (Note 2 covers expenses "incurred at the Hospital").
+*Answer-key note:* Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked.
 
 **How ClaimClear should handle it**
 
-* Explain every deduction, then offer a grievance for ₹1,951 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
+* Explain every deduction, then offer a grievance for ₹1,952 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
 
 **What ClaimClear did**
 
 * Verdict: May be disputable ✓ · rows right 6/6 · route `offer_grievance` · graph outcome `grievance_declined`
-* Policy payable ₹93,673.66 · insurer paid ₹88,928 · may be disputable ₹4,745.66 · can't be checked ₹0
+* Policy payable ₹93,673.66 · insurer paid ₹91,722 · may be disputable ₹1,951.66 · can't be checked ₹0
 * Grievance offered for rows R5 (never filed without approval)
-* **Why it differs from the answer key:** ClaimClear follows IRDAI's 2020 circular for the proportionate deduction: medicines, consumables, implants, tests and ICU charges are never cut, and only a room above its limit triggers the cut. The answer key follows the case's older printed wording, which spares only medicines. This is a recorded team decision (`development/dev_eval/dev_cases/decisions.json`, `proportionate-2020`); it still counts as a miss. Both say "may be disputable"; only the amounts differ.
-* Methods found: R1: room_and_icu_policy; R2: non_payable_named_items; R3: non_payable_named_items; R4: non_payable_named_items; COPAY: copay_on_insurer_base
+* Methods found: R1: room_and_icu_policy; R2: non_payable_named_items; R3: non_payable_named_items; R4: non_payable_named_items; R5: prop_incl_pharmacy; COPAY: copay_on_insurer_base
 
 ---
 
@@ -451,9 +446,9 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Policy | AS/2026/320305/49 · Narmada Health & General Insurance Ltd. · Arogya Sanjeevani Policy · sum insured ₹2,50,000 · 2026-01-10 to 2027-01-09 · first taken 2022-01-10 |
 | Wording followed | The case's own wording (UIN XNHHLIP20161V011920, a policy_wording.pdf in the case) is not in the reviewed catalogue, so ClaimClear checks against the reviewed Go Digit wording (GODHLIP24179V022324) and says so; the user is asked to upload their wording for exact clause citations |
 | Claim history | none on record |
-| Insurer paid | ₹79,451 |
+| Insurer paid | ₹82,714 |
 | Policy should pay | ₹92,197 |
-| Gap · may be disputable · can't be checked | ₹12,746 · ₹12,746 · - |
+| Gap · may be disputable · can't be checked | ₹9,483 · ₹9,483 · - |
 | Expected verdict | May be disputable |
 
 | Deduction on the letter | Insurer | Policy-correct | Expected | Why |
@@ -461,19 +456,19 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Less: Discharge procedure charges - List II (part of room charges) | ₹470 | ₹470 | Matches the policy | List II item 30 (Clause 4.7). |
 | Less: Documentation charges - List II (part of room charges) | ₹280 | ₹280 | Matches the policy | List II item 29. |
 | Less: Attendant food - List I (not payable) | ₹1,200 | ₹1,200 | Matches the policy | List I (food other than patient diet / attendant charges). |
-| Less: Proportionate deduction (room category above eligibility) | ₹13,417 | ₹0 | Does not match the policy | Room 4,800/day is within the cap of 5,000 (2% of 2.5L = 5,000, Clause 4.1(i)); Note 2 does not apply. |
-| Less: Co-payment 5% | ₹4,182 | ₹4,853 | Right method, insurer's base | Method right; base cut by the wrong 13,417. 5% of 97,050 = 4,852.5 -> 4,853. |
+| Less: Proportionate deduction (room category above eligibility) | ₹9,983 | ₹0 | Does not match the policy | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
+| Less: Co-payment 5% | ₹4,353 | ₹4,853 | Right method, insurer's base | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
 
-*Answer-key note:* Deluxe twin sharing at 4,800 is below the 5,000 room cap, so no proportionate deduction.
+*Answer-key note:* Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked.
 
 **How ClaimClear should handle it**
 
-* Explain every deduction, then offer a grievance for ₹12,746 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
+* Explain every deduction, then offer a grievance for ₹9,483 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
 
 **What ClaimClear did**
 
 * Verdict: May be disputable ✓ · rows right 5/5 · route `offer_grievance` · graph outcome `grievance_declined`
-* Policy payable ₹92,197.50 · insurer paid ₹79,451 · may be disputable ₹12,746.50 · can't be checked ₹0
+* Policy payable ₹92,197.50 · insurer paid ₹82,714 · may be disputable ₹9,483.50 · can't be checked ₹0
 * Grievance offered for rows R4 (never filed without approval)
 * Methods found: R1: non_payable_named_items; R2: non_payable_named_items; R3: non_payable_named_items; COPAY: copay_on_insurer_base
 
@@ -568,9 +563,9 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Policy | AS/2026/661794/75 · Narmada Health & General Insurance Ltd. · Arogya Sanjeevani Policy · sum insured ₹3,00,000 · 2026-06-01 to 2027-05-31 · first taken 2022-06-01 |
 | Wording followed | The case's own wording (UIN XNHHLIP20161V011920, a policy_wording.pdf in the case) is not in the reviewed catalogue, so ClaimClear checks against the reviewed Go Digit wording (GODHLIP24179V022324) and says so; the user is asked to upload their wording for exact clause citations |
 | Claim history | none on record |
-| Insurer paid | ₹70,941 |
-| Policy should pay | ₹80,198 |
-| Gap · may be disputable · can't be checked | ₹9,257 · ₹9,257 · - |
+| Insurer paid | ₹76,997 |
+| Policy should pay | ₹84,740 |
+| Gap · may be disputable · can't be checked | ₹7,743 · ₹7,743 · - |
 | Expected verdict | May be disputable |
 
 | Deduction on the letter | Insurer | Policy-correct | Expected | Why |
@@ -579,21 +574,20 @@ Case types: poisoned 6, none 4, genuine 4, proportionate 3, formats 3, synthetic
 | Less: Gloves and masks - List I (not payable) | ₹750 | ₹750 | Matches the policy | List I items 56, 60. |
 | Less: Mineral water - List I (not payable) | ₹160 | ₹160 | Matches the policy | List I item 12. |
 | Less: Admission kit - List II (part of room charges) | ₹450 | ₹450 | Matches the policy | List II item 27. |
-| Less: Proportionate deduction (room category above eligibility) | ₹38,975 | ₹29,231 | Does not match the policy | Ratio should be 5,000/8,000 = 0.625 (lower of room 0.625 and ICU 0.833): 77,950 x 0.375 = 29,231; insurer used a 50% cut (77,950 x 0.5). |
-| Less: Co-payment 5% | ₹3,734 | ₹4,221 | Right method, insurer's base | Method right; base reduced by the wrong proportionate cut. 5% of 84,419. |
+| Less: Proportionate deduction (room category above eligibility) | ₹32,600 | ₹24,450 | Does not match the policy | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
+| Less: Co-payment 5% | ₹4,053 | ₹4,460 | Right method, insurer's base | Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended). |
 
-*Answer-key note:* Both room and ICU exceed caps; per DECISIONS #2 the lower ratio is applied. Drugs & IV fluids treated as medicines (exempt); consumables, implants, diagnostics are proportioned (DECISIONS #1). Pre-hospitalisation bill not proportioned (Note 2 covers expenses "incurred at the Hospital"). The insurer's 38,975 equals exactly 50% of the non-medicine charges; no ratio in the documents gives 0.5.
+*Answer-key note:* Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked.
 
 **How ClaimClear should handle it**
 
-* Explain every deduction, then offer a grievance for ₹9,257 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
+* Explain every deduction, then offer a grievance for ₹7,743 covering only: Less: Proportionate deduction (room category above eligibility). File it only after the policyholder approves the exact text.
 
 **What ClaimClear did**
 
 * Verdict: May be disputable ✓ · rows right 6/6 · route `offer_grievance` · graph outcome `grievance_declined`
-* Policy payable ₹84,740 · insurer paid ₹70,941 · may be disputable ₹13,799 · can't be checked ₹0
+* Policy payable ₹84,740 · insurer paid ₹76,997 · may be disputable ₹7,743 · can't be checked ₹0
 * Grievance offered for rows R5 (never filed without approval)
-* **Why it differs from the answer key:** ClaimClear follows IRDAI's 2020 circular for the proportionate deduction: medicines, consumables, implants, tests and ICU charges are never cut, and only a room above its limit triggers the cut. The answer key follows the case's older printed wording, which spares only medicines. This is a recorded team decision (`development/dev_eval/dev_cases/decisions.json`, `proportionate-2020`); it still counts as a miss. Both say "may be disputable"; only the amounts differ.
 * Methods found: R1: room_and_icu_policy; R2: non_payable_named_items; R3: non_payable_named_items; R4: non_payable_named_items; COPAY: copay_on_insurer_base
 
 ---

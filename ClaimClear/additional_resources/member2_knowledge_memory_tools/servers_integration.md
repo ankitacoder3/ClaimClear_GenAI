@@ -626,8 +626,8 @@ cd agents/toolkit
 Expected: **50 passed**.
 
 **5. Every dev case through the servers:** `.venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py`
-(add `--http` to use the servers from step 2). Expected: 42 cases, 40/42 overall verdicts, 89/94 rows, 28/31
-payable, 37/40 disputable.
+(add `--http` to use the servers from step 2). Expected: 42 cases, 41/42 overall verdicts, 90/93 rows, 31/31
+payable, 40/40 disputable (with the 1 December answer keys; 40/42, 89/94, 28/31, 37/40 before them).
 
 **6. Look at a server by hand (optional):** with the servers running (step 2), the MCP Inspector
 (`npx @modelcontextprotocol/inspector`, needs Node.js) connects to `http://127.0.0.1:8103/mcp` with transport

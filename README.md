@@ -1,75 +1,52 @@
-# ClaimClear_GenAI
 <a id="top"></a>
 
-### ClaimClear: By-Team5
-#### Empowering Policyholders
-### <i>A post-settlement assistant for health-insurance policyholders </i>
+<div align="center">
 
-<br> 
+<img width="155" height="145" alt="ClaimClear logo" src="https://github.com/user-attachments/assets/d41090c8-6e3d-4ba6-9d6f-91cad10438ef" />
 
-<img width="155" height="145" alt="image" src="https://github.com/user-attachments/assets/d41090c8-6e3d-4ba6-9d6f-91cad10438ef" />
+# ClaimClear
 
-<br>
+**A post-settlement assistant for health-insurance policyholders**
 
-## To start the ClaimClear application with one command, please click here:
-<li> <a href="#a3"> LAUNCH CLAIMCLEAR APPLICATION </a></li>
+*Empowering policyholders* · Team 5
 
+[Live demo](https://mithuntnt-iitb-genai-team5.hf.space) · [Run it with one command](#a3) · [Architecture and screenshots](#a5)
 
-<br>
+</div>
 
-<details open>
+---
 
-  <summary style="color: red;">Table of Contents</summary>
-<li> <a href="#a1">Introduction</a></li>
-<li> <a href="#a2"> Prerequisites and Techstack</a></li>
-<li> <a href="#a3"> RUN THE APPLICATION </a></li>
-<li> <a href="#a4"> Steps for recreating </a></li>
-<li>  <a href="#a5">Screenshots</a></li>
-<li>  <a href="#a4">Usage</a></li>
-<li>  <a href="#a6">Design documents</a></li>
-<a href="#end"><u><i>Skip to END...</i></u></a>
-</details>
-</br>
-<br>
+> **Note:** this README is still detailed. It will be made more concise, and the repository structure and any new
+> files will be updated, once the project is complete; every point, sentence and resource will be checked again then.
 
-## Note: The README is currently quite verbose. We will make it more concise and update the details upon project completion. Moreover, outdated details like new files and repo structure can be added only, post completion.
+## Contents
 
-<br>
+1. [Introduction](#a1)
+2. [Prerequisites and tech stack](#a2)
+3. [Run ClaimClear](#a3) · [Steps for recreating ClaimClear](#a4)
+4. [Architecture and screenshots](#a5)
+5. [Usage](#a7)
+6. [Design documents](#a6)
+
+---
 
 <a id="a1"></a>
 
-## Introduction :-
+## 1. Introduction
 
-<br>
+**Domain:** Health insurance · **Who uses it:** Policyholders
 
-### About ClaimClear:
-
-##### Domain-> Health Insurance
-##### Who uses it-> Policyholder
-
-
-<br>
-
-##### * ClaimClear is a post-settlement assistant.
-##### * It is mainly designed for health-insurance policyholders who may or maynot understand insurance domain terms.
-##### * In critical situations of health policyholders or their relatives may not be able to cross verify the settlement or what other documents or bills are needed from their end.
-##### * Moreover, policyholders usually maynot have the time and patience to go through a long document or pdf, of say 40 pages, while trying to figure out due to which points or situations are these deductions applicable or not.
-
-<br>
-
-## Note: The README is currently quite verbose. We will make it more concise and update the details upon project completion. Moreover, outdated details like new files and repo structure can be added only, post completion. ALL POINTS, SENTENCES, RESOURCES, SHOULD BE VERIFIED AGAIN AND CONCISED, POST COMPLETION.
-
-<br>
+- ClaimClear is a **post-settlement assistant**.
+- It is designed for health-insurance policyholders who may not know the insurance terms.
+- In a medical crisis, policyholders or their relatives may not be able to cross-check the settlement, or know which
+  other documents or bills they need to provide.
+- Policyholders rarely have the time or patience to read a 40-page policy to find out which deductions apply and why.
 
 You upload the hospital bill, the insurer's settlement letter and the policy. ClaimClear checks every deduction against the policy wording, explains the result in plain language with the clause behind each line, and only when something may be disputable, and only after you approve the exact text, drafts and files a grievance.
 
 > **The rule behind every line:** the model proposes, code decides. No LLM computes or checks a rupee figure; document text is data, never instructions; every tool is reached through a `case_id`; a person approves anything that changes the outside world.
 
-<br>
-
-### Repo Structure:
-
-<br>
+### Repository structure
 
 ```
 ClaimClear_GenAI/
@@ -98,14 +75,13 @@ ClaimClear_GenAI/
     └── additional_resources/       all documentation: setup/, member1_evaluation_golden_dataset/, member2_knowledge_memory_tools/, member3_orchestration/, member4_ui_security_deployment/, shared/
 ```
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
 <a id="a2"></a>
 
-## Prerequisites and Techstack :-
+## 2. Prerequisites and tech stack
 
 ### Prerequisites
 
@@ -114,7 +90,7 @@ ClaimClear_GenAI/
 * **A model (optional)**: a local LLM (Ollama, LM Studio or a llama.cpp server) or an **OpenRouter** API key. With no model, answers come from your records, the audit and the policy, but not free-form questions.
 * **Docker (optional)**: only for the production backends (PostgreSQL + pgvector + MinIO); the default needs none.
 
-### Techstack
+### Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -133,25 +109,27 @@ ClaimClear_GenAI/
 | Tracing | LangSmith: traces of every chat and review, and each eval run as an experiment; `eval_history.csv` in git |
 | Deployment | Docker (non-root image, `docker compose up --build`); GitHub Actions CI on every push (tests, Docker build, eval gate) plus a judge eval at most every 2 hours; live on a [Hugging Face Space](https://mithuntnt-iitb-genai-team5.hf.space) with [Grafana](https://mithuntnt-iitb-genai-team5.hf.space/grafana/) and [Prometheus](https://mithuntnt-iitb-genai-team5.hf.space/prometheus/) (one alert: error rate) |
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
 <a id="a3"></a>
 
-## RUN THE CLAIM CLEAR APPLICATION:-
+## 3. Run ClaimClear
 
-## To LAUNCH OR RUN the ClaimClear application with one command, please follow this:
+| Where | How |
+|---|---|
+| **Online, nothing to install** | Open the [live demo](https://mithuntnt-iitb-genai-team5.hf.space) |
+| **Your computer, one command** | From the `ClaimClear` folder: `start.bat` (Windows), `sh start.sh` (macOS / Linux) or `python3 start.py` |
+| **Docker** | `docker compose up --build`, then open http://localhost |
 
-<p> NOTE-> TO BE ADDED POST DEPLOYMENT </p>
+The steps below explain each option, the model setting and the tests.
 
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 <a id="a4"></a>
-### Steps for repcreating ClaimClear :-
+### Steps for recreating ClaimClear
 
 1. **Clone the repository and open the application folder**
 
@@ -231,46 +209,147 @@ Bundles and extra tags are in `ClaimClear/ui_chainlit/eval_bundles.json`. `--tra
 
 Full instructions, options and troubleshooting: [ClaimClear/info.md](ClaimClear/info.md) and [ClaimClear/additional_resources/setup/setup_guide.md](ClaimClear/additional_resources/setup/setup_guide.md).
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
 <a id="a5"></a>
 
-## Architecture & Screenshots :-
+## 4. Architecture and screenshots
 
-### Multi-Agent Architecture
+### System architecture
+
+**The one rule behind it:** the model proposes, code decides. Language models read documents, plan and write; every
+rupee figure comes from the settlement engine's tested code, and the critic rejects any figure no tool produced.
+
+```mermaid
+flowchart TB
+    user(["Policyholder"])
+
+    subgraph UI["Chat UI (Member 4)"]
+        chat["Chainlit chat, UI2, default<br/>uploads, sample cases, verdict table,<br/>questions, approve or decline"]
+        ui1["UI1 single-page app<br/>start.py --ui1"]
+    end
+
+    subgraph SEC["Security (Member 4)"]
+        guards["Input guards<br/>rules, then safeguard model"]
+        consist["Consistency check<br/>documents must agree"]
+        scrub["Scrub flagged text<br/>from the PDF"]
+    end
+
+    subgraph ORCH["Orchestration (Member 3): LangGraph"]
+        rgraph["Review graph<br/>supervisor, 6 specialists, critic loop,<br/>ask_user and approval gate pauses"]
+        qa["Chat answerer<br/>stream guard withdraws unsupported amounts"]
+        ckpt[("Checkpoints<br/>memory, SQLite or PostgreSQL")]
+    end
+
+    subgraph M2["Knowledge, memory and tools (Member 2)"]
+        toolkit["Toolkit claimclear_tools<br/>per-agent allow-list, MCP sessions,<br/>error codes to routes, figure check"]
+        subgraph MCP["Five MCP servers"]
+            eng["settlement-engine :8101"]
+            cr["case-records :8102"]
+            kb["policy-kb :8103"]
+            portal["insurer-portal :8104"]
+            dr["document-reader :8105"]
+        end
+        mem["Memory library<br/>consent, long-term, episodic"]
+        contracts["Contracts<br/>state, hand-offs, schemas, errors"]
+    end
+
+    subgraph STORE["Stores"]
+        files[("Case store<br/>var/ or MinIO + PostgreSQL")]
+        idx[("Clause index<br/>index.json or pgvector")]
+        rules[("Wordings, rule files,<br/>rule maps, catalogue")]
+        memdb[("Memory DB<br/>SQLite or PostgreSQL")]
+        dry[("Dry-run filings")]
+    end
+
+    subgraph LLM["Models"]
+        orouter["OpenRouter<br/>gpt-4.1-mini default, bge-m3,<br/>gpt-oss-safeguard-20b, judge"]
+        local["Local LLM<br/>Ollama, LM Studio, llama.cpp"]
+    end
+
+    user --> chat
+    chat --> guards --> consist --> rgraph
+    guards -. flagged .-> scrub
+    chat --> qa
+    rgraph --> ckpt
+    rgraph --> toolkit
+    qa --> toolkit
+    rgraph --> mem
+    toolkit --> eng & cr & kb & portal
+    cr --> dr
+    eng --> rules
+    cr --> files
+    kb --> idx
+    kb --> rules
+    portal --> dry
+    mem --> memdb
+    contracts -.- toolkit
+    rgraph -. "reads, plans, writes" .-> orouter
+    rgraph -.-> local
+    kb -. "embeddings, optional" .-> orouter
+
+    classDef m2 fill:#ede9fe,stroke:#5b21b6,color:#1b2430
+    classDef m3 fill:#ecfdf5,stroke:#0f766e,color:#1b2430
+    classDef m4 fill:#eff6ff,stroke:#1d4ed8,color:#1b2430
+    classDef store fill:#fff7ed,stroke:#c2410c,color:#1b2430
+    class toolkit,eng,cr,kb,portal,dr,mem,contracts m2
+    class rgraph,qa,ckpt m3
+    class chat,ui1,guards,consist,scrub m4
+    class files,idx,rules,memdb,dry store
+```
+
+**Reading it:** the user only talks to the chat. The chat runs the security checks, then hands the case to the review
+graph. The graph's agents reach knowledge, documents, calculations and the filing tool only through Member 2's toolkit,
+and only the tools each agent is allowed. Models are used for reading documents, planning and writing, never for
+figures.
+
+| Layer | Owner | What it does |
+|---|---|---|
+| Chat UI | Member 4 | Chainlit chat (UI2, default): uploads, sample cases, verdict table, questions, approve or decline |
+| Security | Member 4 | Input guards (rules, then a safeguard model), documents must agree, flagged text scrubbed |
+| Orchestration | Member 3 | LangGraph review graph: supervisor, six specialists, critic loop, `ask_user` and approval pauses; chat answerer with a stream guard |
+| Knowledge, memory and tools | Member 2 | Toolkit (per-agent allow-list), five MCP servers (settlement-engine :8101, case-records :8102, policy-kb :8103, insurer-portal :8104, document-reader :8105), memory with consent, shared contracts |
+| Stores | Member 2 | Case store (`var/` or MinIO + PostgreSQL), clause index (file or pgvector), wordings and rule files, memory DB, dry-run filings |
+| Models | all | OpenRouter (`gpt-4.1-mini` by default, `bge-m3` embeddings, safeguard model, judge) or a local LLM; never used for figures |
+
+### Multi-agent architecture
 ![ClaimClear architecture: agents and orchestration](ClaimClear/additional_resources/shared/diagrams/architecture_agents_orchestration.png)
 
-### Chainlit Chat UI (UI2) & Agent Review
+### Chat UI (UI2, Chainlit): one review, start to finish
 
-| Chainlit UI: Audit & row verdicts | Chainlit UI: Security check & policy terms |
-|---|---|
-| ![Chainlit audit result](ClaimClear/additional_resources/member1_evaluation_golden_dataset/handover_minimal_doc/img/tm4_review_result.jpg) | ![Chainlit security notice](ClaimClear/additional_resources/member1_evaluation_golden_dataset/handover_minimal_doc/img/tm4_security_notice.jpg) |
+Screenshots 1–5: the live demo on 1 December 2026, sample case SET-01 (a gall-bladder surgery with a disputable
+proportionate deduction). The security check is a red-team case from Member 4's tests.
 
-### Earlier UI (UI1) Walkthrough
+| 1. Start: upload documents or run a sample | 2. Agents at work: every step of the review graph |
+|:---:|:---:|
+| <img src="ClaimClear/additional_resources/shared/screenshots/ui2_1_welcome.jpg" width="400" alt="Welcome screen with sample cases"> | <img src="ClaimClear/additional_resources/shared/screenshots/ui2_2_agents_at_work.jpg" width="400" alt="Agents at work: supervisor, document reader, policy analyst, settlement auditor, critic, explainer, grievance agent"> |
+| **3. What I found: insurer vs policy, row by row** | **4. Row by row: the calculation and the clause** |
+| <img src="ClaimClear/additional_resources/shared/screenshots/ui2_3_what_i_found.jpg" width="400" alt="Verdict table: insurer paid, policy allows, may be disputable"> | <img src="ClaimClear/additional_resources/shared/screenshots/ui2_4_row_by_row.jpg" width="400" alt="Each deduction with its amounts, verdict and policy clause"> |
+| **5. Grievance draft: nothing is sent without approval** | **Security check: an instruction hidden in a document** |
+| <img src="ClaimClear/additional_resources/shared/screenshots/ui2_5_grievance_approval.jpg" width="400" alt="Grievance draft with Approve and file, Don't file, Decide later"> | <img src="ClaimClear/additional_resources/shared/screenshots/ui2_6_security_check.jpg" width="400" alt="Security issue found: text instructing software removed"> |
+
+<details>
+<summary><b>Earlier UI (UI1) walkthrough</b> (opens with <code>python start.py --ui1</code>)</summary>
 
 | Start | Audit and result |
-|---|---|
-| ![Start](ClaimClear/additional_resources/member3_orchestration/screenshots/1_start.png) | ![The agents' audit](ClaimClear/additional_resources/member3_orchestration/screenshots/2_audit.png) |
+|:---:|:---:|
+| <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/1_start.png" width="400" alt="UI1 start"> | <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/2_audit.png" width="400" alt="UI1 audit"> |
+| **Streamed, grounded chat** | **An unsupported amount is withdrawn** |
+| <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/3_chat.png" width="400" alt="UI1 chat"> | <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/4_retracted.png" width="400" alt="UI1 withdrawn answer"> |
+| **Uploading documents** | **Choosing the model** |
+| <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/5_upload.png" width="400" alt="UI1 upload"> | <img src="ClaimClear/additional_resources/member3_orchestration/screenshots/8_settings_ok.png" width="400" alt="UI1 model settings"> |
 
-| Streamed, grounded chat | An unsupported amount is withdrawn |
-|---|---|
-| ![Chat](ClaimClear/additional_resources/member3_orchestration/screenshots/3_chat.png) | ![Withdrawn answer](ClaimClear/additional_resources/member3_orchestration/screenshots/4_retracted.png) |
+</details>
 
-| Uploading documents | Choosing the model |
-|---|---|
-| ![Upload](ClaimClear/additional_resources/member3_orchestration/screenshots/5_upload.png) | ![Model settings](ClaimClear/additional_resources/member3_orchestration/screenshots/8_settings_ok.png) |
-
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
-<a id="a4"></a>
+<a id="a7"></a>
 
-## Usage :-
+## 5. Usage
 
 1. **Start ClaimClear** (`start.bat`, `sh start.sh`, or `python3 start.py`). The browser opens on the chat page (port `8001` on non-root Linux).
 2. **Add your documents**: attach your hospital bill, insurer's settlement letter, and policy schedule with the paperclip button (or click a sample case). Uploading a policy wording PDF is optional — if none is provided, ClaimClear defaults to **Go Digit General Insurance Limited — Arogya Sanjeevani Policy (`GODHLIP24179V022324`)**.
@@ -282,24 +361,22 @@ Full instructions, options and troubleshooting: [ClaimClear/info.md](ClaimClear/
 5. **Ask anything** about your records, the settlement or the policy ("Why was R3 deducted?", "Is cataract surgery covered?"). Answers stream in, and every rupee amount is checked as it streams.
 6. **Close the page** when you are done: the web UI and the servers stop, and your uploaded documents and chats are deleted (use `--keep-data` to keep them; the sample cases are synthetic).
 
-Results on the 42 development cases: 40/42 overall verdicts right, 89/94 row verdicts, 28/31 payable and 37/40 disputable amounts; the multi-agent graph agrees with the fixed workflow on every case. Every document is listed in [ClaimClear/additional_resources/info.md](ClaimClear/additional_resources/info.md).
+Results on the 42 development cases (1 December, scored by code): 41/42 overall verdicts right, 90/93 row verdicts, 31/31 payable and 40/40 disputable amounts, and no correct deduction called wrong (the first run, on 13 November, got 20/42); the multi-agent graph agrees with the fixed workflow on every case. Every document is listed in [ClaimClear/additional_resources/info.md](ClaimClear/additional_resources/info.md).
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
 <a id="a6"></a>
 
-## Design documents :-
+## 6. Design documents
 
 | Document | What it covers |
 |---|---|
 | [Threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md) | Security deliverable: assets, attackers, lethal trifecta, threats with defences and tests, security eval (E2) |
 | [Chat UI options](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md) | Why the chat UI is built on Chainlit, and the options compared |
 
-<br>
-<a href="#top">Back to top</a>
+<p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 

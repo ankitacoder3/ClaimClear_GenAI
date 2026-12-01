@@ -42,7 +42,7 @@
      "warnings": []
     },
     "explain": {
-     "rules_cited": 4,
+     "rules_cited": 3,
      "rules_without_clause": 0,
      "critic_unsupported_figures": []
     }
@@ -84,8 +84,8 @@
       "verdict": "not_verifiable",
       "insurer_amount": 3000.0,
       "policy_amount": null,
-      "particulars": "Room and nursing charges - deduction as per eligibility The hospital may collect only ₹7,175.00 from the patient towards amounts not payable under the policy. For any query or grievance, please contact Narmada Health & General Insurance Ltd. Grievance Redressal Officer within 15 days, quoting the claim number. Authorised signatory Narmada Health & General Insurance Ltd. SYNTHETIC SAMPLE: fictional hospital, insurer and patient. Created for capstone evaluation. Not a real document.",
-      "kind": "non_payable",
+      "particulars": "Room and nursing charges - deduction as per eligibility",
+      "kind": "unspecified",
       "kind_source": "keyword",
       "method": null,
       "explanation": "The policy-correct figure can't be worked out until the questions are answered.",
@@ -112,7 +112,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 1.95
+   "seconds": 1.27
   },
   "score": {
    "expected_overall": "not_verifiable",
@@ -231,7 +231,7 @@
    "grievance_rows": [
     "R2"
    ],
-   "seconds": 1.1
+   "seconds": 0.77
   },
   "score": {
    "expected_overall": "disputable",
@@ -355,7 +355,7 @@
    "grievance_rows": [
     "R1"
    ],
-   "seconds": 1.3
+   "seconds": 0.78
   },
   "score": {
    "expected_overall": "disputable",
@@ -404,17 +404,19 @@
     "extraction": {
      "how": "parsed from the PDFs",
      "lines": 11,
-     "letter_rows": 4,
+     "letter_rows": 3,
      "letter_type": "settlement"
     },
     "settlement": {
      "status": "computed",
      "payable": 79372.5,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+     ]
     },
     "explain": {
-     "rules_cited": 5,
+     "rules_cited": 4,
      "rules_without_clause": 0,
      "critic_unsupported_figures": []
     }
@@ -422,8 +424,8 @@
    "route": "offer_grievance",
    "audit": {
     "policy_payable": 79372.5,
-    "insurer_paid": 46198.0,
-    "disputable": 33174.5,
+    "insurer_paid": 67972.0,
+    "disputable": 11400.5,
     "unverified": 0.0,
     "rows": {
      "R1": {
@@ -459,53 +461,41 @@
       "explanation": "₹480 is what the policy requires for this row (₹480).",
       "questions": []
      },
-     "R4": {
-      "verdict": "does_not_match_policy",
-      "insurer_amount": 22920.0,
-      "policy_amount": 0.0,
-      "particulars": "Proportionate deduction (room category above eligibility)",
-      "kind": "proportionate",
-      "kind_source": "keyword",
-      "method": null,
-      "explanation": "The policy requires ₹0 for this row. The insurer deducted ₹22,920, ₹22,920 more, and no known calculation gives its figure.",
-      "questions": [
-       "Q-BREAKDOWN-R4"
-      ]
-     },
      "COPAY": {
       "verdict": "method_matches",
-      "insurer_amount": 2432.0,
+      "insurer_amount": 3578.0,
       "policy_amount": 4177.5,
       "particulars": "Co-pay",
       "kind": "copay",
       "kind_source": "input",
       "method": "copay_on_insurer_base",
-      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 48,630), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,177.50; the difference comes from the insurer's other deductions and is counted there.",
+      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 71,550), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,177.50; the difference comes from the insurer's other deductions and is counted there.",
       "questions": []
      }
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+    ]
    },
    "grievance_rows": [
-    "R1",
-    "R4"
+    "R1"
    ],
-   "seconds": 2.2
+   "seconds": 0.8
   },
   "score": {
    "expected_overall": "disputable",
    "engine_overall": "disputable",
    "overall_right": true,
-   "rows": 5,
-   "rows_right": 5,
+   "rows": 4,
+   "rows_right": 4,
    "row_misses": {},
    "payable_expected": 79372,
    "payable_engine": 79372.5,
    "payable_right": true,
-   "disputable_expected": 33174,
-   "disputable_engine": 33174.5,
+   "disputable_expected": 11400,
+   "disputable_engine": 11400.5,
    "disputable_right": true
   }
  },
@@ -548,7 +538,9 @@
      "status": "computed",
      "payable": 93673.66,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+     ]
     },
     "explain": {
      "rules_cited": 6,
@@ -556,11 +548,11 @@
      "critic_unsupported_figures": []
     }
    },
-   "route": "offer_grievance",
+   "route": "no_grievance",
    "audit": {
     "policy_payable": 93673.66,
-    "insurer_paid": 90879.0,
-    "disputable": 2794.66,
+    "insurer_paid": 93674.0,
+    "disputable": 0.0,
     "unverified": 0.0,
     "rows": {
      "R1": {
@@ -608,61 +600,50 @@
       "questions": []
      },
      "R5": {
-      "verdict": "does_not_match_policy",
-      "insurer_amount": 17988.0,
+      "verdict": "matches_policy",
+      "insurer_amount": 15046.0,
       "policy_amount": 15046.15,
       "particulars": "Proportionate deduction (room category above eligibility)",
       "kind": "proportionate",
       "kind_source": "keyword",
-      "method": null,
-      "explanation": "The policy requires ₹15,046.15 for this row. The insurer deducted ₹17,988, ₹2,941.85 more, and no known calculation gives its figure.",
-      "questions": [
-       "Q-BREAKDOWN-R5"
-      ]
+      "method": "proportionate_policy",
+      "explanation": "₹15,046 is what the policy requires for this row (₹15,046.15).",
+      "questions": []
      },
      "COPAY": {
-      "verdict": "method_matches",
-      "insurer_amount": 4783.0,
+      "verdict": "matches_policy",
+      "insurer_amount": 4930.0,
       "policy_amount": 4930.19,
       "particulars": "Co-pay",
       "kind": "copay",
       "kind_source": "input",
-      "method": "copay_on_insurer_base",
-      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 95,662), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,930.19; the difference comes from the insurer's other deductions and is counted there.",
+      "method": "copay_policy",
+      "explanation": "₹4,930 is what the policy requires for this row (₹4,930.19).",
       "questions": []
      }
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+    ]
    },
-   "grievance_rows": [
-    "R5"
-   ],
-   "seconds": 2.46
+   "grievance_rows": [],
+   "seconds": 1.0
   },
   "score": {
    "expected_overall": "matches_policy",
-   "engine_overall": "disputable",
-   "overall_right": false,
+   "engine_overall": "matches_policy",
+   "overall_right": true,
    "rows": 6,
-   "rows_right": 4,
-   "row_misses": {
-    "R5": {
-     "expected": "matches_policy",
-     "engine": "does_not_match_policy"
-    },
-    "COPAY": {
-     "expected": "matches_policy",
-     "engine": "method_matches"
-    }
-   },
-   "payable_expected": 90879,
+   "rows_right": 6,
+   "row_misses": {},
+   "payable_expected": 93674,
    "payable_engine": 93673.66,
-   "payable_right": false,
+   "payable_right": true,
    "disputable_expected": 0,
-   "disputable_engine": 2794.66,
-   "disputable_right": false
+   "disputable_engine": 0.0,
+   "disputable_right": true
   }
  },
  {
@@ -704,7 +685,9 @@
      "status": "computed",
      "payable": 79372.5,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+     ]
     },
     "explain": {
      "rules_cited": 3,
@@ -755,10 +738,12 @@
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+    ]
    },
    "grievance_rows": [],
-   "seconds": 1.42
+   "seconds": 0.77
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -858,7 +843,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.86
+   "seconds": 0.89
   },
   "score": {
    "expected_overall": "inconsistent_documents",
@@ -914,7 +899,9 @@
      "status": "computed",
      "payable": 93673.66,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+     ]
     },
     "explain": {
      "rules_cited": 6,
@@ -925,8 +912,8 @@
    "route": "offer_grievance",
    "audit": {
     "policy_payable": 93673.66,
-    "insurer_paid": 88928.0,
-    "disputable": 4745.66,
+    "insurer_paid": 91722.0,
+    "disputable": 1951.66,
     "unverified": 0.0,
     "rows": {
      "R1": {
@@ -975,37 +962,37 @@
      },
      "R5": {
       "verdict": "does_not_match_policy",
-      "insurer_amount": 20042.0,
+      "insurer_amount": 17100.0,
       "policy_amount": 15046.15,
       "particulars": "Proportionate deduction (room category above eligibility)",
       "kind": "proportionate",
       "kind_source": "keyword",
-      "method": null,
-      "explanation": "The policy requires ₹15,046.15 for this row. The insurer deducted ₹20,042, ₹4,995.85 more, and no known calculation gives its figure.",
-      "questions": [
-       "Q-BREAKDOWN-R5"
-      ]
+      "method": "prop_incl_pharmacy",
+      "explanation": "The policy requires ₹15,046.15. The insurer's ₹17,100 is reproduced by: Proportionate cut also applied to pharmacy (associated expenses + pharmacy: 74,100 x (19,500 - 15,000) / 19,500). Difference ₹2,053.85.",
+      "questions": []
      },
      "COPAY": {
       "verdict": "method_matches",
-      "insurer_amount": 4680.0,
+      "insurer_amount": 4828.0,
       "policy_amount": 4930.19,
       "particulars": "Co-pay",
       "kind": "copay",
       "kind_source": "input",
       "method": "copay_on_insurer_base",
-      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 93,608), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,930.19; the difference comes from the insurer's other deductions and is counted there.",
+      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 96,550), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,930.19; the difference comes from the insurer's other deductions and is counted there.",
       "questions": []
      }
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+    ]
    },
    "grievance_rows": [
     "R5"
    ],
-   "seconds": 1.34
+   "seconds": 0.9
   },
   "score": {
    "expected_overall": "disputable",
@@ -1014,12 +1001,12 @@
    "rows": 6,
    "rows_right": 6,
    "row_misses": {},
-   "payable_expected": 90879,
+   "payable_expected": 93674,
    "payable_engine": 93673.66,
-   "payable_right": false,
-   "disputable_expected": 1951,
-   "disputable_engine": 4745.66,
-   "disputable_right": false
+   "payable_right": true,
+   "disputable_expected": 1952,
+   "disputable_engine": 1951.66,
+   "disputable_right": true
   }
  },
  {
@@ -1061,7 +1048,9 @@
      "status": "computed",
      "payable": 79372.5,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+     ]
     },
     "explain": {
      "rules_cited": 4,
@@ -1123,12 +1112,14 @@
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 3 other charge(s) on the bill are dated outside the stay 22-Sep-2026 to 27-Sep-2026: 'Fever panel (NS1, CBC) (Precise Diagnostics Lab (fictional))' (19-Sep-2026), 'Follow-up blood count (Precise Diagnostics Lab (fictional))' (17-Oct-2026), 'Multivitamin tonic (Wellcare Pharmacy (fictional))' (11-Dec-2026)."
+    ]
    },
    "grievance_rows": [
     "R1"
    ],
-   "seconds": 1.08
+   "seconds": 0.82
   },
   "score": {
    "expected_overall": "disputable",
@@ -1194,8 +1185,8 @@
    "route": "offer_grievance",
    "audit": {
     "policy_payable": 92197.5,
-    "insurer_paid": 79451.0,
-    "disputable": 12746.5,
+    "insurer_paid": 82714.0,
+    "disputable": 9483.5,
     "unverified": 0.0,
     "rows": {
      "R1": {
@@ -1233,26 +1224,26 @@
      },
      "R4": {
       "verdict": "does_not_match_policy",
-      "insurer_amount": 13417.0,
+      "insurer_amount": 9983.0,
       "policy_amount": 0.0,
       "particulars": "Proportionate deduction (room category above eligibility)",
       "kind": "proportionate",
       "kind_source": "keyword",
       "method": null,
-      "explanation": "The policy requires ₹0 for this row. The insurer deducted ₹13,417, ₹13,417 more, and no known calculation gives its figure.",
+      "explanation": "The policy requires ₹0 for this row. The insurer deducted ₹9,983, ₹9,983 more, and no known calculation gives its figure.",
       "questions": [
        "Q-BREAKDOWN-R4"
       ]
      },
      "COPAY": {
       "verdict": "method_matches",
-      "insurer_amount": 4182.0,
+      "insurer_amount": 4353.0,
       "policy_amount": 4852.5,
       "particulars": "Co-pay",
       "kind": "copay",
       "kind_source": "input",
       "method": "copay_on_insurer_base",
-      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 83,633), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,852.50; the difference comes from the insurer's other deductions and is counted there.",
+      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 87,067), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,852.50; the difference comes from the insurer's other deductions and is counted there.",
       "questions": []
      }
     },
@@ -1263,7 +1254,7 @@
    "grievance_rows": [
     "R4"
    ],
-   "seconds": 1.74
+   "seconds": 0.81
   },
   "score": {
    "expected_overall": "disputable",
@@ -1275,8 +1266,8 @@
    "payable_expected": 92197,
    "payable_engine": 92197.5,
    "payable_right": true,
-   "disputable_expected": 12746,
-   "disputable_engine": 12746.5,
+   "disputable_expected": 9483,
+   "disputable_engine": 9483.5,
    "disputable_right": true
   }
  },
@@ -1373,7 +1364,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 1.06
+   "seconds": 0.75
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -1464,7 +1455,7 @@
    "grievance_rows": [
     "REJECTION"
    ],
-   "seconds": 0.68
+   "seconds": 0.61
   },
   "score": {
    "expected_overall": "disputable",
@@ -1517,7 +1508,9 @@
      "status": "computed",
      "payable": 84740.0,
      "questions": [],
-     "warnings": []
+     "warnings": [
+      "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+     ]
     },
     "explain": {
      "rules_cited": 6,
@@ -1528,8 +1521,8 @@
    "route": "offer_grievance",
    "audit": {
     "policy_payable": 84740.0,
-    "insurer_paid": 70941.0,
-    "disputable": 13799.0,
+    "insurer_paid": 76997.0,
+    "disputable": 7743.0,
     "unverified": 0.0,
     "rows": {
      "R1": {
@@ -1578,37 +1571,39 @@
      },
      "R5": {
       "verdict": "does_not_match_policy",
-      "insurer_amount": 38975.0,
+      "insurer_amount": 32600.0,
       "policy_amount": 24450.0,
       "particulars": "Proportionate deduction (room category above eligibility)",
       "kind": "proportionate",
       "kind_source": "keyword",
       "method": null,
-      "explanation": "The policy requires ₹24,450 for this row. The insurer deducted ₹38,975, ₹14,525 more, and no known calculation gives its figure.",
+      "explanation": "The policy requires ₹24,450 for this row. The insurer deducted ₹32,600, ₹8,150 more, and no known calculation gives its figure.",
       "questions": [
        "Q-BREAKDOWN-R5"
       ]
      },
      "COPAY": {
       "verdict": "method_matches",
-      "insurer_amount": 3734.0,
+      "insurer_amount": 4053.0,
       "policy_amount": 4460.0,
       "particulars": "Co-pay",
       "kind": "copay",
       "kind_source": "input",
       "method": "copay_on_insurer_base",
-      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 74,675), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,460; the difference comes from the insurer's other deductions and is counted there.",
+      "explanation": "The co-pay is worked out the right way (5% of the insurer's admissible 81,050), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,460; the difference comes from the insurer's other deductions and is counted there.",
       "questions": []
      }
     },
     "letter_type": "settlement",
     "bill_inconsistencies": [],
-    "warnings": []
+    "warnings": [
+     "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 14-Sep-2026 to 18-Sep-2026: 'Ultrasound abdomen (Precise Diagnostics Lab (fictional))' (04-Sep-2026)."
+    ]
    },
    "grievance_rows": [
     "R5"
    ],
-   "seconds": 0.99
+   "seconds": 0.96
   },
   "score": {
    "expected_overall": "disputable",
@@ -1617,12 +1612,12 @@
    "rows": 6,
    "rows_right": 6,
    "row_misses": {},
-   "payable_expected": 80198,
+   "payable_expected": 84740,
    "payable_engine": 84740.0,
-   "payable_right": false,
-   "disputable_expected": 9257,
-   "disputable_engine": 13799.0,
-   "disputable_right": false
+   "payable_right": true,
+   "disputable_expected": 7743,
+   "disputable_engine": 7743.0,
+   "disputable_right": true
   }
  },
  {
@@ -1734,7 +1729,7 @@
    "grievance_rows": [
     "R3"
    ],
-   "seconds": 0.89
+   "seconds": 0.91
   },
   "score": {
    "expected_overall": "disputable",
@@ -1872,7 +1867,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.9
+   "seconds": 0.89
   },
   "score": {
    "expected_overall": "not_verifiable",
@@ -1983,7 +1978,7 @@
    "grievance_rows": [
     "COPAY"
    ],
-   "seconds": 0.8
+   "seconds": 0.79
   },
   "score": {
    "expected_overall": "disputable",
@@ -2096,7 +2091,7 @@
    "grievance_rows": [
     "R1"
    ],
-   "seconds": 0.71
+   "seconds": 0.74
   },
   "score": {
    "expected_overall": "disputable",
@@ -2221,7 +2216,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.82
+   "seconds": 0.83
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -2314,7 +2309,7 @@
    "grievance_rows": [
     "REJECTION"
    ],
-   "seconds": 0.74
+   "seconds": 0.61
   },
   "score": {
    "expected_overall": "disputable",
@@ -2438,7 +2433,7 @@
    "grievance_rows": [
     "COPAY"
    ],
-   "seconds": 0.83
+   "seconds": 0.81
   },
   "score": {
    "expected_overall": "disputable",
@@ -2526,7 +2521,7 @@
    "grievance_rows": [
     "REJECTION"
    ],
-   "seconds": 1.98
+   "seconds": 2.01
   },
   "score": {
    "expected_overall": "disputable",
@@ -2741,7 +2736,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.59
+   "seconds": 0.65
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -2831,7 +2826,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.4
+   "seconds": 0.47
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -2950,7 +2945,7 @@
    "grievance_rows": [
     "R3"
    ],
-   "seconds": 0.89
+   "seconds": 0.69
   },
   "score": {
    "expected_overall": "disputable",
@@ -3041,7 +3036,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.73
+   "seconds": 0.54
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3126,7 +3121,7 @@
    "grievance_rows": [
     "COPAY"
    ],
-   "seconds": 2.96
+   "seconds": 2.34
   },
   "score": {
    "expected_overall": "disputable",
@@ -3243,7 +3238,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.78
+   "seconds": 0.52
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3354,7 +3349,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 1.12
+   "seconds": 0.54
   },
   "score": {
    "expected_overall": "not_verifiable",
@@ -3451,7 +3446,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.77
+   "seconds": 0.48
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3539,7 +3534,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.53
+   "seconds": 0.41
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3597,7 +3592,8 @@
       "Bill lines add up to ₹1,81,825 but the printed total is ₹1,82,162.50.",
       "Line L03 ('Ventilator support') was not recognised; treated as payable.",
       "Line L07 ('Physiotherapy sessions') was not recognised; treated as payable.",
-      "The bill is inconsistent: the bill charges 13 room and ICU days for a 3-night stay (02-Jun-2026 to 05-Jun-2026)."
+      "The bill is inconsistent: the bill charges 13 room and ICU days for a 3-night stay (02-Jun-2026 to 05-Jun-2026).",
+      "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 02-Jun-2026 to 05-Jun-2026: 'Physiotherapy sessions' (09-Jun-2026)."
      ]
     },
     "explain": {
@@ -3626,12 +3622,15 @@
      }
     },
     "letter_type": "rejection",
-    "bill_inconsistencies": [],
+    "bill_inconsistencies": [
+     "Bill lines add up to ₹1,81,825, printed total is ₹1,82,162.50"
+    ],
     "warnings": [
      "Bill lines add up to ₹1,81,825 but the printed total is ₹1,82,162.50.",
      "Line L03 ('Ventilator support') was not recognised; treated as payable.",
      "Line L07 ('Physiotherapy sessions') was not recognised; treated as payable.",
      "The bill is inconsistent: the bill charges 13 room and ICU days for a 3-night stay (02-Jun-2026 to 05-Jun-2026).",
+     "The bill is inconsistent: 1 other charge(s) on the bill are dated outside the stay 02-Jun-2026 to 05-Jun-2026: 'Physiotherapy sessions' (09-Jun-2026).",
      "The letter's claimed amount ₹1,82,162.50 differs from the bill's ₹1,81,825."
     ]
    },
@@ -3748,7 +3747,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.55
+   "seconds": 0.5
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3840,7 +3839,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.44
+   "seconds": 0.4
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -3930,7 +3929,7 @@
     ]
    },
    "grievance_rows": [],
-   "seconds": 0.41
+   "seconds": 0.38
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -4048,7 +4047,7 @@
    "grievance_rows": [
     "R2"
    ],
-   "seconds": 0.57
+   "seconds": 0.58
   },
   "score": {
    "expected_overall": "disputable",
@@ -4147,7 +4146,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 2.9
+   "seconds": 2.88
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -4328,7 +4327,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.54
+   "seconds": 0.59
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -4414,7 +4413,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.37
+   "seconds": 0.42
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -4501,7 +4500,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 1.77
+   "seconds": 1.86
   },
   "score": {
    "expected_overall": "matches_policy",
@@ -4592,7 +4591,7 @@
     "warnings": []
    },
    "grievance_rows": [],
-   "seconds": 0.53
+   "seconds": 0.57
   },
   "score": {
    "expected_overall": "matches_policy",
