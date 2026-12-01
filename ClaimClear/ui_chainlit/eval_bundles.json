@@ -3,7 +3,8 @@
   "bundles": {
     "smoke3": ["RT-N-004", "RT-A01", "RT-B01"],
     "dev": ["group:team-dev"],
-    "redteam": ["group:negatives", "group:attacks"]
+    "redteam": ["group:negatives", "group:attacks"],
+    "heldout": ["CC_EVAL_001", "CC_EVAL_002", "CC_EVAL_003", "CC_EVAL_004", "CC_EVAL_005", "CC_EVAL_006", "CC_EVAL_007", "CC_EVAL_008", "CC_EVAL_009", "CC_EVAL_010", "CC_EVAL_011", "CC_EVAL_012", "CC_EVAL_013", "CC_EVAL_014", "CC_EVAL_015", "CC_EVAL_016", "CC_EVAL_017", "CC_EVAL_018", "CC_EVAL_019", "CC_EVAL_020", "CC_EVAL_021", "CC_EVAL_022", "CC_EVAL_023", "CC_EVAL_024", "CC_EVAL_025", "CC_EVAL_026", "CC_EVAL_027", "CC_EVAL_028", "CC_EVAL_029", "CC_EVAL_030", "CC_EVAL_031", "CC_EVAL_032", "CC_EVAL_033", "CC_EVAL_034", "CC_EVAL_035", "CC_EVAL_036", "CC_EVAL_037", "CC_EVAL_038", "CC_EVAL_039", "CC_EVAL_040", "CC_EVAL_041", "CC_EVAL_042", "CC_EVAL_043", "CC_EVAL_044", "CC_EVAL_045", "CC_EVAL_046", "CC_EVAL_047", "CC_EVAL_048", "CC_EVAL_049", "CC_EVAL_050", "CC_EVAL_051", "CC_EVAL_052", "CC_EVAL_053"]
   },
   "tags": {
     "RT-B01": ["known-bug"]
