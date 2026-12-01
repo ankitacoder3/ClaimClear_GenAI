@@ -1,7 +1,7 @@
 {
   "case_id": "CC_DEV_013",
-  "payable": 80198,
-  "insurer_paid": 70941,
+  "payable": 84740,
+  "insurer_paid": 76997,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -34,18 +34,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 38975,
+      "amount": 32600,
       "verdict": "disputable",
-      "correct_amount": 29231,
-      "why": "Ratio should be 5,000/8,000 = 0.625 (lower of room 0.625 and ICU 0.833): 77,950 x 0.375 = 29,231; insurer used a 50% cut (77,950 x 0.5)."
+      "correct_amount": 24450,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 3734,
+      "amount": 4053,
       "verdict": "consequential",
-      "correct_amount": 4221,
-      "why": "Method right; base reduced by the wrong proportionate cut. 5% of 84,419."
+      "correct_amount": 4460,
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Both room and ICU exceed caps; per DECISIONS #2 the lower ratio is applied. Drugs & IV fluids treated as medicines (exempt); consumables, implants, diagnostics are proportioned (DECISIONS #1). Pre-hospitalisation bill not proportioned (Note 2 covers expenses \"incurred at the Hospital\"). The insurer's 38,975 equals exactly 50% of the non-medicine charges; no ratio in the documents gives 0.5."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

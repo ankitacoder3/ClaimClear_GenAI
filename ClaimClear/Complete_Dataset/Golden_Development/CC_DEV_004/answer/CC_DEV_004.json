@@ -18,12 +18,12 @@
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 48630,
-    "copay": 2432,
-    "payable": 46198,
+    "admissible": 71550,
+    "copay": 3578,
+    "payable": 67972,
     "rejected": null
   },
-  "underpaid_by": 33174,
+  "underpaid_by": 11400,
   "letter_deductions": [
     {
       "deduction": "Room / ICU rent above eligible limit",
@@ -47,16 +47,9 @@
       "correct_amount": 480
     },
     {
-      "deduction": "Proportionate deduction (room category above eligibility)",
-      "clause_cited": "4.1 Note 2",
-      "amount": 22920,
-      "verdict": "disputable",
-      "correct_amount": 0
-    },
-    {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 2432,
+      "amount": 3578,
       "verdict": "consequential",
       "correct_amount": 4178
     }
@@ -67,15 +60,8 @@
       "deduction": "Co-payment 5%",
       "clause": "9.3",
       "correct": 4178,
-      "insurer": 2432,
-      "excess_deducted": -1746
-    },
-    {
-      "deduction": "Proportionate deduction (room category above eligibility)",
-      "clause": "4.1 Note 2",
-      "correct": 0,
-      "insurer": 22920,
-      "excess_deducted": 22920
+      "insurer": 3578,
+      "excess_deducted": -600
     },
     {
       "deduction": "Room / ICU rent above eligible limit",

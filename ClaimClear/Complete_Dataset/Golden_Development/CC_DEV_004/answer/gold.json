@@ -1,7 +1,7 @@
 {
   "case_id": "CC_DEV_004",
   "payable": 79372,
-  "insurer_paid": 46198,
+  "insurer_paid": 67972,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -26,19 +26,12 @@
       "why": "11/12/2026 is 75 days after discharge; Clause 4.5 allows 60 days."
     },
     {
-      "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 22920,
-      "verdict": "disputable",
-      "correct_amount": 0,
-      "why": "Clause 4.1 Note 2 applies only when room/ICU rate exceeds the limit; neither does."
-    },
-    {
       "deduction": "Less: Co-payment 5%",
-      "amount": 2432,
+      "amount": 3578,
       "verdict": "consequential",
       "correct_amount": 4178,
-      "why": "5% method right (Clause 9.3) but base cut by the two wrong deductions; 5% of 83,550 = 4,177.5 -> 4,178."
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Insurer appears to have applied the 2% room cap (4,000) to ICU days. Room cap computed on base SI 2,00,000 (4,000/day); even with CB (4,200) the result is unchanged."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "CC_DEV_010",
   "payable": 92197,
-  "insurer_paid": 79451,
+  "insurer_paid": 82714,
   "overall": "disputable",
   "letter_deductions": [
     {
@@ -27,18 +27,18 @@
     },
     {
       "deduction": "Less: Proportionate deduction (room category above eligibility)",
-      "amount": 13417,
+      "amount": 9983,
       "verdict": "disputable",
       "correct_amount": 0,
-      "why": "Room 4,800/day is within the cap of 5,000 (2% of 2.5L = 5,000, Clause 4.1(i)); Note 2 does not apply."
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     },
     {
       "deduction": "Less: Co-payment 5%",
-      "amount": 4182,
+      "amount": 4353,
       "verdict": "consequential",
       "correct_amount": 4853,
-      "why": "Method right; base cut by the wrong 13,417. 5% of 97,050 = 4,852.5 -> 4,853."
+      "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
     }
   ],
-  "notes": "Deluxe twin sharing at 4,800 is below the 5,000 room cap, so no proportionate deduction."
+  "notes": "Regenerated 1 Dec 2026: clause 4.1 Note 2 now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (pharmacy and consumables, implants, diagnostics never cut; only a room above its cap triggers the cut; no cut for ICU). Amounts and verdicts are the generator's (generator/compute.py), not hand-worked."
 }

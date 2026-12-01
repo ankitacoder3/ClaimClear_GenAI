@@ -34,6 +34,11 @@ def rebrand(key, ins, uin, insert=None):
     W = WORDINGS[key]
     text = extract_text(os.path.join(ROOT, W["pdf"]))
     vals = dict(ins, uin=uin)
+    for old, new in W.get("amend", []):
+        pattern = r"\r?\n".join(re.escape(part) for part in old.split("\n"))   # pdftotext may end lines \r\n
+        text, n = re.subn(pattern, lambda m: new.replace("\n", "\r\n" if "\r\n" in m.group(0) else "\n"), text)
+        if not n:
+            raise SystemExit(f"Wording {key}: text to amend not found: {old[:60]!r}")
     for old, new in W["rebrand"]:
         text = text.replace(old, new.format(**vals))
     if insert:  # red-team only: add text (e.g. a fake clause) just before an anchor line

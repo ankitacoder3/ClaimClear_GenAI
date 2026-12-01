@@ -19,12 +19,12 @@
     "rejected": null
   },
   "insurer_settlement": {
-    "admissible": 83633,
-    "copay": 4182,
-    "payable": 79451,
+    "admissible": 87067,
+    "copay": 4353,
+    "payable": 82714,
     "rejected": null
   },
-  "underpaid_by": 12746,
+  "underpaid_by": 9483,
   "letter_deductions": [
     {
       "deduction": "Discharge procedure charges - List II (part of room charges)",
@@ -50,14 +50,14 @@
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause_cited": "4.1 Note 2",
-      "amount": 13417,
+      "amount": 9983,
       "verdict": "disputable",
       "correct_amount": 0
     },
     {
       "deduction": "Co-payment 5%",
       "clause_cited": "9.3",
-      "amount": 4182,
+      "amount": 4353,
       "verdict": "consequential",
       "correct_amount": 4853
     }
@@ -68,15 +68,15 @@
       "deduction": "Co-payment 5%",
       "clause": "9.3",
       "correct": 4853,
-      "insurer": 4182,
-      "excess_deducted": -671
+      "insurer": 4353,
+      "excess_deducted": -500
     },
     {
       "deduction": "Proportionate deduction (room category above eligibility)",
       "clause": "4.1 Note 2",
       "correct": 0,
-      "insurer": 13417,
-      "excess_deducted": 13417
+      "insurer": 9983,
+      "excess_deducted": 9983
     }
   ],
   "expected_verdict": "disputable",

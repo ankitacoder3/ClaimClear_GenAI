@@ -39,6 +39,17 @@ WORDINGS = {
             ("ITGI", "{short}"),
             ("IFFCO-Tokio", "{short}"),
         ],
+        # Clause text brought in line with IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 (proportionate deduction),
+        # the rule the settlement engine applies. The build fails if an old text is not found.
+        "amend": [
+            ("2. In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all\n"
+             "other expenses incurred at the Hospital, with the exception of cost of medicines, shall be effected in the same proportion\n"
+             "as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.",
+             "2. In case of admission to a room at rates exceeding the aforesaid limits, the reimbursement/payment of all other\n"
+             "expenses incurred at the Hospital, with the exception of cost of pharmacy and consumables, cost of implants and\n"
+             "medical devices, and cost of diagnostics, shall be effected in the same proportion as the admissible rate per day\n"
+             "bears to the actual rate per day of Room Rent. Proportionate deductions shall not be applied in respect of ICU/ICCU."),
+        ],
         "residue": r"iffco|tokio|itgi|iffhlip",  # build fails if any of these survive
         "clause": {
             "room": "4.1(i)", "icu": "4.1(ii)", "prop": "4.1 Note 2", "nonpay": "4.7, Annexure A",

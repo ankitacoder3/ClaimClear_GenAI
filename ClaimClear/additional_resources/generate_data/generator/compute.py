@@ -27,7 +27,9 @@ def wording(key):
 
 LIST_NAME = {"list1": "List I (not payable)", "list2": "List II (part of room charges)",
              "list3": "List III (part of procedure charges)", "list4": "List IV (part of cost of treatment)"}
-PROP_EXEMPT = {"medicines", "ambulance"}  # medicines: 4.1 Note 2. Ambulance: not a hospital charge; own limit.
+# 4.1 Note 2 as amended to IRDAI's 2020 circular: pharmacy and consumables, implants and medical devices, and
+# diagnostics are never cut. Ambulance: not a hospital charge; own limit.
+PROP_EXEMPT = {"medicines", "consumables", "implant", "diagnostics", "ambulance"}
 
 FIRST_F = ["Ananya", "Kavita", "Meera", "Sunita", "Priya", "Lakshmi", "Neha", "Farzana", "Gurpreet", "Rekha", "Shalini", "Deepa"]
 FIRST_M = ["Arvind", "Suresh", "Rakesh", "Imran", "Vikram", "Harish", "Manoj", "Sandeep", "Joseph", "Prakash", "Naveen", "Ravi"]
@@ -242,7 +244,8 @@ def assess(f, err=None):
         if s["rate"] > cap:
             allowed = billed_s - (s["rate"] - cap) * excess_days
             allowed = min(allowed, min(s["rate"], cap) * days_paid)
-            ratio = min(ratio, Fraction(cap, s["rate"]))
+            if s["ward"] != "icu":  # IRDAI 2020: an ICU above its limit does not trigger the proportionate deduction
+                ratio = min(ratio, Fraction(cap, s["rate"]))
         res["rooms"].append({"label": s["label"], "ward": s["ward"], "rate": s["rate"], "days": s["days"],
                              "cap": cap, "billed": billed_s, "allowed": allowed})
         room_allowed += allowed
