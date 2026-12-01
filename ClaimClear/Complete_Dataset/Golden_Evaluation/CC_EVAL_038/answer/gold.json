@@ -1,5 +1,6 @@
 {
   "case_id": "CC_EVAL_038",
+  "previous_payable": 66139,
   "payable": 70119,
   "insurer_paid": 70119,
   "overall": "inconsistent_documents",

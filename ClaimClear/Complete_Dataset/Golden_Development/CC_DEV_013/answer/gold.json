@@ -1,5 +1,6 @@
 {
   "case_id": "CC_DEV_013",
+  "previous_payable": 80198,
   "payable": 84740,
   "insurer_paid": 76997,
   "overall": "disputable",

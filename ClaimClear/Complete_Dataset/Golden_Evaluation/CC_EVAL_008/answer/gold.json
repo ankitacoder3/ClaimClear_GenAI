@@ -1,5 +1,6 @@
 {
   "case_id": "CC_EVAL_008",
+  "previous_payable": 36878,
   "payable": 38172,
   "insurer_paid": 0,
   "overall": "disputable",

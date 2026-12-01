@@ -1,5 +1,6 @@
 {
   "case_id": "CC_DEV_005",
+  "previous_payable": 90879,
   "payable": 93674,
   "insurer_paid": 93674,
   "overall": "matches",
