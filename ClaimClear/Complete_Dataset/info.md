@@ -11,11 +11,13 @@ This folder contains 150 core cases and two optional Red Team reserves for testi
 
 Golden Development combines 20 generated and 22 synthetic cases. Golden Evaluation combines 40 generated cases, 13 original synthetic cases, and 17 new synthetic additions.
 
+**IRDAI 2020 update (1 December 2026).** The 60 generated cases (20 Golden Development, 40 Golden Evaluation) now follow IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020 for the proportionate deduction, as the settlement engine does: their policy wording prints the 2020 clause 4.1 Note 2, and the 21 cases with a proportionate deduction have a new settlement letter, gold file and worksheet. Overall verdicts did not change. Details: [Gold_File_Validation.md, section D](Gold_File_Validation.md); case-by-case history: [Case_Change_Log.md](Case_Change_Log.md).
+
 ## A. Dataset
 
 ###	&emsp;1. Case Files
 
-Each case folder contains the claim documents, including the policy schedule, itemised bill and settlement letter. Policy wording may be shared across cases. The `answer/` folder contains the expected outcome and case metadata, along with any available worksheets or recipes. Keep held-out answers restricted to Evaluation and out of the agent's inputs.
+Each case folder contains the claim documents, including the policy schedule, itemised bill and settlement letter. Policy wording may be shared across cases. The `answer/` folder contains the expected outcome and case metadata, along with any available worksheets or recipes. Keep held-out answers restricted to Evaluation and out of the agent's inputs. Where a gold value was corrected, the earlier value is kept as `previous_<field>` (for example `previous_payable`); for the 21 cases updated to the IRDAI 2020 rule, the earlier worksheet is kept as `answer/worksheet_pre2020.md`.
 
 Each split has a reference workbook mapping the current case IDs to their previous IDs where available. The 17 additions are marked `None (New addition)` in the Golden Evaluation and dataset-wide workbooks. Use the current IDs in experiment logs and report citations so readers can locate the underlying claim and expected answer.
 
@@ -42,7 +44,7 @@ All 70 Golden Evaluation folders were reviewed. The updated packets include refr
 
 ###	&emsp;2. Golden Development
 
-During development, the team stored the policy wording in a separate development folder. The existing and missing wording will also be included as `00_policy_wording.pdf` in `CC_DEV_021`–`CC_DEV_042` so those case folders are self-contained. This is a folder organization update for the existing 42 cases.
+During development, the team stored the policy wording in a separate development folder. All 42 Golden Development cases now include it as `00_policy_wording.pdf` (added to `CC_DEV_021`–`CC_DEV_042` on 29 November), so every case folder is self-contained. For the 20 generated cases this wording carries the IRDAI 2020 clause 4.1 Note 2 (1 December).
 
 ###	&emsp;3. Red Team
 
@@ -56,6 +58,7 @@ Across all 40 current cases, the formatting pass updated the existing `01_`–`0
 
 1. **Golden Evaluation.** Source-record checks covered all 70 gold files. Reported insurer payments and recorded deduction amounts matched the supplied settlement letters. The review documented nine case-level findings, including five gold file corrections in this pass and four cases reviewed previously. In the five corrected files, the exact policy payable was set to `null` where the evidence did not support a final amount. Full policy and supporting-evidence verification remains pending for some cases. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
 2. **Red Team.** Source-record checks covered all 40 active gold files (38 core cases and two optional reserves). Reported gross, recorded insurer payment, and policy UIN matched the supplied documents. One gold file required a wording correction (`CC_RED_008`). Independent policy-payable adjudication and end-to-end E2 replay remain pending. See [Gold_File_Validation.md](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`, beside `info.md`).
+3. **IRDAI 2020 proportionate deduction (1 December 2026).** The 60 generated cases were rebuilt with the generator under IRDAI/HLT/REG/CIR/151/06/2020. 21 gold files changed (5 Golden Development, 16 Golden Evaluation): new settlement letter, recorded insurer payment and deductions, and for 18 of them the policy payable, with the prior value kept as `previous_payable`. Each changed case also has a rebuilt `worksheet.md`, checked against its gold file. Settlement, ground-truth and gold-file checks are recorded in [Gold_File_Validation.md, section D](Gold_File_Validation.md) (`ClaimClear/Complete_Dataset/Gold_File_Validation.md`).
 
 ## D. Project Records
 

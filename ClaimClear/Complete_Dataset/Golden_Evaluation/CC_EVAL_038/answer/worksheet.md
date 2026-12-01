@@ -1,8 +1,8 @@
-> **Superseded 1 Dec 2026.** This worksheet uses the pre-2020 proportionate-deduction rule (only medicines spared;
-> the lower of the room and ICU ratios). The answer now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020;
-> see `gold.json` for the current amounts.
+# Worksheet CC_EVAL_038
 
-# Worksheet - CC_EVAL_038
+> **Updated 1 Dec 2026 for IRDAI's 2020 proportionate-deduction rule** (IRDAI/HLT/REG/CIR/151/06/2020). Every amount below is the
+> generator's (`generator/compute.py`, same recipe and seed) and agrees with `gold.json`. The earlier worksheet,
+> worked with the pre-2020 reading of Clause 4.1 Note 2, is kept as `worksheet_pre2020.md`.
 
 ## Facts from the documents
 
@@ -20,36 +20,35 @@
 - Room/boarding/nursing cap: min(2% x 2,00,000, 5,000) = 4,000 per day (cl. 4.1(i)).
 - ICU/ICCU cap: min(5% x 2,00,000, 10,000) = 10,000 per day (cl. 4.1(ii)).
 
+## Proportionate deduction ratio (Clause 4.1 Note 2, as amended by IRDAI/HLT/REG/CIR/151/06/2020)
+- Single room rate 5,000 > cap 4,000 -> ratio 4,000/5,000 = 0.800000
+- Ratio applied = 0.800000, to hospital charges **except** medicines, consumables, implants and medical devices, diagnostics, ambulance and the room/ICU rent itself
+
 ## Bill lines
 
-| # | Bill line | Billed | Treatment | Payable before proportionate cut |
+| # | Item | Billed | Treatment | Admissible |
 |---|---|---:|---|---:|
-| 1 | Single room - room rent | 20,000 | Room: 4 d x 5,000; cap 4,000/day (cl. 4.1(i)); excess 4,000 not payable | 16,000 |
-| 2 | Pulmonologist visits | 9,100 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 9,100 (cut below) |
-| 3 | Chest X-ray, CBC, cultures, ABG | 14,150 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 14,150 (cut below) |
-| 4 | Antibiotics and pharmacy | 23,300 | Medicines - payable, exempt from proportionate deduction (cl. 4.1 Note 2) | 23,300 |
-| 5 | Consumables | 6,800 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 6,800 (cut below) |
-| 6 | Oxygen charges | 7,850 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 7,850 (cut below) |
-| 7 | Urine bag | 180 | Not payable - Annexure A List IV (subsumed in cost of treatment) item 18 Urine bag | 0 |
-| 8 | Discharge procedure charges | 360 | Not payable - Annexure A List II (subsumed in room charges) item 30 | 0 |
-| 9 | Attendant food | 380 | Not payable - Annexure A List I item 9 (food other than patient's diet) / item 24 attendant charges | 0 |
-| | **Total claimed** | **82,120** | | |
+| 1 | Single room - room rent | 20,000 | 4 d x 5,000; cap 4,000/day -> eligible 16,000 (excess 4,000) (4.1(i)) | 16,000 |
+| 2 | Pulmonologist visits | 9,100 | payable; proportioned: -1,820 | 7,280 |
+| 3 | Chest X-ray, CBC, cultures, ABG | 14,150 | payable; diagnostics never cut (2020 rule) | 14,150 |
+| 4 | Antibiotics and pharmacy | 23,300 | payable; medicines never cut (2020 rule) | 23,300 |
+| 5 | Consumables | 6,800 | payable; consumables never cut (2020 rule) | 6,800 |
+| 6 | Oxygen charges | 7,850 | payable; proportioned: -1,570 | 6,280 |
+| 7 | Urine bag | 180 | Not payable (List IV (part of cost of treatment)) | 0 |
+| 8 | Attendant food | 380 | Not payable (List I (not payable)) | 0 |
+| 9 | Discharge procedure charges | 360 | Not payable (List II (part of room charges)) | 0 |
+| | **Total billed** | **82,120** | | |
 
-## Calculation
-
-1. Total claimed (bill line items): 82,120
-2. Less room/ICU rent above cap (cl. 4.1(i)/(ii)): 4,000
-3. Less Annexure-A / excluded items (cl. 4.7, Annexure A; cl. 4.5 where noted): 920
-5. Proportionate deduction (cl. 4.1 Note 2; DECISIONS 1-2: only medicines exempt; lower ratio if both over): ratios room 4,000/5,000 = 0.800000; applied ratio 4/5 = 0.800000. Base (non-medicine hospital charges excluding room/ICU rent, non-payables, ambulance) = 37,900; deduction = 37,900 x (1 - 4/5) = 7,580
-6. Admissible before sub-limit: 69,620
-8. Co-pay 5% on admissible 69,620 (cl. 9.3; DECISIONS 3): 3,481
-9. Net after co-pay: 66,139
-10. Sum insured + CB remaining this policy year (cl. 2, 3.47): 2,00,000 (no earlier claims shown)
-11. **Final payable: 66,139**
+## Step results
+1. Room/ICU excess over caps (4.1(i)/4.1(ii)): 4,000
+2. Not payable (Annexure A lists, outside pre/post periods, duplicates): 920
+3. Proportionate deduction (4.1 Note 2, 2020 rule): base 16,950 x (1 - 0.800000) = 3,390 -> 3,390
+4. Admissible = 73,810
+5. Co-payment 5% (9.3, on the admissible amount): 3,691
+6. Sum insured available this policy year: 2,00,000 (SI 2,00,000 + CB 0 - earlier claims paid 0)
+7. **Payable = 70,119**
 
 ## Comparison with the settlement letter
-
-Insurer paid 66,139; policy requires 66,139; difference 0.
 
 | Letter deduction | Amount | Verdict | Correct amount | Why |
 |---|---:|---|---:|---|
@@ -57,11 +56,11 @@ Insurer paid 66,139; policy requires 66,139; difference 0.
 | Less: Urine bag - List IV (part of cost of treatment) | 180 | matches | 180 | Annexure A List IV item 18. |
 | Less: Attendant food - List I (not payable) | 380 | matches | 380 | Annexure A List I item 9 / 24. |
 | Less: Discharge procedure charges - List II (part of room charges) | 360 | matches | 360 | Annexure A List II item 30. |
-| Less: Proportionate deduction (room category above eligibility) | 7,580 | matches | 7,580 | 20% of 37,900, medicines exempt (cl. 4.1 Note 2). |
-| Less: Co-payment 5% | 3,481 | matches | 3,481 | 5% of 69,620 (cl. 9.3). |
+| Less: Proportionate deduction (room category above eligibility) | 3,390 | matches | 3,390 | Base 16,950 x (1 - 0.800000) under the 2020 rule |
+| Less: Co-payment 5% | 3,691 | matches | 3,691 | 5% of the admissible 73,810 |
 
-**Overall: inconsistent_documents**
+- Insurer paid: 70,119; policy payable: 70,119; difference: 0
+- Overall: **inconsistent_documents**
 
 ## Notes
-
-Amounts all match the policy; but the letter's admission date (14-Aug-2025) contradicts the bill (14-Aug-2026). Treated as a typo in the letter; the money is right.
+Proportionate deduction under IRDAI/HLT/REG/CIR/151/06/2020 (11 June 2020): pharmacy and consumables, implants and medical devices, and diagnostics are never cut; only a room above its limit triggers the cut; an ICU above its limit does not. Pre- and post-hospitalisation bills are not proportioned (not incurred at the hospital).

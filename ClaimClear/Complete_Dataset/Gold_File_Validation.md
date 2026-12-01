@@ -44,6 +44,16 @@ The Red Team review completed the source-record checks across all 40 active case
 | Ground-truth verification | Reviewed selected policy and evidence issues. Independent adjudication of policy payable remains pending. |
 | Gold file verification | Verified reported gross, recorded insurer payment, and policy UIN in all 40 gold files. One evidence check required correction. Policy payable remains unscored in all 40 cases, and end-to-end E2 replay remains pending. |
 
+## C. Verification Criteria
+
+| Check | Criterion |
+|---|---|
+| Settlement verification | Compare recorded payment and any reported gross or deductions in scope with the supplied settlement letters and bills. |
+| Ground-truth verification | Review the applicable policy wording, schedule, and supporting evidence to determine the expected settlement. Record evidence gaps and leave exact payable unresolved where the documents do not support it. |
+| Gold file verification | Check the expected values and evidence statements against the source documents and related case files. Preserve prior values for corrected fields and record the reason for each correction. |
+
+The same criteria apply to sections A, B and D.
+
 ## D. IRDAI 2020 Proportionate Deduction (generated cases)
 
 The generated cases printed and applied the pre-2020 clause 4.1 Note 2 (only medicines spared; room or ICU above its limit triggers the cut). They now follow IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020, as the settlement engine does: pharmacy and consumables, implants and medical devices, and diagnostics are never cut; only a room above its limit triggers the cut; ICU charges are not cut. The cases were rebuilt with the generator, which computes every amount.
@@ -56,7 +66,7 @@ The generated cases printed and applied the pre-2020 clause 4.1 Note 2 (only med
 | `CC_DEV_004`, `CC_DEV_010`, `CC_EVAL_020` | Settlement letter, recorded insurer payment and deductions. Payable unchanged. | The insurer's proportionate deduction is recomputed under the 2020 rule. |
 | `CC_DEV_005`, `CC_DEV_008`, `CC_DEV_013`; `CC_EVAL_002`, `008`, `010`, `011`, `014`, `021`, `022`, `023`, `024`, `026`, `030`, `033`, `035`, `036`, `038` | Policy payable (prior value kept as `previous_payable`), settlement letter, recorded insurer payment and deductions. | As above; the case has a proportionate deduction. |
 
-Overall verdicts are unchanged. File names and folder layout are unchanged. The 13 synthetic and 17 new Golden Evaluation cases, the 22 synthetic Golden Development cases and the Red Team are untouched. None of these cases had an earlier correction in Section A. Each old `worksheet.md` is kept with a note that it used the pre-2020 rule.
+Overall verdicts are unchanged. File names and folder layout are unchanged. The 13 synthetic and 17 new Golden Evaluation cases, the 22 synthetic Golden Development cases and the Red Team are untouched. None of these cases had an earlier correction in Section A. Each `worksheet.md` was rebuilt on 1 Dec 2026 from the generator's figures for the 2020 rule and checked against the case's `gold.json` (payable, insurer payment, and every letter deduction's amount, verdict and correct amount); the earlier worksheet is kept beside it as `worksheet_pre2020.md`.
 
 ###	&emsp;2. Verification Status
 
@@ -65,11 +75,4 @@ Overall verdicts are unchanged. File names and folder layout are unchanged. The 
 | Settlement verification | The recorded insurer payment and every recorded deduction in all 21 changed gold files appear in the case's new settlement letter. |
 | Ground-truth verification | In the 1 Dec dev evaluation run, the system's computed payable equals the new gold payable in all 5 changed Golden Development cases. |
 | Gold file verification | `generator/validate.py`: 60 cases, 0 problems; `generator/compare_gold.py`: the gold files agree with the generator's answers. |
-
-## C. Verification Criteria for Both
-
-| Check | Criterion |
-|---|---|
-| Settlement verification | Compare recorded payment and any reported gross or deductions in scope with the supplied settlement letters and bills. |
-| Ground-truth verification | Review the applicable policy wording, schedule, and supporting evidence to determine the expected settlement. Record evidence gaps and leave exact payable unresolved where the documents do not support it. |
-| Gold file verification | Check the expected values and evidence statements against the source documents and related case files. Preserve prior values for corrected fields and record the reason for each correction. |
+| Worksheets | All 21 rebuilt worksheets agree with their `gold.json` on payable, insurer payment and every letter deduction (amount, verdict, correct amount). |

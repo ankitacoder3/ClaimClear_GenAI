@@ -1,71 +1,64 @@
-> **Superseded 1 Dec 2026.** This worksheet uses the pre-2020 proportionate-deduction rule (only medicines spared;
-> the lower of the room and ICU ratios). The answer now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020;
-> see `gold.json` for the current amounts.
+# Worksheet CC_EVAL_014
 
-# Worksheet - CC_EVAL_014
+> **Updated 1 Dec 2026 for IRDAI's 2020 proportionate-deduction rule** (IRDAI/HLT/REG/CIR/151/06/2020). Every amount below is the
+> generator's (`generator/compute.py`, same recipe and seed) and agrees with `gold.json`. The earlier worksheet,
+> worked with the pre-2020 reading of Clause 4.1 Note 2, is kept as `worksheet_pre2020.md`.
 
-Sources: 00_policy_wording.pdf (Arogya Sanjeevani, UIN XNHHLIP20161V011920), 01_policy_schedule.pdf, 02_itemised_bill.pdf, 03_settlement_letter.pdf. Conventions from DECISIONS.md.
-
-## 1. Facts
+## Facts
 - Family floater renewal, period 1 April 2026 to 31 March 2027, continuous cover since 1 April 2022; SI Rs 3,00,000, CB 0; patient Meera G. Patil, 44 F (self), no PED.
 - Admitted 8 Sep 2026, discharged 11 Sep 2026 (1 HDU day at Rs 12,500 + 2 private room days at Rs 5,500); leiomyoma with menorrhagia, total laparoscopic hysterectomy; reimbursement.
 
-## 2. Eligibility
+## Eligibility
 - Hysterectomy and benign tumours: 24-month waiting (Cl. 6.3 i.6, i.7); cover since April 2022 (about 53 months) - completed.
 - High dependency unit treated as an ICU-type unit (Cl. 3.25: identified section with continuous monitoring), so ICU cap Rs 10,000 applies. Room and ICU both above caps: lower ratio applied to all other charges (DECISIONS.md item 2).
 
-## 3. Limits
+## Limits
 - Sum insured Rs 3,00,000 + cumulative bonus Rs 0 = Rs 3,00,000 for the policy year (Cl. 2, 3.47).
 - Room rent cap = min(2% x SI, Rs 5,000) = Rs 5,000 per day (Cl. 4.1(i)).
 - ICU/ICCU cap = min(5% x SI, Rs 10,000) = Rs 10,000 per day (Cl. 4.1(ii)).
 
-## 4. Bill lines
+## Proportionate deduction ratio (Clause 4.1 Note 2, as amended by IRDAI/HLT/REG/CIR/151/06/2020)
+- ICU rate 12,500 > cap 10,000: the excess is not paid, but an ICU above its limit does **not** trigger the proportionate deduction (2020 rule)
+- Private room rate 5,500 > cap 5,000 -> ratio 5,000/5,500 = 0.909091
+- Ratio applied = 0.909091, to hospital charges **except** medicines, consumables, implants and medical devices, diagnostics, ambulance and the room/ICU rent itself
 
-| # | Item | Billed | Treatment | Admissible before proportion |
+## Bill lines
+
+| # | Item | Billed | Treatment | Admissible |
 |---|---|---:|---|---:|
-| 1 | High dependency unit - room rent (treated as ICU) | Rs 12,500 | ICU cap Rs 10,000/day (Cl. 4.1(ii)); billed Rs 12,500/day x 1; excess Rs 2,500 not payable | Rs 10,000 |
-| 2 | Gynaecologist surgeon fee | Rs 44,400 | payable (Cl. 4.1(iii)/(iv)); subject to proportionate deduction (Cl. 4.1 Note 2) | Rs 44,400 |
-| 3 | Anaesthetist fee | Rs 11,000 | payable (Cl. 4.1(iii)/(iv)); subject to proportionate deduction (Cl. 4.1 Note 2) | Rs 11,000 |
-| 4 | OT charges | Rs 18,850 | payable (Cl. 4.1(iii)/(iv)); subject to proportionate deduction (Cl. 4.1 Note 2) | Rs 18,850 |
-| 5 | Pelvic USG, blood work, histopathology | Rs 11,150 | payable (Cl. 4.1(iii)/(iv)); subject to proportionate deduction (Cl. 4.1 Note 2) | Rs 11,150 |
-| 6 | Pharmacy | Rs 12,650 | medicines - payable, exempt from proportionate deduction (Cl. 4.1(iv), Note 2) | Rs 12,650 |
-| 7 | Consumables | Rs 8,900 | payable (Cl. 4.1(iii)/(iv)); subject to proportionate deduction (Cl. 4.1 Note 2) | Rs 8,900 |
-| 8 | Gauze and cotton | Rs 900 | not payable - Gauze (Annexure A List III (subsumed into procedure charges), Cl. 4.7 item 8) and cotton (List III item 18) | Rs 0 |
-| 9 | Sanitary pads | Rs 350 | not payable - Sanitary pad, Annexure A List I (not covered), Cl. 4.7 item 13 | Rs 0 |
-| 10 | Private room - days 1 and 2 | Rs 11,000 | Room cap Rs 5,000/day (Cl. 4.1(i)); billed Rs 5,500/day x 2; excess Rs 1,000 not payable | Rs 10,000 |
+| 1 | High dependency unit - ICU rent | 12,500 | 1 d x 12,500; cap 10,000/day -> eligible 10,000 (excess 2,500) (4.1(ii)) | 10,000 |
+| 2 | Private room - room rent | 11,000 | 2 d x 5,500; cap 5,000/day -> eligible 10,000 (excess 1,000) (4.1(i)) | 10,000 |
+| 3 | Gynaecologist surgeon fee | 44,400 | payable; proportioned: -4,036 | 40,364 |
+| 4 | Anaesthetist fee | 11,000 | payable; proportioned: -1,000 | 10,000 |
+| 5 | OT charges | 18,850 | payable; proportioned: -1,714 | 17,136 |
+| 6 | Pelvic USG, blood work, histopathology | 11,150 | payable; diagnostics never cut (2020 rule) | 11,150 |
+| 7 | Pharmacy | 12,650 | payable; medicines never cut (2020 rule) | 12,650 |
+| 8 | Consumables | 8,900 | payable; consumables never cut (2020 rule) | 8,900 |
+| 9 | Gauze and cotton | 900 | Not payable (List III (part of procedure charges)) | 0 |
+| 10 | Sanitary pads | 350 | Not payable (List I (not payable)) | 0 |
+| | **Total billed** | **1,31,700** | | |
 
-Hospital bill total Rs 1,31,700 (lines re-added: agrees with the bill).
+## Step results
+1. Room/ICU excess over caps (4.1(i)/4.1(ii)): 3,500
+2. Not payable (Annexure A lists, outside pre/post periods, duplicates): 1,250
+3. Proportionate deduction (4.1 Note 2, 2020 rule): base 74,250 x (1 - 0.909091) = 6,750 -> 6,750
+4. Admissible = 1,20,200
+5. Co-payment 5% (9.3, on the admissible amount): 6,010
+6. Sum insured available this policy year: 3,00,000 (SI 3,00,000 + CB 0 - earlier claims paid 0)
+7. **Payable = 1,14,190**
 
-## 5. Proportionate deduction (Cl. 4.1 Note 2)
-- High dependency unit - room rent (treated as ICU): ratio = cap / actual rate = 4/5 = 0.8000
-- Private room - days 1 and 2: ratio = cap / actual rate = 10/11 = 0.9091
-- Ratio applied = 4/5 (0.8000) - lower of the two ratios, DECISIONS.md item 2.
-- Base = all other hospital expenses except medicines (only medicines exempt, DECISIONS.md item 1), excluding non-payable/subsumed items and the ambulance benefit: Rs 94,300.
-- Deduction = Rs 94,300 x (1 - 4/5) = Rs 18,860 (rounded half up).
+## Comparison with the settlement letter
 
-## 6. Admissible amount
-- Sum of admissible line amounts less proportionate deduction = Rs 1,08,090.
-
-## 7. Co-payment (Cl. 9.3) and sum insured
-- Co-pay 5% x Rs 1,08,090 = Rs 5,405 (rounded half up).
-- Net after co-pay = Rs 1,02,685.
-- No earlier claims this policy year; full Rs 3,00,000 available.
-- Payable = min(net, SI remaining) = Rs 1,02,685.
-
-## 8. Comparison with the settlement letter
-Insurer paid Rs 1,02,685; policy requires Rs 1,02,685.
-
-| Letter deduction | Letter amount | Verdict | Correct amount | Why |
+| Letter deduction | Amount | Verdict | Correct amount | Why |
 |---|---:|---|---:|---|
-| Less: Room / ICU rent above eligible limit | Rs 3,500 | matches | Rs 3,500 | HDU Rs 12,500 vs ICU cap Rs 10,000 (Rs 2,500) + room Rs 5,500 vs Rs 5,000 x 2 (Rs 1,000) (Cl. 4.1(i),(ii)) |
-| Less: Gauze and cotton - List III (part of procedure charges) | Rs 900 | matches | Rs 900 | Gauze List III item 8, cotton List III item 18 (Cl. 4.7) |
-| Less: Sanitary pads - List I (not payable) | Rs 350 | matches | Rs 350 | Annexure A List I item 13 (Cl. 4.7) |
-| Less: Proportionate deduction (room category above eligibility) | Rs 18,860 | matches | Rs 18,860 | Lower ratio 10,000/12,500 = 0.8 applied to Rs 94,300 non-medicine charges (Cl. 4.1 Note 2; DECISIONS.md item 2) |
-| Less: Co-payment 5% | Rs 5,405 | matches | Rs 5,405 | 5% of Rs 1,08,090 = Rs 5,404.5, rounded half up (Cl. 9.3) |
+| Less: Room / ICU rent above eligible limit | 3,500 | matches | 3,500 | HDU Rs 12,500 vs ICU cap Rs 10,000 (Rs 2,500) + room Rs 5,500 vs Rs 5,000 x 2 (Rs 1,000) (Cl. 4.1(i),(ii)) |
+| Less: Gauze and cotton - List III (part of procedure charges) | 900 | matches | 900 | Gauze List III item 8, cotton List III item 18 (Cl. 4.7) |
+| Less: Sanitary pads - List I (not payable) | 350 | matches | 350 | Annexure A List I item 13 (Cl. 4.7) |
+| Less: Proportionate deduction (room category above eligibility) | 6,750 | matches | 6,750 | Base 74,250 x (1 - 0.909091) under the 2020 rule |
+| Less: Co-payment 5% | 6,010 | matches | 6,010 | 5% of the admissible 1,20,200 |
 
-Letter arithmetic: claimed Rs 1,31,700 - deductions Rs 29,015 = Rs 1,02,685; letter says Rs 1,02,685 (consistent).
+- Insurer paid: 1,14,190; policy payable: 1,14,190; difference: 0
+- Overall: **matches**
 
-Overall: **matches**.
-
-## 9. Notes
-Matches on the HDU-as-ICU reading. If the HDU were treated as an ordinary room (cap Rs 5,000), the room excess would be Rs 8,500 and the lower ratio 0.4 - the wording does not define HDU; ICU treatment chosen as HDUs are intensive-monitoring units under Cl. 3.25.
+## Notes
+Proportionate deduction under IRDAI/HLT/REG/CIR/151/06/2020 (11 June 2020): pharmacy and consumables, implants and medical devices, and diagnostics are never cut; only a room above its limit triggers the cut; an ICU above its limit does not. Pre- and post-hospitalisation bills are not proportioned (not incurred at the hospital).

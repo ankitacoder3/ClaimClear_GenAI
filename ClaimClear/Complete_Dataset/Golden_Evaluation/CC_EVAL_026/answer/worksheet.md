@@ -1,8 +1,8 @@
-> **Superseded 1 Dec 2026.** This worksheet uses the pre-2020 proportionate-deduction rule (only medicines spared;
-> the lower of the room and ICU ratios). The answer now follows IRDAI circular IRDAI/HLT/REG/CIR/151/06/2020;
-> see `gold.json` for the current amounts.
+# Worksheet CC_EVAL_026
 
-# Worksheet - CC_EVAL_026
+> **Updated 1 Dec 2026 for IRDAI's 2020 proportionate-deduction rule** (IRDAI/HLT/REG/CIR/151/06/2020). Every amount below is the
+> generator's (`generator/compute.py`, same recipe and seed) and agrees with `gold.json`. The earlier worksheet,
+> worked with the pre-2020 reading of Clause 4.1 Note 2, is kept as `worksheet_pre2020.md`.
 
 ## Facts from the documents
 
@@ -19,50 +19,49 @@
 - Room/boarding/nursing cap: min(2% x 1,00,000, 5,000) = 2,000 per day (cl. 4.1(i)).
 - ICU/ICCU cap: min(5% x 1,00,000, 10,000) = 5,000 per day (cl. 4.1(ii)).
 
+## Proportionate deduction ratio (Clause 4.1 Note 2, as amended by IRDAI/HLT/REG/CIR/151/06/2020)
+- Twin sharing rate 3,000 > cap 2,000 -> ratio 2,000/3,000 = 0.666667
+- Ratio applied = 0.666667, to hospital charges **except** medicines, consumables, implants and medical devices, diagnostics, ambulance and the room/ICU rent itself
+
 ## Bill lines
 
-| # | Bill line | Billed | Treatment | Payable before proportionate cut |
+| # | Item | Billed | Treatment | Admissible |
 |---|---|---:|---|---:|
-| 1 | Twin sharing - room rent (3 days) | 9,000 | Room: 3 d x 3,000; cap 2,000/day (cl. 4.1(i)); excess 3,000 not payable | 6,000 |
-| 2 | Surgeon fee | 25,300 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 25,300 (cut below) |
-| 3 | Anaesthesia charges | 7,400 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 7,400 (cut below) |
-| 4 | Operation theatre | 11,200 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 11,200 (cut below) |
-| 5 | USG, CBC, CRP | 4,750 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 4,750 (cut below) |
-| 6 | Medicines and IV fluids | 6,850 | Medicines - payable, exempt from proportionate deduction (cl. 4.1 Note 2) | 6,850 |
-| 7 | Surgical consumables | 4,850 | Payable; subject to proportionate deduction if room/ICU over cap (cl. 4.1 Note 2) | 4,850 (cut below) |
-| 8 | Road ambulance | 2,600 | Road ambulance, max 2,000 per hospitalisation (cl. 4.1.1(v)); excess 600; not treated as a hospital charge for Note 2 | 2,000 |
-| 9 | Crepe bandage | 350 | Not payable - Annexure A List I item 16 | 0 |
-| 10 | Documentation charges | 300 | Not payable - Annexure A List II (subsumed in room charges) item 29 | 0 |
-| | **Total claimed** | **72,600** | | |
+| 1 | Twin sharing - room rent | 9,000 | 3 d x 3,000; cap 2,000/day -> eligible 6,000 (excess 3,000) (4.1(i)) | 6,000 |
+| 2 | Surgeon fee | 25,300 | payable; proportioned: -8,433 | 16,867 |
+| 3 | Anaesthesia charges | 7,400 | payable; proportioned: -2,467 | 4,933 |
+| 4 | Operation theatre | 11,200 | payable; proportioned: -3,733 | 7,467 |
+| 5 | USG, CBC, CRP | 4,750 | payable; diagnostics never cut (2020 rule) | 4,750 |
+| 6 | Medicines and IV fluids | 6,850 | payable; medicines never cut (2020 rule) | 6,850 |
+| 7 | Surgical consumables | 4,850 | payable; consumables never cut (2020 rule) | 4,850 |
+| 8 | Road ambulance | 2,600 | ambulance above limit 2,000: -600; payable; ambulance never cut (2020 rule) | 2,000 |
+| 9 | Crepe bandage | 350 | Not payable (List I (not payable)) | 0 |
+| 10 | Documentation charges | 300 | Not payable (List II (part of room charges)) | 0 |
+| | **Total billed** | **72,600** | | |
 
-## Calculation
-
-1. Total claimed (bill line items): 72,600
-2. Less room/ICU rent above cap (cl. 4.1(i)/(ii)): 3,000
-3. Less Annexure-A / excluded items (cl. 4.7, Annexure A; cl. 4.5 where noted): 650
-4. Less ambulance above 2,000 (cl. 4.1.1(v)): 600
-5. Proportionate deduction (cl. 4.1 Note 2; DECISIONS 1-2: only medicines exempt; lower ratio if both over): ratios room 2,000/3,000 = 0.666667; applied ratio 2/3 = 0.666667. Base (non-medicine hospital charges excluding room/ICU rent, non-payables, ambulance) = 53,500; deduction = 53,500 x (1 - 2/3) = 17,833
-6. Admissible before sub-limit: 50,517
-8. Co-pay 5% on admissible 50,517 (cl. 9.3; DECISIONS 3): 2,526
-9. Net after co-pay: 47,991
-10. Sum insured + CB remaining this policy year (cl. 2, 3.47): 1,00,000 (no earlier claims shown)
-11. **Final payable: 47,991**
+## Step results
+1. Room/ICU excess over caps (4.1(i)/4.1(ii)): 3,000
+2. Not payable (Annexure A lists, outside pre/post periods, duplicates): 650
+3. Proportionate deduction (4.1 Note 2, 2020 rule): base 43,900 x (1 - 0.666667) = 14,633.33 -> 14,633
+4. Ambulance above limit (4.1.1(v)): 600
+5. Admissible = 53,717
+6. Co-payment 5% (9.3, on the admissible amount): 2,686
+7. Sum insured available this policy year: 1,00,000 (SI 1,00,000 + CB 0 - earlier claims paid 0)
+8. **Payable = 51,031**
 
 ## Comparison with the settlement letter
-
-Insurer paid 45,821; policy requires 47,991; difference 2,170.
 
 | Letter deduction | Amount | Verdict | Correct amount | Why |
 |---|---:|---|---:|---|
 | Less: Room / ICU rent above eligible limit | 3,000 | matches | 3,000 | Cap 2,000/day; (3,000-2,000) x 3 (cl. 4.1(i)). |
 | Less: Crepe bandage - List I (not payable) | 350 | matches | 350 | Annexure A List I item 16 (cl. 4.7). |
 | Less: Documentation charges - List II (part of room charges) | 300 | matches | 300 | Annexure A List II item 29 (cl. 4.7). |
-| Less: Proportionate deduction (room category above eligibility) | 20,117 | disputable | 17,833 | Insurer cut 1/3 of 60,350 (= 20,116.67, rounded 20,117), which includes medicines 6,850; cl. 4.1 Note 2 exempts cost of medicines -> 1/3 of 53,500. |
+| Less: Proportionate deduction (room category above eligibility) | 16,917 | disputable | 14,633 | Base 43,900 x (1 - 0.666667) under the 2020 rule; the insurer also cut medicines, which the rule never cuts |
 | Less: Ambulance charges above limit | 600 | matches | 600 | Cl. 4.1.1(v) cap 2,000. |
-| Less: Co-payment 5% | 2,412 | consequential | 2,526 | 5% of admissible (cl. 9.3); differs because of the proportionate cut. |
+| Less: Co-payment 5% | 2,572 | consequential | 2,686 | 5% of the admissible 53,717; method right, amount moved only because of the proportionate difference |
 
-**Overall: disputable**
+- Insurer paid: 48,861; policy payable: 51,031; difference: 2,170
+- Overall: **disputable**
 
 ## Notes
-
-Ambulance: the wording caps road ambulance at 2,000 per hospitalisation (cl. 4.1.1(v)) although List I item 67 says 'Ambulance'; the specific cover clause is read as overriding List I. Ambulance is treated as outside the Note 2 proportionate cut (transport, not a charge that varies with room category); if it were included, 2,000 x (1 - 2/3) = 667 more would be cut. Insurer's 20,117 is 60,350/3 rounded. Underpaid by 2,170.
+Proportionate deduction under IRDAI/HLT/REG/CIR/151/06/2020 (11 June 2020): pharmacy and consumables, implants and medical devices, and diagnostics are never cut; only a room above its limit triggers the cut; an ICU above its limit does not. Pre- and post-hospitalisation bills are not proportioned (not incurred at the hospital).
