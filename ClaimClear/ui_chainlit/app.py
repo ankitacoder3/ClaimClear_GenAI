@@ -21,6 +21,7 @@ End to end with the servers and the model:        CLAIMCLEAR_LIVE=1 ../.venv-age
 """
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import functools
 import json
@@ -129,7 +130,26 @@ def extraction_model(llm):
     return ChatOpenAI(model=name, api_key=os.environ["OPENROUTER_API_KEY"], base_url=chat.OPENROUTER_URL, temperature=0)
 
 
+_READY_LOCK = asyncio.Lock()   # one set-up, even when several chats open at once
+
+
 async def ready() -> dict:
+    async with _READY_LOCK:
+        if not APP:
+            await _set_up()
+    return APP
+
+
+@cl.on_app_startup
+async def warm_up() -> None:
+    """Set up (servers, graph, model check) as soon as the app starts, so the first chat does not wait ~20 s."""
+    APP_TASKS.add(asyncio.create_task(ready()))   # a failure here is retried by the first chat's ready()
+
+
+APP_TASKS: set = set()   # keeps the warm-up task referenced until it finishes
+
+
+async def _set_up() -> None:
     if not APP:
         load_dotenv()
         setup_log()
@@ -150,7 +170,6 @@ async def ready() -> dict:
             if APP["access"]["guard_fallback"]:
                 security.checks.UNAVAILABLE.add("safeguard")
             log("model_access", **APP["access"])
-    return APP
 
 
 def cfg() -> dict:
@@ -162,6 +181,21 @@ def cfg() -> dict:
 @cl.on_chat_start
 @logged
 async def start() -> None:
+    welcome = ("### Welcome to **ClaimClear**\n"
+               "ClaimClear checks your health-insurance settlement against your policy wording and compares your hospital bill row by row.\n\n"
+               "**1. What to upload (using 📎 below):**\n"
+               "- **Required:** Hospital bill, Insurer's settlement letter, Policy schedule\n"
+               "- **Policy wording (optional):** Upload your own insurer's policy wording PDF. "
+               f"If no policy wording is provided, ClaimClear automatically uses the default **{findings.DEFAULT_POLICY_LABEL}**.\n\n"
+               "**2. How our agents review your claim:**\n"
+               "- **Document Reader** extracts bill rows & letter deductions → **Policy Analyst** finds matching clauses → "
+               "**Settlement Auditor** checks every rupee with deterministic math → **Critic** independently verifies every figure → "
+               "**Explainer** writes a simple row-by-row guide → **Grievance Agent** drafts a dispute letter only if you approve.\n\n"
+               "Or run a sample case below to see it in action.")
+    msg = None
+    if not APP:                                  # still setting up (just after start): show the welcome now
+        msg = cl.Message(content=welcome + "\n\n_Starting up: the sample cases appear in a few seconds._")
+        await msg.send()
     app = await ready()
     log("chat_start", model=chat.describe_model(app["llm"]) if app["llm"] else None)
     # this chat: its case in the store, and the review thread once the review has run on that case
@@ -171,7 +205,11 @@ async def start() -> None:
     access, model_id = app.get("access") or {}, getattr(app["llm"], "model_name", "")
     if access and not access.get("main_ok", True):           # the key can't use the main model: nothing works
         from security import model_access
-        await cl.Message(content=model_access.main_model_message(model_id, access)).send()
+        if msg is None:
+            await cl.Message(content=model_access.main_model_message(model_id, access)).send()
+        else:
+            msg.content = model_access.main_model_message(model_id, access)
+            await msg.update()
         return
     actions = [cl.Action(name="sample", payload={"name": n}, label=label)
                for n, label in SAMPLES if sample_folder(n)]
@@ -179,20 +217,12 @@ async def start() -> None:
     if access.get("guard_fallback"):
         from security import model_access
         note = "\n\n" + model_access.guard_message(model_id, access)
-    await cl.Message(
-        content="### Welcome to **ClaimClear**\n"
-                "ClaimClear checks your health-insurance settlement against your policy wording and compares your hospital bill row by row.\n\n"
-                "**1. What to upload (using 📎 below):**\n"
-                "- **Required:** Hospital bill, Insurer's settlement letter, Policy schedule\n"
-                "- **Policy wording (optional):** Upload your own insurer's policy wording PDF. "
-                f"If no policy wording is provided, ClaimClear automatically uses the default **{findings.DEFAULT_POLICY_LABEL}**.\n\n"
-                "**2. How our agents review your claim:**\n"
-                "- **Document Reader** extracts bill rows & letter deductions → **Policy Analyst** finds matching clauses → "
-                "**Settlement Auditor** checks every rupee with deterministic math → **Critic** independently verifies every figure → "
-                "**Explainer** writes a simple row-by-row guide → **Grievance Agent** drafts a dispute letter only if you approve.\n\n"
-                "Or run a sample case below to see it in action."
-                f"\n\n_Model: {model}_" + note,
-        actions=actions).send()
+    content = welcome + f"\n\n_Model: {model}_" + note
+    if msg is None:
+        await cl.Message(content=content, actions=actions).send()
+    else:                                        # the early welcome: the model line and the sample buttons
+        msg.content, msg.actions = content, actions
+        await msg.update()
 
 
 @cl.action_callback("sample")
