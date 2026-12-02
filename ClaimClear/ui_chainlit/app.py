@@ -40,7 +40,7 @@ from claimclear_graph.checked_extraction import make_extractor   # the checked r
 from claimclear_graph.gateway import HumanApprovalGateway, issue_token, text_sha256
 from claimclear_graph.graph import build_claimclear_graph, initial_state
 from claimclear_graph.services import Services
-from claimclear_graph.webapp.server import REPO, SAMPLES
+from claimclear_graph.webapp.server import REPO, SAMPLES, sample_folder
 from claimclear_tools import ClaimClearToolError, ClaimClearToolkit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # ClaimClear/security
@@ -54,7 +54,6 @@ from case_status import documents_block, review_readiness
 from identify import identify_documents
 from store_docs import store_files
 
-SAMPLE_DIR = REPO / "development" / "dev_data" / "dataset" / "dev" / "cases"
 APP: dict = {}  # shared by every chat: toolkit, model, graph, gate (built once)
 LOG = logging.getLogger("claimclear.chat")
 LOG_PATH = Path(os.environ.get("CLAIMCLEAR_CHAT_LOG") or REPO / "var" / "logs" / "chat.log")
@@ -175,7 +174,7 @@ async def start() -> None:
         await cl.Message(content=model_access.main_model_message(model_id, access)).send()
         return
     actions = [cl.Action(name="sample", payload={"name": n}, label=label)
-               for n, label in SAMPLES if (SAMPLE_DIR / n).is_dir()]
+               for n, label in SAMPLES if sample_folder(n)]
     note = ""
     if access.get("guard_fallback"):
         from security import model_access
@@ -200,7 +199,7 @@ async def start() -> None:
 @logged
 async def on_sample(action: cl.Action) -> None:
     """A sample is an upload: its files appear as your message, then the same steps as the 📎."""
-    folder = SAMPLE_DIR / action.payload["name"]
+    folder = sample_folder(action.payload["name"])
     log("sample", name=action.payload["name"])
     paths = [p for p in sorted(folder.iterdir()) if p.is_file()]
     await cl.Message(content="", author="User", type="user_message",
