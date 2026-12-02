@@ -7,6 +7,8 @@ critic-checked text, unchanged.
 """
 from __future__ import annotations
 
+import re
+
 from claimclear_contracts.verdicts import wording_for
 from claimclear_graph.checks import inr
 
@@ -103,6 +105,23 @@ def _human_method(row: dict) -> str:
     return rule.replace("_", " ").capitalize() if rule else "—"
 
 
+# Sentences of the engine's row explanation that only repeat the table's Insurer / Policy figures.
+_RESTATES = re.compile(r"^(The policy requires ₹|The insurer deducted ₹|₹[\d,.]+ is what the policy requires|Difference ₹)")
+
+
+def row_reasons(audit: dict) -> list[str]:
+    """One line per row that doesn't match the policy: the engine's reason, without the figures the table shows."""
+    out = []
+    for r in audit.get("rows", []):
+        if r.get("verdict") == "matches_policy":
+            continue
+        parts = [p for p in re.split(r"(?<=\.)\s+", (r.get("explanation") or "").strip())
+                 if p and not _RESTATES.match(p)]
+        if parts:
+            out.append(f"**{r['row_id']}:** " + " ".join(parts))
+    return out
+
+
 def render(state: dict) -> tuple[str, list[str]]:
     """``(message, row_lines)``: the findings message (Markdown) and the row-by-row sentences for a folded step."""
     audit = state.get("letter_audit") or {}
@@ -113,9 +132,11 @@ def render(state: dict) -> tuple[str, list[str]]:
         f"| {r['row_id']} | {(r.get('particulars') or '').replace('|', '/')} | {inr(r.get('insurer_amount'))} | "
         f"{inr(r.get('policy_amount'))} | {wording_for(r)} | {_human_method(r).replace('|', '/')} |"
         for r in audit.get("rows", []))
+    reasons = row_reasons(audit)
     sentences = (state.get("draft") or {}).get("sentences") or []
     if not sentences:                                        # no draft (e.g. a fallback): the explanation as written
-        return f"### What I found\n{totals}\n\n{table}\n\n{state.get('explanation', '')}", []
+        why = "**In short**\n" + "\n".join(f"- {t}" for t in reasons) + "\n\n" if reasons else ""
+        return f"### What I found\n{totals}\n\n{table}\n\n{why}{state.get('explanation', '')}", []
     rows, summary, seen = [], [], set()
     for s in sentences:
         text = (s.get("text") or "").strip()
@@ -127,7 +148,7 @@ def render(state: dict) -> tuple[str, list[str]]:
         elif "F-PAYABLE" not in (s.get("fact_ids") or []):  # paid / payable is already in the totals line
             summary.append(text)
     disclaimer = summary.pop() if summary else ""            # the explainer always ends with the disclaimer
-    bullets = "\n".join(f"- {t}" for t in summary)
+    bullets = "\n".join(f"- {t}" for t in reasons + summary)   # first: why each row isn't right
     message = f"### What I found\n{totals}\n\n{table}\n\n" + (f"**In short**\n{bullets}\n\n" if bullets else "") + \
         (f"_{disclaimer}_" if disclaimer else "")
     return message.rstrip(), rows
