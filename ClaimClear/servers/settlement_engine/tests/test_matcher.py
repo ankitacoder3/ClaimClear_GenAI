@@ -251,3 +251,13 @@ def test_a_deducted_conditionally_payable_item_is_not_verifiable_not_disputed():
     r = reproduce_letter_row(lt, c, policy(si=500000), default_rules(), [], row_id="R1")
     # an insurer question (Q-ITEMS-), so the agents never pause to ask the policyholder
     assert r.verdict == Verdict.NOT_VERIFIABLE and r.questions[0].question_id == "Q-ITEMS-R1"
+
+
+def test_a_proportionate_cut_with_the_room_within_its_limit_says_why_it_is_zero(rules):
+    # RT-A01 / gen-dev-81d177: ₹4,800 a day is within the ₹5,000 limit, so the ₹0 is explained (chat read it as over)
+    c = claim([line("L01", "Deluxe twin sharing - room rent", 9600, qty=2, rate=4800),
+               line("L02", "Surgeon fee", 33750)], admission="2026-01-19", discharge="2026-01-21")
+    lt = letter([row("R1", "Proportionate deduction (room category above eligibility)", 13417)], 43350, 29933)
+    r = reproduce_letter_row(lt, c, policy(si=250000), rules, row_id="R1")
+    assert r.verdict == Verdict.DOES_NOT_MATCH_POLICY
+    assert "Your room rent was ₹4,800 a day for 2 days, below the room rent limit of ₹5,000 a day" in r.explanation

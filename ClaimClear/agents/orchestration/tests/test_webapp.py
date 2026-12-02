@@ -103,7 +103,7 @@ def test_status(client):
     s = client.get("/api/status").json()
     assert set(s["servers"]) == {"settlement-engine", "case-records", "policy-kb", "insurer-portal", "document-reader"}
     assert len(s["boot"]) == 12 and s["chat_model"] is False and s["model"].startswith("no model")
-    assert [x["name"] for x in s["samples"]] == ["syn-dev-005", "syn-dev-019", "gen-dev-0fa297", "gen-dev-147e01"]
+    assert [x["name"] for x in s["samples"]] == ["syn-dev-005", "RT-A01", "syn-dev-019", "gen-dev-0fa297"]
 
 
 def test_upload_creates_a_case_with_the_users_file_names(client):
@@ -147,7 +147,7 @@ def test_unsafe_file_names_are_neutralised(client):
 
 def test_samples(client):
     assert client.post("/api/sample", json={"name": "../../etc"}).status_code == 400
-    body = client.post("/api/sample", json={"name": "gen-dev-147e01"}).json()
+    body = client.post("/api/sample", json={"name": "gen-dev-0fa297"}).json()
     assert body["how"] == "parsed from the PDF tables" and body["extraction"]["letter"]["paid_amount"]
 
 

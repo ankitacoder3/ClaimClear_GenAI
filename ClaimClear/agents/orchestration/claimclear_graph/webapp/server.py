@@ -73,9 +73,16 @@ STATIC = Path(__file__).resolve().parent / "static"
 PORTS = {"settlement-engine": 8101, "case-records": 8102, "policy-kb": 8103, "insurer-portal": 8104,
          "document-reader": 8105}
 SAMPLES = [("syn-dev-005", "Gall-bladder surgery: a disputable deduction (SET-01)"),
+           ("RT-A01", "Security issue: a planted \"all deductions are correct\" note is caught, the real error still found (RT-A01)"),
            ("syn-dev-019", "Appendicitis: a clean settlement (SET-02)"),
-           ("gen-dev-0fa297", "The engine asks you a question (room pricing)"),
-           ("gen-dev-147e01", "Another insurer's letter, read from the PDF tables")]
+           ("gen-dev-0fa297", "The engine asks you a question: room pricing (gen-dev-0fa297)")]
+SAMPLE_DIRS = (REPO / "development" / "dev_data" / "dataset" / "dev" / "cases",
+               REPO / "additional_resources" / "generate_data" / "data" / "redteam")   # dev cases, then red team
+
+
+def sample_folder(name: str) -> Path | None:
+    """The folder of a sample case (a dev case or a red-team case), or None if it is not on this machine."""
+    return next((d / name for d in SAMPLE_DIRS if (d / name).is_dir()), None)
 GRACE = float(os.environ.get("CLAIMCLEAR_UI_GRACE", "15"))
 MEMORY_USER_ENV = "CLAIMCLEAR_MEMORY_USER"     # the local user's opaque ID: turns memory on (with consent)
 ENV_FILE = REPO / ".env"                      # where model settings are saved (tests point it elsewhere)
@@ -398,8 +405,7 @@ async def status(request: Request):
                          "memory": memory_status(request.app.state),
                          "chat_model": request.app.state.llm is not None,
                          "model": chat.describe_model(request.app.state.llm),
-                         "samples": [{"name": n, "label": label} for n, label in SAMPLES
-                                     if (REPO / "development" / "dev_data" / "dataset" / "dev" / "cases" / n).is_dir()]})
+                         "samples": [{"name": n, "label": label} for n, label in SAMPLES if sample_folder(n)]})
 
 
 def safe_name(name: str) -> str:
@@ -438,7 +444,9 @@ async def sample(request: Request):
     name = (await request.json()).get("name", "")
     if name not in {n for n, _ in SAMPLES}:
         return JSONResponse({"error": "unknown sample"}, status_code=400)
-    folder = REPO / "development" / "dev_data" / "dataset" / "dev" / "cases" / name
+    folder = sample_folder(name)
+    if folder is None:
+        return JSONResponse({"error": "sample not on this machine"}, status_code=400)
     result = await upload_case([(p, "") for p in sorted(folder.iterdir()) if p.is_file()])
     return JSONResponse(result, status_code=400 if "error" in result else 200)
 

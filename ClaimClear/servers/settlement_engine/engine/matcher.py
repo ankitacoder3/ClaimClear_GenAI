@@ -330,10 +330,21 @@ def reproduce_row(
                          "clause it relies on.",
                          f"The policy allows {_inr(policy_amount)} for this row; no known calculation gives "
                          f"{_inr(amount)}.", ())
+            why = ""
+            cap = ctx.result.fact("F-ROOM-CAP")
+            if kind == RowKind.PROPORTIONATE and policy_amount == 0 and cap and not ctx.result.fact("F-PROP-RATIO"):
+                # Say why ₹0, or a reader assumes the room was over its limit and the cut is only mis-sized.
+                rooms = [ctx.raw[v.line_id] for v in ctx.result.lines
+                         if v.category == Category.ROOM and v.line_id in ctx.raw]
+                stay = "; ".join(f"{_inr(b.unit_rate)} a day for {b.qty.normalize():f} day{'' if b.qty == 1 else 's'}"
+                                 for b in rooms)
+                why = (f" Your room rent was {stay}, below the room rent limit of {_inr(cap.amount)} a day"
+                       if stay else f" No room day was above the room rent limit ({_inr(cap.amount)} a day)") + \
+                      " (Clause 4.1(i)), so no proportionate deduction applies."
             return audit(Verdict.DOES_NOT_MATCH_POLICY, None,
                          f"The policy requires {_inr(policy_amount)} for this row. The insurer deducted "
                          f"{_inr(amount)}, {_inr(amount - policy_amount)} more, and no known calculation gives its "
-                         "figure.", policy_amount, [q])
+                         "figure." + why, policy_amount, [q])
         names = ", ".join(f"'{v.description}'" for v in unknown)
         q = Question(f"Q-ITEM-{row.row_id}",
                      f"Is {names} on the policy's list of non-payable items (Annexure A)?",
