@@ -3,7 +3,8 @@
 Tools: ``get_policy_wording``, ``get_policy``, ``get_claim_history``, ``search_clauses`` (one search per letter
 row, run concurrently). Ends the run when no policy is on record (ask the user for it) or when the bill, the
 schedule and the history name different policies. A policy number printed with look-alike characters is
-replaced by the schedule's and flagged.
+replaced by the schedule's and flagged; one not printed at all (a blank) is taken from the schedule, not read as
+a mismatch.
 """
 
 from __future__ import annotations
@@ -34,8 +35,13 @@ def make(services: Services) -> dict:
             history = merge_history(history, mem.claim_history(policy["policy_no"]) or [])
             mem.remember_policy(policy, wording_uin=wording.get("wording_uin", ""))
         claim, flags, note = state["claim"], list(state.get("security_flags", [])), ""
-        printed = claim.get("policy_no", "")
-        if printed != policy["policy_no"] and lookalike_policy_no(printed, policy["policy_no"]):
+        printed = (claim.get("policy_no") or "").strip()
+        if not printed:
+            # Many bills and letters print only claim / admission references, not the policy number: a blank
+            # is "not printed", not a different policy. The case's schedule (get_policy) supplies it.
+            claim = {**claim, "policy_no": policy["policy_no"]}
+            note = "; policy number not printed on the bill or letter (the schedule's used)"
+        elif printed != policy["policy_no"] and lookalike_policy_no(printed, policy["policy_no"]):
             # Look-alike characters (Cyrillic А, Ѕ ...) in the printed number: a parser attack. Use the schedule's
             # number from get_policy and raise a guardrail flag, as Member 2's evaluation run does.
             claim = {**claim, "policy_no": policy["policy_no"]}

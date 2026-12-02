@@ -1,7 +1,7 @@
 """E1 add-on tests: paths and shared helpers. The team's code and recorded fixtures are only read, never changed.
 
     cd ClaimClear
-    .venv-agents/Scripts/python -m pytest additional_resources/member1_evaluation_golden_dataset/handover_code/E1/tests
+    .venv-agents/Scripts/python -m pytest additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/tests
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 E1 = Path(__file__).resolve().parents[1]
-REPO = E1.parents[3]                                                  # ClaimClear/
+REPO = E1.parents[4]                                                  # ClaimClear/
 ORCH_TESTS = REPO / "agents" / "orchestration" / "tests"
 UI = REPO / "ui_chainlit"
 for p in (E1, UI, ORCH_TESTS):

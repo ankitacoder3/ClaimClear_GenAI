@@ -59,10 +59,25 @@ def test_text_and_ids_are_never_changed():
 
 
 def test_what_cannot_be_read_is_left_for_the_engine_to_refuse():
-    c = normalise({"claim_id": "X", "admission": "the 19th", "lines": [{"line_id": "1", "description": "Room",
-                                                                        "amount": "twenty thousand"}]},
-                  schema("ClaimIn"))
-    assert c["admission"] == "the 19th" and c["lines"][0]["amount"] == "twenty thousand"
+    c = normalise({"claim_id": "X", "lines": [{"line_id": "1", "description": "Room", "amount": "twenty thousand"}],
+                   "discount": "Rs 500 or Rs 700"}, schema("ClaimIn"))
+    assert c["lines"][0]["amount"] == "twenty thousand" and c["discount"] == "Rs 500 or Rs 700"
+
+
+def test_an_optional_date_that_is_not_a_date_is_left_out():
+    # some letters print "Admission ADM-26-001" (a reference, not a date): refused by the engine before
+    letter = normalise({"letter_id": "L", "letter_type": "settlement", "claimed_amount": "486000",
+                        "paid_amount": "486000", "admission": "ADM-26-001"}, schema("LetterIn"))
+    assert "admission" not in letter
+    c = normalise({"claim_id": "X", "admission": "the 19th", "lines": []}, schema("ClaimIn"))
+    assert "admission" not in c                         # the engine then asks Q-ADMISSION
+
+
+@pytest.mark.parametrize("printed,amount", [("Rs 20,000 credited", "20000"), ("Credit CN-006: INR 8,000", "8000"),
+                                            ("₹1,500.50 (credit note)", "1500.50")])
+def test_an_amount_written_inside_text_keeps_its_printed_amount(printed, amount):
+    # a model may copy the discount as a phrase ("Rs 20,000 credited"): refused by the engine before
+    assert normalise({"claim_id": "X", "lines": [], "discount": printed}, schema("ClaimIn"))["discount"] == amount
 
 
 def test_unknown_keys_from_the_model_are_dropped():

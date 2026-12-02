@@ -44,7 +44,7 @@ from claimclear_graph import AuditLog
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 REPO = HERE.parents[2]                                                    # ClaimClear/
-E1 = REPO / "additional_resources" / "member1_evaluation_golden_dataset" / "handover_code" / "E1"
+E1 = REPO / "additional_resources" / "member1_evaluation_golden_dataset" / "pre-evaluation" / "handover_code" / "E1"
 
 
 def _load(name: str, path: Path):

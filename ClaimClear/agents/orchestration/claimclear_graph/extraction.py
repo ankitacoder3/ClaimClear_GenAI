@@ -18,8 +18,10 @@ engine's schema needs plain decimals and ISO dates, so it refused every such ext
 run of 17 Nov 2026). ``normalise`` walks the engine's own schema and fixes the *format only*: currency signs, commas
 and ``/-`` are removed, Indian day-first dates become ISO, ``null`` and unknown keys are dropped so defaults apply,
 enum values are matched case-insensitively, and a deduction printed with a minus sign on a field that cannot be
-negative is the deduction itself. Nothing is computed; anything it can't read is left as written, so the engine
-still refuses it and the graph takes the ``invalid_extraction`` edge.
+negative is the deduction itself. An amount written inside text ("Rs 20,000 credited") keeps its one printed
+amount, and an *optional* date that is not a date (a letter's "Admission ADM-26-001" reference) is left out, so the
+engine's default applies (for the claim's admission, it asks Q-ADMISSION). Nothing is computed; anything else it
+can't read is left as written, so the engine still refuses it and the graph takes the ``invalid_extraction`` edge.
 """
 
 from __future__ import annotations
@@ -87,6 +89,16 @@ def _number(text: str) -> Optional[str]:
     return cleaned if _PLAIN_NUMBER.match(cleaned) else None
 
 
+_MARKED_AMOUNT = re.compile(r"(?:₹|\bRs\.?|\bINR\b)\s*(\d[\d,]*(?:\.\d+)?)", re.I)
+
+
+def _marked_amount(text: str) -> Optional[str]:
+    """The one amount printed with a currency mark inside a phrase (``"Credit CN-006: INR 8,000"`` -> ``"8000"``);
+    ``None`` if there is none or more than one (which one is meant is not a format question)."""
+    found = {m.replace(",", "") for m in _MARKED_AMOUNT.findall(text)}
+    return found.pop() if len(found) == 1 else None
+
+
 def _date(text: str) -> Optional[str]:
     """An Indian (day-first) printed date as ISO; ``None`` if no known format fits."""
     t = re.sub(r"\s+", " ", text.strip().split("T")[0])
@@ -149,7 +161,8 @@ def normalise(value: Any, schema: dict, defs: Optional[dict] = None) -> Any:
     if not isinstance(value, str):
         return value
     if any(o.get("format") == "date" for o in opts):
-        return _date(value) or value
+        # optional and not a date (an ID or a phrase): left out so the default applies; required: left to refuse
+        return _date(value) or (_DROP if "null" in types else value)
     enums = [e for o in opts for e in o.get("enum", [])]
     if enums:
         key = value.strip().lower().replace(" ", "_").replace("-", "_")
@@ -162,7 +175,7 @@ def normalise(value: Any, schema: dict, defs: Optional[dict] = None) -> Any:
     if "boolean" in types and value.strip().lower() in ("yes", "no", "true", "false"):
         return value.strip().lower() in ("yes", "true")
     if {"number", "integer"} & types:
-        n = _number(value)
+        n = _number(value) or _marked_amount(value)
         if n is None:
             return value
         never_negative = any(o.get("minimum", -1) >= 0 for o in opts if o.get("type") in ("number", "integer"))

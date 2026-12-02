@@ -60,6 +60,14 @@ def test_a_different_policy_is_a_mismatch_not_a_lookalike(before):
     assert out["outcome"] == "policy_mismatch" and "AS-2025-999999" in out["trace"][0]
 
 
+@pytest.mark.parametrize("printed", ["", None, "  "])
+def test_a_policy_number_not_printed_is_taken_from_the_schedule(before, printed):
+    fn, _ = node_fn("policy_analyst")
+    out = run(fn({**before, "claim": {**before["claim"], "policy_no": printed}}))
+    assert out["route"] == "ok" and out["claim"]["policy_no"] == "AS-2025-100478"
+    assert "not printed" in out["trace"][0] and not any("lookalike" in f for f in out["security_flags"])
+
+
 def test_history_on_another_policy_is_a_mismatch(before, fx):
     other = [{"claim_id": "X1", "policy_no": "ZZ-1", "admission": "2025-08-01", "discharge": "2025-08-02",
               "paid_amount": 1000.0, "diagnosis": "", "procedure": "", "lines": []}]

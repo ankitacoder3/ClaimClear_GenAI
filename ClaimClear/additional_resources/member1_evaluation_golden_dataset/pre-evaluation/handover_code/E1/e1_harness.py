@@ -4,7 +4,7 @@
 ``review_e1`` (the chosen configuration, metered), and then runs its ``main`` with every other option as it is.
 
     cd ClaimClear                 (servers up: python start.py --servers-only; model in .env)
-    .venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_harness.py --bundle dev --config c1
+    .venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/e1_harness.py --bundle dev --config c1
     ... e1_harness.py RT-N-004 --config c0 --no-judge --out var/eval/e1/try
 
 ``--config c0|c1|c2`` (default ``CLAIMCLEAR_ARCHITECTURE``, else c2) and ``--out DIR`` (where the run goes; default
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Optional
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]                                   # ClaimClear/
+REPO = HERE.parents[4]                                   # ClaimClear/
 UI = REPO / "ui_chainlit"
 for p in (str(HERE), str(UI)):
     if p not in sys.path:

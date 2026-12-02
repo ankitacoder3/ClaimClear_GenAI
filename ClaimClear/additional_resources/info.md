@@ -26,7 +26,7 @@ point is the [main guide, `info.md`](../info.md) (what ClaimClear is, how to run
 | [member1_evaluation_golden_dataset/TM1_Checklist.md](member1_evaluation_golden_dataset/TM1_Checklist.md) | Member 1's progress checklist |
 | [member1_evaluation_golden_dataset/golden_dataset_docs/](member1_evaluation_golden_dataset/golden_dataset_docs) | Reference workbooks v1–v3 (old and new case IDs), the 17-case expansion, the Red Team plan and replacement rationale |
 | [member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/](member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc) | The members' experiment handovers (E1 architectures, E2 security on/off, E3 playbook, E4 signatures 1 and 2) |
-| [member1_evaluation_golden_dataset/handover_code/E1/](member1_evaluation_golden_dataset/handover_code/E1) | The E1 harness: C0 fixed workflow, C1 single agent, C2 the graph |
+| [member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/](member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1) | The E1 harness: C0 fixed workflow, C1 single agent, C2 the graph |
 | [member1_evaluation_golden_dataset/project_research/](member1_evaluation_golden_dataset/project_research) | Base-model shortlist and domain-specific model review |
 
 ## Member 2: knowledge, memory and tools

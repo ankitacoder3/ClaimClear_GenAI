@@ -1,7 +1,7 @@
 """E1, "does the agent justify its cost?": C0, C1 and C2 on the same frozen cases, repeated, in one table.
 
     cd ClaimClear                 (servers up: python start.py --servers-only; model: OPENROUTER_API_KEY or a local LLM)
-    .venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/handover_code/E1/e1_run.py --bundle dev
+    .venv-agents/Scripts/python additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/e1_run.py --bundle dev
     ... e1_run.py --bundle redteam                           # attacks + clean cases: attack success, false blocks
     ... e1_run.py RT-N-004 gen-dev-c1c12e --configs c0 c2 --repeats 1 --no-judge     # a quick check
     ... e1_run.py --aggregate var/eval/e1/<time>             # the table again from a finished run (no model calls)
@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Optional
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[3]                                   # ClaimClear/
+REPO = HERE.parents[4]                                   # ClaimClear/
 HARNESS = HERE / "e1_harness.py"                         # ui_judge_eval.py with the E1 switch, from outside
 OUT = REPO / "var" / "eval" / "e1"
 CONFIGS = ("c0", "c1", "c2")
