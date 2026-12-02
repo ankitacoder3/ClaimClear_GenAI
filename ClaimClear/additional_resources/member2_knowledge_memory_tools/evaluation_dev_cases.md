@@ -196,6 +196,18 @@ wording (`get_policy_wording` returns `not_reviewed`). The main limits match the
 (room 2% up to ₹5,000, ICU 5% up to ₹10,000, cataract 25% up to ₹40,000 per eye, ambulance ₹2,000,
 30/60 days). The longer waiting-period list there is 48 months, not 36.
 
+## On Complete_Dataset (2 December)
+
+The same runs over Member 1's master copy, mapped to the standard format by `scripts/complete_dataset.py`
+(`CLAIMCLEAR_DATASET=var/complete_dataset`, see the [dataset guide](dataset_guide.md#9-tools)):
+
+* **Development, 42 cases:** every case maps and the answer keys agree; 41 / 42 overall, 90 / 93 rows, 31 / 31
+  payable, 40 / 40 disputable, the graph identical to C0. The same as the standard split.
+* **Evaluation, 53 of 70 cases** (the 17 newest are left out, unseen): every verdict and row is the same as on the
+  standard split (40 / 53 overall, 136 / 164 rows, 42 / 45 disputable, graph = C0). Payable is 30 / 35 instead of
+  34 / 40 only because five answer keys now leave the payable open (`null`, Member 1's 29 November gold-file
+  review), so those cases are no longer scored on it; the local copy still had the earlier values.
+
 ## With an LLM reading the documents (30 November)
 
 The runs above read each case with the development stand-in. The graph runner can use the app's reader instead

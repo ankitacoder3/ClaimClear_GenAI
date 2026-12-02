@@ -39,7 +39,7 @@ from claimclear_tools import ClaimClearToolkit, signals
 from claimclear_graph import AuditLog, HumanApprovalGateway, Services, build_claimclear_graph, initial_state
 
 HERE = Path(__file__).resolve().parent
-RESULTS = HERE / "results"
+RESULTS = Path(__import__("os").environ["CLAIMCLEAR_RESULTS"]) if __import__("os").environ.get("CLAIMCLEAR_RESULTS") else HERE / "results"
 
 
 def c0_module():

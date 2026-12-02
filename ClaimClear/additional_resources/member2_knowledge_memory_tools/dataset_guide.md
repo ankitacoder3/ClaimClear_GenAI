@@ -215,10 +215,23 @@ flowchart LR
 | `.venv/Scripts/python.exe scripts/try_case_records.py development/dev_data/dataset/dev/cases/<case_id>` | one case through every case-records tool |
 | `.venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py` | every dev case through the whole application, scored ([results](evaluation_dev_cases.md)) |
 | `.venv/Scripts/python.exe development/dev_eval/memory_on_off/run.py` | the synthetic dev cases with memory on and off |
+| `.venv/Scripts/python.exe scripts/complete_dataset.py` | maps `Complete_Dataset` (Member 1's master copy, `CC_DEV_*` / `CC_EVAL_*`) to the standard format in `var/complete_dataset/` (not committed), see below |
+| `CLAIMCLEAR_DATASET=var/complete_dataset CLAIMCLEAR_SPLIT=dev CLAIMCLEAR_RESULTS=<folder> .venv-agents/Scripts/python.exe development/dev_eval/dev_cases/run.py` | the whole application over the mapped cases (the graph runner reads the same variables) |
 
 The servers read `development/dev_data/dataset` by default (`CLAIMCLEAR_DATASET_DIR`). case-records reads
 `development/dev_data/dataset/dev/reference` (`CLAIMCLEAR_REFERENCE_DIR`); point it at
 `development/dev_data/dataset/heldout/reference` for an evaluation run.
+
+**Testing on `Complete_Dataset`.** `scripts/complete_dataset.py` matches every `Complete_Dataset` case to its
+counterpart here (by the bill file and the letter text, or by the amounts printed on the bill where the documents
+were re-formatted) and writes a standard-format copy, keyed by the `CC_` IDs, to `var/complete_dataset/dev` and
+`.../heldout`. Documents and answer keys come from `Complete_Dataset` (the master copy); the policy records, claim
+history, document roles and, for synthetic cases, the printed fields the development stand-in reader uses come from
+the counterpart. Cases with no counterpart (the 17 newest evaluation cases, kept unseen for the final run) are left
+out, and so is the Red Team (scored on security behaviour by `ui_chainlit/ui_judge_eval.py`). It also reports where
+the two copies' answers differ. On 2 December all 42 development cases map and agree; the run over them gives the
+same results as the standard split (41 / 42 overall, 90 / 93 rows, 31 / 31 payable, 40 / 40 disputable, graph = C0
+on 42 / 42).
 
 ## 10. What the dev run shows
 

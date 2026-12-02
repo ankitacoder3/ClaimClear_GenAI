@@ -35,7 +35,9 @@ from engine.dataset import claim_from_invoice, claim_from_invoices, load_letter 
 from engine.models import BillLine, Claim, LetterRow, SettlementLetter  # noqa: E402
 from mcp_server.convert import claim_payload, letter_payload  # noqa: E402
 
-DATASET = REPO / "development" / "dev_data" / "dataset" # Project restrucrturing #1
+import os  # noqa: E402
+# CLAIMCLEAR_DATASET: another standard-format dataset (relative to the repository), as in run.py
+DATASET = (REPO / os.environ["CLAIMCLEAR_DATASET"]) if os.environ.get("CLAIMCLEAR_DATASET") else REPO / "development" / "dev_data" / "dataset"
 MONEY = re.compile(r"^-?\s*(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)\s*(?:/-)?$")
 DATE = re.compile(r"(\d{1,2}-[A-Z][a-z]{2}-\d{4}|\d{2}/\d{2}/\d{4}|\d{1,2} [A-Z][a-z]+ \d{4})")
 

@@ -253,7 +253,26 @@ async def remember(state):                     # after the critic passes
 
 ## Controls: consent, expiry, trimming
 
-The user-facing promises are in [additional_resources/member2_knowledge_memory_tools/memory_policy.md](memory_policy.md) (version `memory-policy-v1` = `POLICY_VERSION`); a test checks the page and the code agree.
+The user-facing promises are in [additional_resources/member2_knowledge_memory_tools/memory_policy.md](memory_policy.md) (version `memory-policy-v2` = `POLICY_VERSION`); a test checks the page and the code agree. Changing what memory keeps, or for how long, means a new version, and every user is asked again. The policy is written with India's Digital Personal Data Protection Act, 2023 in mind; it is not legal advice, and the capstone uses synthetic data only.
+
+### Where each memory-policy promise is enforced
+
+| Promise | Code (`memory/claimclear_memory/store.py`) | Test (`memory/tests/test_memory.py`) |
+|---|---|---|
+| Off until the user agrees; agreement to this version | `UserMemory.grant_consent`, `_check_consent`, `MemoryStore.session_memory` | `test_nothing_is_stored_without_consent`, `test_a_new_policy_version_needs_new_consent`, `test_session_memory_follows_consent_and_the_switch` |
+| Turning off deletes | `withdraw_consent(delete_data=True)` | `test_withdrawing_consent_deletes_by_default` |
+| See everything / delete everything | `export`, `forget` | `test_export_and_forget` |
+| Deletion times | `Retention` (730 / 365 / 365 days), `purge_expired`, `MemoryStore.purge_expired` | `test_expiry_*` |
+| Expired data never reaches an assistant | `context()` purges first | `test_context_purges_before_the_agents_see_it` |
+| Short summary, older claims without amounts | `context.build_context`, `context.render` | `test_older_claims_are_summarised_without_amounts`, `test_render_keeps_to_its_budget` |
+| No name; complaint text kept only as a hash | `remember_policy`, `update_grievance` | `test_policy_profile_is_stored_without_the_holders_name`, `test_grievance_lifecycle` |
+| Never calculates money; only tool results | `remember_claim` copies engine figures | `test_remember_claim_from_the_audit`, live round trip in `agents/toolkit` |
+| Other users never see it | `MemoryStore.for_user` | `test_users_never_see_each_other` |
+| Conversations: topics only, no amounts or contacts | `episodes.scrub`, `UserMemory.remember_conversation` | `test_scrub_removes_amounts_numbers_and_contacts`, `test_a_model_summary_is_scrubbed_too`, `test_only_the_users_questions_are_summarised` |
+| Conversations found by meaning, bounded | `UserMemory.recall`, `episodes.rank` | `test_recall_finds_the_relevant_conversation`, `test_unrelated_questions_recall_nothing`, `test_episodes_are_capped` |
+| Conversations expire, are exported and forgotten | `Retention.episode_days`, `purge_expired`, `export`, `forget` | `test_episodes_expire`, `test_episodes_are_exported_and_forgotten` |
+| Page and code agree | `POLICY_VERSION`, `Retention` defaults | `test_memory_policy_page_matches_the_code` |
+
 
 ### Consent
 

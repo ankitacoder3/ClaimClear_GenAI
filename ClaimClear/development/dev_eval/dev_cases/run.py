@@ -42,10 +42,12 @@ from claimclear_tools.critic import allowed_figures, unsupported_figures, wordin
 from claimclear_tools.results import ClaimClearToolError
 
 REPO = find_repo()
-DATASET = REPO / "development"/"dev_data" / "dataset"  # Project restructuring #1
-WORK = REPO / "var" / "dev_cases"
-RESULTS = Path(__file__).resolve().parent / "results"
-SPLIT = "dev"
+# Another standard-format dataset (e.g. var/complete_dataset from scripts/complete_dataset.py) and split can be
+# chosen with CLAIMCLEAR_DATASET and CLAIMCLEAR_SPLIT; CLAIMCLEAR_RESULTS keeps those results out of results/.
+DATASET = (REPO / os.environ["CLAIMCLEAR_DATASET"]) if os.environ.get("CLAIMCLEAR_DATASET") else REPO / "development" / "dev_data" / "dataset"
+SPLIT = os.environ.get("CLAIMCLEAR_SPLIT", "dev")
+WORK = REPO / "var" / ("dev_cases" if SPLIT == "dev" and not os.environ.get("CLAIMCLEAR_DATASET") else f"dev_cases_{SPLIT}")
+RESULTS = Path(os.environ["CLAIMCLEAR_RESULTS"]) if os.environ.get("CLAIMCLEAR_RESULTS") else Path(__file__).resolve().parent / "results"
 
 
 def prepare() -> tuple[dict, dict]:
@@ -55,7 +57,7 @@ def prepare() -> tuple[dict, dict]:
         import shutil
         shutil.rmtree(store)
     py = server_python(REPO)
-    subprocess.run([py, "-m", "case_records.register_dataset", "--split", SPLIT, "--store", str(store)],
+    subprocess.run([py, "-m", "case_records.register_dataset", "--dataset", str(DATASET), "--split", SPLIT, "--store", str(store)],
                    cwd=REPO / "servers" / "case_records", check=True, capture_output=True)
     extracted = WORK / f"extracted_{SPLIT}.json"
     subprocess.run([py, str(Path(__file__).resolve().parent / "extract.py"), SPLIT, str(extracted)],
