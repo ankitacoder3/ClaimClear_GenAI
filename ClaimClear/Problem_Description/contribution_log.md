@@ -33,7 +33,7 @@ One section per team member; each adds their own rows.
 
 | Dates | Area | Contribution | Evidence |
 |---|---|---|---|
-| 18–21 Nov | Data | Synthetic case generator: recipes → claim documents with answers; the red-team attacks and clean cases | [generator](../additional_resources/generate_data/generator/), [red-team cases](../additional_resources/generate_data/data/redteam/) |
+| 18–21 Nov | Data | Synthetic case generator: recipes → claim documents with answers; the red-team dev test cases and clean cases | [generator](../additional_resources/generate_data/generator/), [red-team cases](../additional_resources/generate_data/data/redteam/) |
 | 20 Nov | UI | Chat UI on Chainlit: uploads, streaming answers, each review step, approval buttons | [app.py](../ui_chainlit/app.py), [why Chainlit](../additional_resources/member4_ui_security_deployment/ui_options.md) |
 | 21–22 Nov | UI eval | Cases through the chat's real path, graded by an LLM judge + fixed checks; bundles, parallel runs, history, LangSmith; gap analysis (13 mismatches, 8 error classes) | [ui_judge_eval.py](../ui_chainlit/ui_judge_eval.py), [history](../ui_chainlit/eval_history.csv), [analysis](../additional_resources/member4_ui_security_deployment/2026-11-22_ui_eval_analysis.md) |
 | 22 Nov | Threat model | One page: assets, attackers, lethal trifecta, each threat with its defence and test | [threat_model.md](../additional_resources/member4_ui_security_deployment/threat_model.md) |

@@ -1,0 +1,3 @@
+PASSED tests/test_orchestration_layer.py::test_permission_hook_accepts_dict_requests_and_missing_ids
+PASSED tests/test_graph_live.py::test_hook1_on_real_mcp_tools
+PASSED tests/test_units.py::test_permission_hook_in_a_toolnode

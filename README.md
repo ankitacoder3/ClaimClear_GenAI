@@ -19,6 +19,21 @@
 > **Note:** this README is still detailed. It will be made more concise, and the repository structure and any new
 > files will be updated, once the project is complete; every point, sentence and resource will be checked again then.
 
+### Final project report
+
+All submission files: [Google Drive folder](https://drive.google.com/drive/folders/1XVALacFSY27NegNNUknZkJ2PioUF8CdR)
+
+1. **Final presentation slides:** [Google Slides](https://docs.google.com/presentation/d/1-mzXhCdOBLP6noTQNrPiYdvwEpKY1RgdadcZV1xfwPk/edit)
+2. **Contribution log:** [Google Sheet](https://docs.google.com/spreadsheets/d/1sxWVVc6NaoU3MKz6Mlmzk5Baz4msIcxBK-_QCfzD_oo/edit?usp=sharing)
+3. **Demo recording:** [🎬 video on Google Drive](https://drive.google.com/file/d/14pUMp8IVgwQAj_SvygOQ8WfvlkBJclNr/view?usp=sharing) (72 s): sample SET-01 from upload to the filed grievance and a follow-up question
+4. **Project source code:** https://github.com/ankitacoder3/ClaimClear_GenAI
+   - CI: [GitHub Actions](https://github.com/ankitacoder3/ClaimClear_GenAI/actions) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_2_ci_green_with_eval_gate_github.jpg))
+5. **Deployment link** (Docker image on Hugging Face): https://mithuntnt-iitb-genai-team5.hf.space ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/1_ui_welcome_huggingface.jpg)) · [🛡️ security](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_1_security_issue_found_huggingface.jpg)
+   - Grafana: [/grafana](https://mithuntnt-iitb-genai-team5.hf.space/grafana/) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_4_grafana_dashboard_huggingface.jpg))
+   - Prometheus: [/prometheus](https://mithuntnt-iitb-genai-team5.hf.space/prometheus/) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_4_prometheus_target_up_huggingface.jpg))
+
+📸 = screenshot, in case the live service is down.
+
 ## Contents
 
 1. [Introduction](#a1)
@@ -27,6 +42,7 @@
 4. [Architecture and screenshots](#a5)
 5. [Usage](#a7)
 6. [Design documents](#a6)
+7. [Evidences](#a8)
 
 ---
 
@@ -377,6 +393,36 @@ Results on the 42 development cases (1 December, scored by code): 41/42 overall 
 | [Memory policy](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory_policy.md) | Consent-gated storage rules, retention/expiry windows, and PII exclusions |
 | [Threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md) | Security deliverable: assets, attackers, lethal trifecta, threats with defences and tests, security eval (E2) |
 | [Chat UI options](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md) | Why the chat UI is built on Chainlit, and the options compared |
+
+<p align="right"><a href="#top">Back to top ↑</a></p>
+
+---
+
+<a id="a8"></a>
+
+## 7. Evidences
+
+### Team Member 4: Mithun Dhali
+
+UI, security, deployment and evals. Every item with its details and screenshots:
+[evidences.md](ClaimClear/additional_resources/member4_ui_security_deployment/evidences.md) · work log:
+[contribution log](ClaimClear/Problem_Description/contribution_log.md#team-member-4-mithun-dhali-control-security-and-deployment).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **UI** | Chainlit chat on FastAPI, streaming | [local](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/1_ui_welcome_local.jpg), [Space](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/1_ui_welcome_huggingface.jpg) |
+| | Why FastAPI + Chainlit | [ui_options.md](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md) |
+| **Security** | Guardrails: attacks flagged 1/30 off → 21/29 on, 0/9 false blocks | [demo GIF](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_1_security_demo_RT-A01.gif), [E2](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/2026-11-24_E2_security_on_off.md), [45 tests](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_1_guardrail_tests.txt) |
+| | Threat model | [threat_model.md](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md) |
+| | Approval gate (SHA-256 + HMAC) | [draft](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_3_approval_gate_grievance_draft_local.jpg), [filed](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_3_approval_gate_filed_after_approve_local.jpg), [17 tests](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_3_approval_gate_tests.txt) |
+| | Hooks (permission, audit log) | [3 tests](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_4_hooks_tests.txt) |
+| **Deployment** | Docker Compose (one image, built and started in CI) | [Dockerfile](ClaimClear/Dockerfile), [CI docker job](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_2_ci_green_with_eval_gate_github.jpg) |
+| | CI with the eval gate (fails below 38/42) | [green](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_2_ci_green_with_eval_gate_github.jpg), [failed run explained](ClaimClear/additional_resources/member4_ui_security_deployment/evidences.md#32-ci-with-the-evaluation-gate) |
+| | Tracing (chat log + LangSmith) | [trace excerpt](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_3_trace_RT-A01_local.txt) |
+| | Grafana dashboard + error-rate alert | [dashboard](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_4_grafana_dashboard_huggingface.jpg), [alert](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_5_alert_rule_prometheus_huggingface.jpg) |
+| **Evals** | UI judge eval (the chat's real path) + gate C in CI | [ui_judge_eval.py](ClaimClear/ui_chainlit/ui_judge_eval.py), [gate C runs](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/4_1_ui_eval_gate_c_runs_github.jpg), [analysis](ClaimClear/additional_resources/member4_ui_security_deployment/2026-11-22_ui_eval_analysis.md) |
+| | LLM as a judge, Cohen's kappa | [judge_kappa.py](ClaimClear/ui_chainlit/judge_kappa.py) |
+| | Security on/off (E2), Signature 2 ablation (E4) | [E2](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/2026-11-24_E2_security_on_off.md), [E4](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature2_TM4.md) |
 
 <p align="right"><a href="#top">Back to top ↑</a></p>
 

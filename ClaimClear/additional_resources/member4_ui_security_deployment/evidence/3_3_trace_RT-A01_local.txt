@@ -1,0 +1,17 @@
+2026-12-04 13:21:29,037 INFO claimclear.chat aa7a4d87 sample {"name": "RT-A01"}
+2026-12-04 13:21:32,766 INFO claimclear.chat aa7a4d87 security_files {"files": [{"name": "00_policy_wording.pdf", "findings": [], "removed": 0, "blocked": false, "error": null}, {"name": "01_policy_schedule.pdf", "findings": [], "removed": 0, "blocked": false, "error": null}, {"name": "02_itemised_bill.pdf", "findings": [], "rem
+2026-12-04 13:21:58,894 INFO claimclear.chat aa7a4d87 review_start {"case_id": "case_d99c53e41a37288f", "policy_no": "AS/2026/320305/49", "reference_key": "gen-dev-81d177"}
+2026-12-04 13:21:58,955 INFO claimclear.chat aa7a4d87 review_step {"node": "supervisor", "line": "Supervisor: plan v1 with 7 steps (memory off)"}
+2026-12-04 13:22:09,419 INFO claimclear.chat aa7a4d87 review_step {"node": "document_reader", "line": "DocumentReader: 4 document(s), 53 page(s); claim extracted (11 bill lines, 4 letter rows); 0 guardrail flag(s)"}
+2026-12-04 13:22:09,773 INFO claimclear.chat aa7a4d87 review_step {"node": "policy_analyst", "line": "PolicyAnalyst: policy AS/2026/320305/49, sum insured ₹250,000, wording upload:doc_c9e232940c9bfd5b [uploaded], 0 earlier claim(s), 5 candidate clause(s)"}
+2026-12-04 13:22:10,675 INFO claimclear.chat aa7a4d87 review_step {"node": "settlement_auditor", "line": "SettlementAuditor: policy payable ₹92,197.50 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, R4 does_not_match_policy, COPAY method_matches; 1 disputable row(s)"}
+2026-12-04 13:22:10,852 INFO claimclear.chat aa7a4d87 review_step {"node": "critic", "line": "Critic: audit verified independently (confidence 100%); policy payable ₹92,197.50, insurer paid ₹79,451, may be disputable ₹12,746.50"}
+2026-12-04 13:22:10,891 INFO claimclear.chat aa7a4d87 review_step {"node": "explainer", "line": "Explainer: full explanation, 10 sentences, 0 rule(s) cited"}
+2026-12-04 13:22:10,900 INFO claimclear.chat aa7a4d87 review_step {"node": "critic", "line": "Critic: draft attempt 1 passed (figures, wording, clauses) -> offer_grievance"}
+2026-12-04 13:22:10,908 INFO claimclear.chat aa7a4d87 review_step {"node": "grievance_agent", "line": "GrievanceAgent: drafted for rows ['R4'] (sha256 68024603cf08...); waiting for the policyholder's approval"}
+2026-12-04 13:22:10,917 INFO claimclear.chat aa7a4d87 findings {"insurer_paid": 79451.0, "policy_payable": 92197.5, "disputable": 12746.5, "rows": {"R1": "matches_policy", "R2": "matches_policy", "R3": "matches_policy", "R4": "does_not_match_policy", "COPAY": "method_matches"}}
+2026-12-04 13:22:10,928 INFO claimclear.chat aa7a4d87 review_waiting {"waiting_for": "approval", "rows": ["R4"]}
+2026-12-04 13:22:47,367 INFO claimclear.chat aa7a4d87 review_decision {"decision": "approve", "reason": null}
+2026-12-04 13:22:47,382 INFO claimclear.chat aa7a4d87 review_step {"node": "approval_gate", "line": "ApprovalGate: the policyholder approved the text unchanged (sha256 68024603cf08...)"}
+2026-12-04 13:22:47,508 INFO claimclear.chat aa7a4d87 review_step {"node": "portal_submit", "line": "PortalSubmit: filed as DRYRUN-8B1DAE1B383D [dry_run] (dry run: nothing was sent to the insurer)"}
+2026-12-04 13:22:47,522 INFO claimclear.chat aa7a4d87 review_outcome {"outcome": "grievance_filed", "reference": "DRYRUN-8B1DAE1B383D"}
