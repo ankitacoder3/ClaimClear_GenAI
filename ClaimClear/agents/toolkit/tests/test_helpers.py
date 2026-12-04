@@ -100,6 +100,7 @@ def test_rows_to_audit():
     assert signals.rows_to_audit({"rows": [{"row_id": "R1"}], "copay_amount": 10, "letter_type": "settlement"}) == ["R1", "COPAY"]
     assert signals.rows_to_audit({"rows": [], "letter_type": "rejection"}) == ["REJECTION"]
     assert signals.rows_to_audit({"rows": [{"row_id": "R1"}], "copay_amount": None}) == ["R1"]
+    assert signals.rows_to_audit({"rows": [{"particulars": "missing id"}, {"row_id": ""}]}) == []
 
 
 def test_after_row_audit():

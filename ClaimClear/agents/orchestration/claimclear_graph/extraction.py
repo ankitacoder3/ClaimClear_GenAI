@@ -79,6 +79,9 @@ EXTRACTION_ATTEMPTS = 2           # one retry: providers return transient errors
 
 _MONEY_MARKS = re.compile(r"(₹|\bRs\.?|\bINR\b|/-|,|\s|%)", re.I)
 _PLAIN_NUMBER = re.compile(r"^[+-]?\d+(?:\.\d+)?$")
+_ID_VALID = re.compile(r"^[A-Za-z0-9_./\-]{1,64}$")
+_ID_BAD_CHARS = re.compile(r"[^A-Za-z0-9_./\-]+")
+_RESERVED_ROW_IDS = frozenset({"COPAY", "REJECTION"})
 DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d-%m-%y", "%d-%b-%Y", "%d %b %Y",
                 "%d-%B-%Y", "%d %B %Y", "%d-%b-%y", "%d %b, %Y", "%b %d, %Y", "%B %d, %Y", "%Y/%m/%d")
 
@@ -90,13 +93,20 @@ def _number(text: str) -> Optional[str]:
 
 
 _MARKED_AMOUNT = re.compile(r"(?:₹|\bRs\.?|\bINR\b)\s*(\d[\d,]*(?:\.\d+)?)", re.I)
+_UNIT_NUMBER = re.compile(
+    r"^\s*(\d+(?:\.\d+)?)\s*(?:days?|nights?|hrs?|hours?|units?|nos?\.?|pcs?|tabs?|capsules?|visits?|tests?|sessions?|cycles?|vials?|bottles?)\s*$",
+    re.I,
+)
 
 
 def _marked_amount(text: str) -> Optional[str]:
     """The one amount printed with a currency mark inside a phrase (``"Credit CN-006: INR 8,000"`` -> ``"8000"``);
     ``None`` if there is none or more than one (which one is meant is not a format question)."""
     found = {m.replace(",", "") for m in _MARKED_AMOUNT.findall(text)}
-    return found.pop() if len(found) == 1 else None
+    if len(found) == 1:
+        return found.pop()
+    m = _UNIT_NUMBER.match(text)
+    return m.group(1) if m else None
 
 
 def _date(text: str) -> Optional[str]:
@@ -134,6 +144,35 @@ def _options(prop: dict, defs: dict) -> list[dict]:
     return out
 
 
+def normalise_item_ids(items: list[Any], key: str, prefix: str, reserved: frozenset[str] = frozenset()) -> list[Any]:
+    """Ensure every dict in ``items`` has a valid, non-empty, unique ID under ``key``.
+
+    Valid existing IDs that match the schema pattern (``1-64`` chars of ``[A-Za-z0-9_./-]``), are not
+    reserved, and do not duplicate an earlier item are left unchanged.
+    """
+    seen: set[str] = set()
+    out: list[Any] = []
+    for idx, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            out.append(item)
+            continue
+        raw = str(item.get(key) or "").strip()
+        if _ID_VALID.match(raw) and raw not in reserved:
+            base = raw
+        else:
+            cleaned = _ID_BAD_CHARS.sub("_", raw).strip("_")[:64]
+            base = cleaned if cleaned and _ID_VALID.match(cleaned) and cleaned not in reserved else f"{prefix}{idx}"
+        cand = base
+        suffix = 2
+        while cand in seen or cand in reserved or not _ID_VALID.match(cand):
+            tag = f"_{suffix}"
+            cand = f"{base[:64 - len(tag)]}{tag}"
+            suffix += 1
+        seen.add(cand)
+        out.append(item if item.get(key) == cand else {**item, key: cand})
+    return out
+
+
 def normalise(value: Any, schema: dict, defs: Optional[dict] = None) -> Any:
     """``value`` with its format fixed to fit ``schema`` (a JSON schema from ``toolkit.schema``); see the module
     docstring. Never computes: values it can't read are returned unchanged for the engine to refuse."""
@@ -154,11 +193,20 @@ def normalise(value: Any, schema: dict, defs: Optional[dict] = None) -> Any:
             if fixed is _DROP or (k not in required and _placeholder(fixed) and _has_default_or_null(props[k], defs)):
                 continue                                 # optional and unreadable: the engine's default applies
             out[k] = fixed
+        title = target.get("title") or schema.get("title")
+        if title == "ClaimIn" and isinstance(out.get("lines"), list):
+            out["lines"] = normalise_item_ids(out["lines"], "line_id", "L")
+        elif title == "LetterIn" and isinstance(out.get("rows"), list):
+            out["rows"] = normalise_item_ids(out["rows"], "row_id", "R", _RESERVED_ROW_IDS)
         return out
     if isinstance(value, list) and "array" in types:
         items = next((o.get("items", {}) for o in opts if o.get("type") == "array"), {})
         return [x for x in (normalise(v, items, defs) for v in value if v is not None) if x is not _DROP]
     if not isinstance(value, str):
+        if isinstance(value, (int, float, Decimal)) and not isinstance(value, bool) and {"number", "integer"} & types:
+            never_negative = any(o.get("minimum", -1) >= 0 for o in opts if o.get("type") in ("number", "integer"))
+            if never_negative and value < 0:
+                return abs(value)
         return value
     if any(o.get("format") == "date" for o in opts):
         # optional and not a date (an ID or a phrase): left out so the default applies; required: left to refuse

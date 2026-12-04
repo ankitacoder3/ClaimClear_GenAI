@@ -214,7 +214,7 @@ async def _per_file(reader: Any, schema: dict, claim: dict, documents: list[dict
         totals.append(ex._dec(part.get("printed_total")))
     if not lines:
         return None
-    joined = {**claim, "lines": lines}
+    joined = {**claim, "lines": ex.normalise_item_ids(lines, "line_id", "L")}
     if len(files) > 1 and all(t is not None for t in totals):      # each file's own printed total, added up
         joined["printed_total"] = str(sum(totals, Decimal(0)))
     return joined

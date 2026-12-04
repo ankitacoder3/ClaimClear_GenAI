@@ -42,6 +42,14 @@ def test_impossible_claim_goes_back_to_the_reader(before):
     assert out["outcome"] == "invalid_extraction" and out["route"] == "send_back_to_document_reader"
 
 
+def test_invalid_letter_row_goes_back_to_the_reader(before):
+    def bad(case, letter, row_id, h=None):
+        raise tool_error("reproduce_deduction", "INVALID_ARGUMENTS", "letter.rows.0.amount must be >= 0")
+    fn, _ = node_fn("settlement_auditor", overrides={"reproduce_deduction": bad})
+    out = run(fn(before))
+    assert out["outcome"] == "invalid_extraction" and out["route"] == "send_back_to_document_reader"
+
+
 def test_engine_outage_is_a_tool_error(before):
     def bad(case):
         raise tool_error("expected_settlement", "CASE_NOT_FOUND")

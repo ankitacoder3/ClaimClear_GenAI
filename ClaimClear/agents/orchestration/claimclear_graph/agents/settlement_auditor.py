@@ -19,6 +19,12 @@ from ..state import OUTCOME_INVALID_EXTRACTION, OUTCOME_TOOL_ERROR, STAGE_AUDIT_
 from .common import ANSWERABLE, gather_calls, stop
 
 
+def _tool_stop(exc: ClaimClearToolError) -> dict:
+    """Map INVALID_ARGUMENTS from any engine tool to invalid_extraction so the run goes back to the reader."""
+    outcome = OUTCOME_INVALID_EXTRACTION if exc.info.code == "INVALID_ARGUMENTS" else OUTCOME_TOOL_ERROR
+    return stop(exc, "SettlementAuditor", outcome)
+
+
 def make(services: Services) -> dict:
     async def settlement_auditor(state: GraphState) -> dict:
         tk = services.tools_for(SETTLEMENT_AUDITOR)
@@ -27,8 +33,7 @@ def make(services: Services) -> dict:
         try:
             settlement = await tk.expected_settlement(case)
         except ClaimClearToolError as exc:
-            outcome = OUTCOME_INVALID_EXTRACTION if exc.info.code == "INVALID_ARGUMENTS" else OUTCOME_TOOL_ERROR
-            return stop(exc, "SettlementAuditor", outcome)
+            return _tool_stop(exc)
         if signals.after_settlement(settlement) == signals.ASK_USER:
             ask = [q for q in signals.questions_to_ask(settlement)
                    if q["question_id"] in ANSWERABLE and q["question_id"] not in answers]
@@ -64,7 +69,7 @@ def make(services: Services) -> dict:
         try:
             results = await gather_calls(audit(r) for r in signals.rows_to_audit(letter))
         except ClaimClearToolError as exc:
-            return stop(exc, "SettlementAuditor")
+            return _tool_stop(exc)
         rows = {row_id: row for row_id, row, _ in results if row is not None}
         replanned = [row_id for row_id, row, again in results if again]
         questions = signals.questions_to_ask(settlement, rows.values())

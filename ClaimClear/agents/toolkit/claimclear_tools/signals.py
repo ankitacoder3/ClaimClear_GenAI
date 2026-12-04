@@ -97,7 +97,7 @@ def after_settlement(settlement: dict) -> str:
 
 def rows_to_audit(letter: dict) -> list[str]:
     """Row IDs to pass to ``reproduce_deduction``: the letter's rows, plus COPAY or REJECTION when present."""
-    ids = [r["row_id"] for r in letter.get("rows", [])]
+    ids = [r["row_id"] for r in letter.get("rows", []) if isinstance(r, dict) and r.get("row_id")]
     if letter.get("letter_type") == "rejection":
         ids.append("REJECTION")
     elif letter.get("copay_amount") is not None:

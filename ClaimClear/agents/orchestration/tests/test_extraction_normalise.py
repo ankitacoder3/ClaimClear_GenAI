@@ -228,3 +228,36 @@ def test_a_reading_that_adds_up_is_not_asked_again():
     llm = Scripted([good], [GOOD_LETTER])
     out = run(llm_extractor(llm)(TK(), "c", DOCS, PAGES))
     assert len(llm.prompts) == 2 and out["checks"]["bill"] == {"found": [], "left": []}
+
+
+def test_numeric_negative_deduction_is_normalised_to_positive():
+    letter = normalise({"letter_id": "L1", "letter_type": "settlement", "claimed_amount": 1000, "paid_amount": 950,
+                        "rows": [{"row_id": "R1", "particulars": "Non-payable", "amount": -50}]},
+                       schema("LetterIn"))
+    assert letter["rows"][0]["amount"] == 50
+
+
+def test_bill_and_letter_item_ids_are_repaired_and_deduplicated():
+    claim = normalise({"claim_id": "C1", "lines": [
+        {"description": "Missing ID", "amount": "100"},
+        {"line_id": "Line 1 (Room)", "description": "Bad pattern", "amount": "200"},
+        {"line_id": "L2", "description": "Valid kept", "amount": "300"},
+        {"line_id": "L2", "description": "Duplicate ID", "amount": "400"},
+    ]}, schema("ClaimIn"))
+    assert [x["line_id"] for x in claim["lines"]] == ["L1", "Line_1_Room", "L2", "L2_2"]
+
+    letter = normalise({"letter_id": "L1", "letter_type": "settlement", "claimed_amount": "500", "paid_amount": "100",
+                        "rows": [
+                            {"row_id": "", "particulars": "Blank row id", "amount": "100"},
+                            {"particulars": "Missing row id", "amount": "100"},
+                            {"row_id": "COPAY", "particulars": "Reserved row id", "amount": "200"},
+                        ]}, schema("LetterIn"))
+    assert [x["row_id"] for x in letter["rows"]] == ["R1", "R2", "R3"]
+
+
+def test_qty_with_unit_word_keeps_number():
+    claim = normalise({"claim_id": "C1", "lines": [
+        {"line_id": "L1", "description": "Room", "amount": "10000", "qty": "2 nights"},
+        {"line_id": "L2", "description": "ICU", "amount": "24000", "qty": "3 days"},
+    ]}, schema("ClaimIn"))
+    assert [x["qty"] for x in claim["lines"]] == ["2", "3"]
