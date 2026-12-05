@@ -132,8 +132,10 @@ def judge_llm(app: dict):
         return app["llm"]
     from langchain_openai import ChatOpenAI
     from claimclear_graph.chat import OPENROUTER_URL
+    # a grade is short and the cap stops runaways; reasoning judges (Qwen, GLM) think first and need ~8000
+    cap = int(os.environ.get("CLAIMCLEAR_JUDGE_MAX_TOKENS") or 2000)
     return ChatOpenAI(model=os.environ.get("CLAIMCLEAR_JUDGE_MODEL") or JUDGE_MODEL, api_key=key,
-                      base_url=OPENROUTER_URL, temperature=0, max_tokens=2000)   # a grade is short; stops runaways
+                      base_url=OPENROUTER_URL, temperature=0, max_tokens=cap)
 
 
 async def judge(llm, exp: Expected, got: dict) -> dict:
