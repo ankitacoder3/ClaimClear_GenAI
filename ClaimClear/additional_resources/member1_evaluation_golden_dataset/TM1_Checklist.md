@@ -30,11 +30,14 @@
 
 ## Stage 3 — Evaluation, Analysis and Reporting
 
-10. Execute automated Golden Evaluation and Red Team runs, including sanity checks. ⬜
-11. Analyze results, metrics and failure patterns; complete the final Red Team assessment. ⬜
-12. Complete the two evaluation submission documents. ⬜
+10. Execute automated Golden Evaluation and Red Team runs, including sanity checks. ✅  
+   (All 70 Golden Evaluation cases on the baseline, E2, E3 and E4 Signature 2 arms, E1 C0 on 46 and C1 on 2; a 46-case repeat to measure run-to-run noise; 28 of 38 Red Team cases with defences on and off; results in `CC_Evaluation/results`)
+11. Analyze results, metrics and failure patterns; complete the final Red Team assessment. ✅  
+   (Results per experiment, failure analysis and the Red Team assessment in `CC_Evaluation/Evaluation_Report.md` §5–§8)
+12. Complete the two evaluation submission documents. ✅  
+   (`CC_Evaluation/Evaluation_Report.md` and `CC_Evaluation/Experiment_Log.md`)
 
-**Status: PENDING**
+**Status: COMPLETED**
 
 ## Stage 4 — Project Closure
 
