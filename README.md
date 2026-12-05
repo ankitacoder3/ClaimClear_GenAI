@@ -115,6 +115,13 @@ cd ClaimClear_GenAI
 cd ClaimClear
 ```
 
+*First Need to set Open Router Key, and check usage in follow ups
+```bash
+python start.py --set-openrouter-key
+python start.py --check-openrouter
+```
+
+
 2. **Start it with one command** (from the `ClaimClear` folder)
 
 | System | Command |
