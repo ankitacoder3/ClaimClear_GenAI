@@ -99,7 +99,7 @@ ClaimClear_GenAI/
 | Money | Python `Decimal` arithmetic in the settlement engine; no LLM computes a figure |
 | Retrieval | BM25 + dense vectors (bge-m3 or an offline hashing embedder) fused with Reciprocal Rank Fusion; pgvector in production |
 | Documents | PyMuPDF, Tesseract OCR |
-| Memory | Long-term and episodic memory (SQLite or PostgreSQL), consent-gated, scrubbed summaries |
+| Memory | Long-term and episodic memory (SQLite or PostgreSQL), consent-gated, scrubbed summaries ([memory policy](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory_policy.md)) |
 | Storage | SQLite by default; PostgreSQL + pgvector + MinIO optional |
 | Models | OpenRouter (default `openai/gpt-4.1-mini`) or any local LLM (Ollama / LM Studio / llama.cpp) |
 | Web UI | **Chainlit** chat UI (selected: [why](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md)): uploads, streaming answers, review steps; **the default** (`start.py` opens it; Docker serves it on port 80). The original Starlette single-page app (UI1) opens only with `start.py --ui1` |
@@ -373,6 +373,8 @@ Results on the 42 development cases (1 December, scored by code): 41/42 overall 
 
 | Document | What it covers |
 |---|---|
+| [Code walkthrough](ClaimClear/additional_resources/shared/code_walkthrough.md) | File-by-file architecture review and numbered step-by-step trace of `SET-02` and `SET-01` |
+| [Memory policy](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory_policy.md) | Consent-gated storage rules, retention/expiry windows, and PII exclusions |
 | [Threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md) | Security deliverable: assets, attackers, lethal trifecta, threats with defences and tests, security eval (E2) |
 | [Chat UI options](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md) | Why the chat UI is built on Chainlit, and the options compared |
 

@@ -23,3 +23,6 @@ var/
 # Chainlit writes these wherever it is started (config, translations, uploads)
 .chainlit/
 .files/
+
+# Local slide decks (kept outside git)
+*.pptx

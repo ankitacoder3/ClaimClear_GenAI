@@ -35,7 +35,7 @@ AGENT_GUIDE: dict[str, tuple[str, str, str]] = {
     "settlement_auditor": (
         "Settlement Auditor — Checks Every Deduction",
         "Calculates what your policy should pay and reproduces each deduction on the insurer's letter.",
-        "Runs deterministic Decimal arithmetic in the Settlement Engine across 51 calculation methods.",
+        "Runs deterministic Decimal arithmetic in the Settlement Engine across 52 calculation methods.",
     ),
     "ask_user": (
         "Clarification Check — Requests Missing Info",

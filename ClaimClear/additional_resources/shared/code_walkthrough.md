@@ -27,6 +27,7 @@ Part E lists every review finding and what was done about it, with the test that
   * B4. MCP servers (`servers/`)
   * B5. Memory (`memory/claimclear_memory`)
   * B6. Evaluation, examples and tests
+  * B7. Web UI & Security (`ui_chainlit/`, `security/`)
 * Part C: simple example, SET-02 (clean settlement)
 * Part D: complex example, SET-01 (dispute, critic, approval gate, filing)
 * Part E: review findings and what was done
@@ -39,13 +40,14 @@ Part E lists every review finding and what was done about it, with the test that
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ 4. APP (Member 4, not in this repo)                      │
-│    upload · screens · approval button                    │
+│ 4. WEB UI & SECURITY  (Mithun)                           │
+│    ui_chainlit/ · security/                              │
+│    Chainlit UI2 · input guards · scrub · approval gate   │
 └────────────────────────────┬─────────────────────────────┘
                              │ case_id, claim, letter,
                              │ the user's decisions
 ┌────────────────────────────▼─────────────────────────────┐
-│ 3. MULTI-AGENT GRAPH  (Member 3)                         │
+│ 3. MULTI-AGENT GRAPH  (Shashwat)                         │
 │    agents/orchestration/claimclear_graph                 │
 │    supervisor → document_reader → policy_analyst →       │
 │    settlement_auditor → critic ⇄ explainer →             │
@@ -54,7 +56,7 @@ Part E lists every review finding and what was done about it, with the test that
                              │ typed calls, e.g.
                              │ await tk.expected_settlement(case)
 ┌────────────────────────────▼─────────────────────────────┐
-│ 2. TOOLKIT  (Member 2)                                   │
+│ 2. TOOLKIT  (Deepshikha)                                 │
 │    agents/toolkit/claimclear_tools                       │
 │    one MCP session per server · per-agent tool table ·   │
 │    signals · critic checks                               │
@@ -62,7 +64,7 @@ Part E lists every review finding and what was done about it, with the test that
                              │ MCP (stdio child processes,
                              │ or HTTP)
 ┌────────────────────────────▼─────────────────────────────┐
-│ 1. MCP SERVERS  servers/  (Member 2)                     │
+│ 1. MCP SERVERS  servers/  (Deepshikha)                   │
 │    settlement-engine 8101 · case-records 8102 ·          │
 │    policy-kb 8103 · insurer-portal 8104 ·                │
 │    document-reader 8105                                  │
@@ -82,7 +84,7 @@ memory/ (per-user long-term memory)
 | **Letter** (`LetterIn`) | The insurer's settlement letter: claimed, paid, co-pay, and the deduction **rows** (R1, R2, …) |
 | **Row audit** | The engine's verdict on one letter row: what the insurer deducted, what the policy allows, which calculation method the insurer used |
 | **Verdict** | `matches_policy`, `does_not_match_policy`, `method_matches` (right method, insurer's figures), `not_verifiable` |
-| **Hypothesis** | One of the engine's 41 documented ways an insurer might compute a deduction; the engine tests them to find the one the insurer used |
+| **Hypothesis** | One of the engine's 52 documented ways an insurer might compute a deduction (22 correct, 30 known wrong); the engine tests them to find the one the insurer used |
 | **Disputable amount** | What the policy says should have been paid, minus what was paid, counting only what can be shown to be wrong |
 | **Node** | One step of the graph (an "agent"): an async Python function that reads the state and returns changes to it |
 | **State** | The dictionary that travels through the graph (`GraphState`), saved after every node (checkpoint) |
@@ -96,7 +98,7 @@ Each entry gives the file's **job**, its **key pieces**, and a **review**: ✅ w
 
 ## B1. Multi-agent graph: `agents/orchestration/claimclear_graph`
 
-This package is the orchestration from Member 3's code base, rebuilt on Member 2's real toolkit and contracts. It has about 1,700 lines: 14 modules plus an `agents/` sub-package with one module per agent. Findings from the first review that have since been fixed are marked **Fixed (F…)** and listed in Part E.
+This package is the orchestration from Shashwat's code base, rebuilt on Deepshikha's real toolkit and contracts (with the specialists split into `agents/`, checked extraction, streaming QA, episodic memory, and playbook support). Findings from the first review that have since been fixed are marked **Fixed (F…)** and listed in Part E.
 
 ### `graph.py` (73 lines): assembling the graph
 
@@ -132,7 +134,7 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 
 ### `state.py` (84 lines): what travels through the graph
 
-**Job.** Defines `GraphState`: Member 2's contract `CaseState` plus the fields the orchestration needs.
+**Job.** Defines `GraphState`: Deepshikha's contract `CaseState` plus the fields the orchestration needs.
 
 **Key pieces.**
 
@@ -184,7 +186,7 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 | `supervisor.py` (35) | `supervisor` | none (memory) | First run: plan v1 (7 steps), load memory. When the critic asks for a replan: plan v2 with `replan_reason`, route to the auditor |
 | `document_reader.py` (69) | `document_reader` | `list_case_documents`, `get_document_text` (all documents at once) | Unreadable page → `missing_document`; collects security flags; keeps only a `page_summary`; takes `claim` and `letter` from the state or the LLM extractor, else `extraction_needed` |
 | `policy_analyst.py` (67) | `policy_analyst` | `get_policy_wording`, `get_policy`, `get_claim_history` (together), `search_clauses` (one per row, together) | `POLICY_NOT_FOUND` → ask for the policy; a look-alike policy number is replaced and flagged; mismatched policies → `policy_mismatch` |
-| `settlement_auditor.py` (85) | `settlement_auditor`, `ask_user` | `expected_settlement`, `reproduce_deduction` (all rows at once) | Engine refuses the claim → `invalid_extraction`; answerable question → `ask_user` (`interrupt()`); else audits every row, re-testing any partial one |
+| `settlement_auditor.py` (103) | `settlement_auditor`, `ask_user` | `expected_settlement`, `reproduce_deduction` (all rows at once) | Engine refuses the claim or row arguments (`INVALID_ARGUMENTS`) → `invalid_extraction`; answerable question → `ask_user` (`interrupt()`); else audits every row, re-testing any partial one |
 | `critic.py` (110) | `critic` | `audit_settlement_letter` | **Audit review:** independent re-run; disagreement → retry, then replan. **Draft review:** figures, wording, forbidden phrases, real clauses on the text the user reads; failure → plain table, then `critic_blocked` |
 | `explainer.py` (117) | `explainer` | `clauses_for_rule` (all rules at once) | One sentence per row with the allowed wording and its clause, the totals, open questions and a disclaimer; optional rewrite into plain language or another language; attempt 2 is the plain table |
 | `grievance.py` (141) | `grievance_agent`, `approval_gate`, `portal_submit` | `file_grievance`, `grievance_status` | Disputable rows only, in plain words; the gate pauses for the person; filing refuses without approval, a token or a matching hash |
@@ -217,7 +219,7 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 
 `route_after_grievance` goes to `approval_gate` when a grievance was drafted; `route_after_gate` goes to `portal_submit` only when the gate recorded an approval.
 
-**Review.** ✅ Pure functions, unit-tested with parametrised cases. ✅ The bounded reflection matches Member 3's original intent: retry, replan, then stop.
+**Review.** ✅ Pure functions, unit-tested with parametrised cases. ✅ The bounded reflection matches Shashwat's original intent: retry, replan, then stop.
 
 ### `checks.py` (104 lines): the critic's checks
 
@@ -250,19 +252,19 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 
 ### `hooks.py` (74 lines): security hook points
 
-**Job.** The two places Member 4's security hooks attach:
+**Job.** The two places Mithun's security hooks attach:
 
 * **Hook 1**, `permission_hook(agent)`: for `ToolNode(awrap_tool_call=…)` when an LLM agent picks its own tools. A tool outside the agent's row gets an error `ToolMessage` in the adapters' own format, so `tool_error()` parses it like any server error.
 * **Hook 2**, `AuditLog`: an interceptor for `ClaimClearToolkit(tool_interceptors=[…])` that sees every MCP call. It records server, tool, milliseconds and whether there was an error, never the arguments (they contain claim data).
 
 **Review.** ✅ Both are tested, live as well. ✅ **Fixed (F10).** Errors are detected from the message's `status` field first, then the MCP `isError` flag, and only then the adapters' error text.
 
-### `plan.py` (37), `extraction.py` (45), `language.py` (37), `checkpoints.py` (53)
+### `plan.py` (37), `extraction.py` (332), `checked_extraction.py` (293), `language.py` (37), `checkpoints.py` (53)
 
 * **`plan.py`** builds the contract's `Plan` objects. `first_plan()` has 7 steps; `replan()` has 5 steps, with `version` bumped and the `replan_reason` the contract requires. ✅ The contract validates the plans (unique step IDs, a replan must say why).
-* **`extraction.py`**: `llm_extractor(chat_model)` sends **visible text only** to the model and asks it to fill the engine's own `ClaimIn` and `LetterIn` schemas, taken live from the servers. The engine then validates the result. ✅ The right boundary for an LLM: it reads, never computes.
-  * ✅ **F5, partly fixed.** `development/dev_eval/graph_dev_cases/run.py --llm-extract` now runs every dev case with the LLM doing the extraction and scores each extraction against the stand-in. The path is tested offline.
-  * ⚠️ The run itself needs an API key and has not been run yet, so the extractor's accuracy is still unmeasured.
+* **`extraction.py`**: `llm_extractor(chat_model)` sends **visible text only** to the model and asks it to fill the engine's own `ClaimIn` and `LetterIn` schemas, taken live from the servers. `normalise()` converts printed Indian numbers/dates, repairs or deduplicates missing/invalid `line_id` and `row_id` values (`normalise_item_ids()`), converts negative numeric deduction values to positive, strips unit suffixes on counts (`"2 nights"` → `"2"`), and runs arithmetic checks (`bill_issues`, `letter_issues`) with one re-read before the engine validates. ✅ The right boundary for an LLM: it reads, never computes.
+  * ✅ **F5, fixed and evaluated.** `development/dev_eval/graph_dev_cases/run.py --llm-extract` runs every dev case with the LLM extracting the documents, and full end-to-end UI judge runs have since been executed across the 42 dev cases (`2026-11-22_ui_eval_analysis.md`), RedTeam, and 70 `Golden_Evaluation` cases.
+* **`checked_extraction.py`**: `make_extractor(chat_model)` wraps `extraction.py` (enabled by default; `CLAIMCLEAR_READER=classic` uses `llm_extractor` directly) to fold duplicate co-pay rows (`fold_copay`), strip guessed `non_payable`/`category`/`kind` fields so the engine decides (`engine_decides`), vote across bill reads (`CLAIMCLEAR_READER_VOTES`), and fall back to per-file bill reads with deduplicated `line_id`s when multi-file totals miss lines.
 * **`language.py`**: `llm_rewriter(chat_model)` rewrites the explanation into plain English or one of 8 Indian languages, keeping every ₹ figure exactly. The critic checks the rewrite, and a rewrite that changes a figure falls back to the plain table (tested). This is the rest of F8.
 * **`checkpoints.py`**: `open_checkpointer(url)` returns an in-memory, SQLite (installed) or PostgreSQL saver, which closes cleanly on exit. This fixes F11.
 
@@ -274,7 +276,7 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 
 **Review.** ✅ Offline tests run on **real engine outputs**, not invented stubs, in about 1 second for 54 tests. ⚠️ The fixtures must be re-recorded when a server changes (`examples/record_fixtures.py`); a mismatch fails loudly with "no recorded result".
 
-## B2. Agents' toolkit: `agents/toolkit/claimclear_tools` (Member 2)
+## B2. Agents' toolkit: `agents/toolkit/claimclear_tools` (Deepshikha)
 
 | Module | Job | Review |
 |---|---|---|
@@ -282,11 +284,11 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 | `config.py` (142) | Where the servers are: `stdio` (child processes using `.venv`) or `http` (URLs from environment variables) | ✅ Same code on a laptop and in Docker |
 | `agents.py` (67) | `AGENT_TOOLS`, the **single table** of which agent may use which tool; `TOOL_SERVER`, `WRITE_TOOLS`, `may_use()` | ✅ One table used by both hooks and by `ScopedToolkit` |
 | `results.py` (132) | Reads tool messages: `structured()`, `tool_error()`, `ERROR_ACTIONS` (code → what the graph should do) | ✅ Every server error code mapped to an action |
-| `signals.py` (165) | Tool result → route: `after_settlement`, `rows_to_audit`, `after_row_audit`, `questions_to_ask`, `disputable_rows`, `after_letter_audit`, `security_flags`, `visible_text` | ✅ Routing rules in tested code, not in prompts |
+| `signals.py` (184) | Tool result → route: `after_settlement`, `rows_to_audit` (guards missing/blank `row_id`), `after_row_audit`, `questions_to_ask`, `disputable_rows`, `after_letter_audit`, `security_flags`, `visible_text` | ✅ Routing rules in tested code, not in prompts |
 | `case.py` (101) | `build_case()` (checks claim, policy and history name one policy); `apply_answer()` for each engine question | ✅ Validates answers (e.g. discharge before admission is refused) |
 | `critic.py` (100) | `allowed_figures()` collects every amount the tools produced, including figures inside engine text; `unsupported_figures()` | ✅ The foundation of the "no invented numbers" guarantee |
 
-## B3. Contracts: `contracts/claimclear_contracts` (Member 2)
+## B3. Contracts: `contracts/claimclear_contracts` (Deepshikha)
 
 * `state.py`: `CaseState` and `FIELD_SHAPES` (which schema each field follows, who writes and who reads it).
 * `handoffs.py`: the typed messages `Plan`, `ReaderHandoff`, `AuditorHandoff`, `CriticReport`, `ExplainerDraft`, `GrievanceDraft`. `GrievanceDraft` refuses a `text_sha256` that isn't the hash of `text`.
@@ -298,21 +300,21 @@ This package is the orchestration from Member 3's code base, rebuilt on Member 2
 
 The contracts now also ship `identifiers.py`, the engine's look-alike table, for the agents' side; `tests/test_identifiers.py` checks it is the same code as the engine's (F4).
 
-## B4. MCP servers: `servers/` (Member 2)
+## B4. MCP servers: `servers/` (Deepshikha)
 
 Every server has the same four layers: pure logic, `schemas.py` (pydantic), `app.py` (tool = validate → call the logic → structured error) and `__main__.py` (stdio or HTTP).
 
 | Server | Core | What matters for the walkthroughs |
 |---|---|---|
-| settlement-engine (8101) | `engine/engine.py` (12 steps), `calculators.py`, `hypotheses.py` (41 methods), `matcher.py`, `money.py` (`Decimal`) | Computes the policy-correct settlement and reproduces each insurer row by testing hypotheses |
+| settlement-engine (8101) | `engine/engine.py` (12 steps), `calculators.py`, `hypotheses.py` (52 methods), `matcher.py`, `money.py` (`Decimal`) | Computes the policy-correct settlement and reproduces each insurer row by testing hypotheses |
 | case-records (8102) | `store.py`, reference data | Documents, the policy schedule, the claim history, all keyed by `case_id` |
 | policy-kb (8103) | `ingest.py` (one chunk per clause), `kb.py` (BM25 + vectors + RRF), `rule_maps/` | `search_clauses`, and `clauses_for_rule` (engine rule → wording clause) |
 | insurer-portal (8104) | `app.py`, `DryRunPortal` | `file_grievance` checks the SHA-256 and the HMAC token; dry run until the mock portal exists |
 | document-reader (8105) | `extract.py`, `reader.py` | PDF/OCR to text with spans; hidden text kept apart |
 
-**Review.** ✅ Mature: 315 engine tests, money in `Decimal`, read/write annotations on every tool, structured errors. ✅ **Fixed (F1).** 48 tests need the held-out split, which is absent from this upload. Each suite's `conftest.py` now lists them and skips them with that reason when `development/dev_data/dataset/heldout` is missing, so the suites are green; restoring the folder runs them again.
+**Review.** ✅ Mature: 357 settlement-engine tests, money in `Decimal`, read/write annotations on every tool, structured errors. ✅ **Fixed (F1).** Tests needing the held-out split (`development/dev_data/dataset/heldout`, absent from this upload) are listed in each suite's `conftest.py` and skipped with a clear reason while the folder is missing; restoring the folder runs them automatically.
 
-## B5. Memory: `memory/claimclear_memory` (Member 2)
+## B5. Memory: `memory/claimclear_memory` (Deepshikha)
 
 `MemoryStore.session_memory(user_id)` returns real memory only with consent. Its main operations:
 
@@ -327,8 +329,8 @@ Every server has the same four layers: pure logic, `schemas.py` (pydantic), `app
 
 | Item | Job |
 |---|---|
-| `development/dev_eval/dev_cases/run.py` (Member 2) | The C0 fixed workflow over 42 dev cases, scored against hand-computed answers |
-| `development/dev_eval/graph_dev_cases/run.py` (Member 3) | The same cases through the graph, scored by the **same** `score()` function, and compared case by case with C0 (42/42 same verdict); `--llm-extract` lets the LLM extract the documents and scores each extraction |
+| `development/dev_eval/dev_cases/run.py` (Deepshikha) | The C0 fixed workflow over 42 dev cases, scored against hand-computed answers |
+| `development/dev_eval/graph_dev_cases/run.py` (Shashwat) | The same cases through the graph, scored by the **same** `score()` function, and compared case by case with C0 (42/42 same verdict); `--llm-extract` lets the LLM extract the documents and scores each extraction |
 | `examples/console.py` | The terminal console, and the `--auto` self-check `start.py` runs |
 | `start_llm.py` | Starts a local LLM (Ollama, or finds LM Studio / llama.cpp) and lets the user choose the model; `start.py` reuses its `find_local_llm()` to pick a running local model by default, else OpenRouter. Standard library only, so it runs before anything is installed |
 | `tests/test_local_llm.py` (22) | Both launchers against a stand-in OpenAI-compatible server |
@@ -337,6 +339,18 @@ Every server has the same four layers: pure logic, `schemas.py` (pydantic), `app
 | `tests/test_graph_offline.py` (23) | Every path of the graph on recorded real outputs, including the gate node |
 | `tests/test_review_fixes.py` (11) | The Part E fixes: no document text in checkpoints, concurrency, retries, rewriter, error detection, restart with SQLite, the LLM-extraction evaluation |
 | `tests/test_graph_live.py` (8) | The graph against the real servers, including a real HMAC refusal |
+
+## B7. Web UI & Security: `ui_chainlit/` and `security/` (Mithun)
+
+| Module | Job |
+|---|---|
+| `ui_chainlit/app.py` | Default Chainlit web UI (`UI2`): async startup/readiness checklist, sample cases (`SET-01`, `RT-A01`, `SET-02`, room-pricing question), uploads, review step streaming, grievance approve/edit/reject gate |
+| `ui_chainlit/store_docs.py`, `identify.py` | Stores uploaded PDFs/images in `case-records` and classifies document roles (`bill`, `settlement_letter`, `policy_schedule`, `policy_wording`), defaulting to Go Digit (`GODHLIP24179V022324`) when no wording PDF is uploaded |
+| `ui_chainlit/findings.py` | Renders the summary bullets, verdict table, row-by-row bill comparison with calculation method notes (52 methods), plain-language rule guides, and per-agent step summaries (`format_agent_step`) |
+| `ui_chainlit/ui_judge_eval.py`, `eval_track.py` | Runs end-to-end cases (`dev`, `redteam`, `smoke3`, `Golden_Evaluation`) through upload → review → chat replay, grades with an LLM judge + fixed checks, and logs `eval_history.csv` + LangSmith experiments |
+| `ui_chainlit/metrics.py` | Exposes Prometheus metrics (`claimclear_*`) when `CLAIMCLEAR_MONITORING=1` |
+| `security/` (`rules_guard.py`, `openrouter_guard.py`, `scrub.py`, `consistency_check.py`) | Screens uploads & chat (`rules` + `openai/gpt-oss-safeguard-20b`), scrubs flagged spans/hidden text/metadata before ingestion, checks cross-document consistency, and enforces OpenRouter model access checks (`model_access.py`) |
+| `tests/run_smoke.py` | Runs all smoke (`tests/smoke`), security (`security/tests`), and chat UI (`ui_chainlit/tests`) quick tests in one command (`90 passed, 2 skipped` on CI / local) |
 
 ---
 
@@ -730,30 +744,28 @@ All findings from the first review have been addressed. The status column says w
 | # | Severity | Finding | Status | Proof |
 |---|---|---|---|---|
 | F0 | High | `ScopedToolkit` let `.tool()`, `.tools` and `.for_agent()` through unchecked, so a node could fetch a write tool | **Fixed**: all three filtered by the agent's tool row | `test_scoped_toolkit_hides_raw_tools_of_other_agents` |
-| F1 | Medium | 48 server tests need `development/dev_data/dataset/heldout/`, which is not in the upload | **Fixed, as far as code can**: the 48 tests are listed in each suite's `conftest.py` and skipped with a clear reason while the folder is missing; with it present they run. The data itself must still be copied in from the original repository | settlement-engine 315 passed / 6 skipped; document-reader 69 / 11; case-records 25 / 34 (31 held-out, 3 PostgreSQL) |
+| F1 | Medium | Tests needing `development/dev_data/dataset/heldout/` fail when the held-out folder is absent from the upload | **Fixed, as far as code can**: each suite's `conftest.py` lists held-out tests and skips them cleanly when `heldout/` is missing; with it present they run | settlement-engine `357 passed / 6 skipped`; document-reader `69 / 11`; case-records `31 / 35`; memory `72 / 42`; policy-kb `113 / 4`; toolkit `50 / 0` |
 | F2 | Medium | Full document text, hidden channels included, was stored in every checkpoint | **Fixed**: only a `page_summary` is stored; the extractor still receives the text directly | `test_document_text_is_not_checkpointed_only_a_summary` |
 | F3 | Medium | Tool calls were sequential | **Fixed**: documents, policy/wording/history, clause searches, row audits and clause lookups run concurrently (`agents/common.gather_calls`; also `ClaimClearToolkit.read_case`); verified live over real MCP sessions | `test_row_audits_run_concurrently_and_keep_order` (4 calls in flight at once), all live tests |
 | F4 | Medium | The look-alike guard read the engine's source from disk | **Fixed**: the table ships in `claimclear_contracts.identifiers`; a contracts test proves it is the same code as the engine's | `contracts/tests/test_identifiers.py`, `test_lookalike_policy_number_is_replaced_and_flagged` |
-| F5 | Medium | The LLM extractor was not evaluated | **Ready to run**: `development/dev_eval/graph_dev_cases/run.py --llm-extract` runs every case with the LLM extracting the documents and scores the extraction (bill total, line count, letter rows, paid amount, policy number). **It needs an API key** (`OPENROUTER_API_KEY` or `OPENAI_API_KEY`), so it has not been run here | `test_eval_runs_the_graph_on_the_extractor_and_scores_the_extraction` |
+| F5 | Medium | The LLM extractor was not evaluated | **Fixed & evaluated**: `development/dev_eval/graph_dev_cases/run.py --llm-extract` runs dev extraction evals, `ui_judge_eval.py` evaluates full UI upload→extraction→review end-to-end across dev (42), redteam (40), and Golden Evaluation (70) cases, and `extraction.py` / `checked_extraction.py` normalise printed formats, IDs, signs, and units | `test_eval_runs_the_graph_on_the_extractor_and_scores_the_extraction`, `tests/test_extraction_normalise.py`, `ui_chainlit/eval_history.csv` |
 | F6 | Low | `nodes.py` held all nine agents in 507 lines | **Fixed**: `agents/` has one module per agent (35–141 lines each); the old `nodes.py` has been removed | the whole suite |
 | F7 | Low | No retry for retryable tool errors | **Fixed**: bounded retries with exponential back-off for errors marked retryable; others fail at once | `test_retryable_error_is_retried_then_succeeds`, `test_non_retryable_error_is_not_retried_and_retries_are_bounded` |
 | F8 | Low | English-only template text; the grievance quoted the engine's formula | **Fixed**: the grievance explains the method and names the excluded charges in plain words; optional `llm_rewriter` produces plain English or 8 Indian languages, and the critic checks the rewrite (falls back to the plain table if a figure changes) | `test_set01_pauses_at_the_gate_…`, the three `test_rewriter_…` tests |
 | F9 | Low | `reject()` recorded the decline as if `portal_submit` ran | **Fixed**: an explicit `approval_gate` node pauses with `interrupt()` and records approve or reject as its own step | `test_the_gate_is_a_step_of_its_own_in_the_history` |
 | F10 | Low | `AuditLog` spotted errors only by a text prefix | **Fixed**: `status` field first, then the MCP `isError` flag, then the text | `test_error_detection_uses_status_first` |
 | F11 | Low | `MemorySaver` lost paused cases on restart | **Fixed**: `open_checkpointer()` gives SQLite (installed) or PostgreSQL savers, also via `$CLAIMCLEAR_CHECKPOINTS` | `test_paused_case_survives_a_restart_with_sqlite` |
-| F12 | Info | The portal is a dry run until Member 4's mock portal replaces `DryRunPortal` | **Unchanged on purpose**: this is Member 4's component, and its API is not defined yet. The server already accepts any backend implementing its `Portal` protocol (`file`, `status`), so no change to the graph or the tools will be needed | — |
+| F12 | Info | The portal is a dry run until Mithun's mock portal replaces `DryRunPortal` | **Unchanged on purpose**: this is Mithun's component, and its API is not defined yet. The server already accepts any backend implementing its `Portal` protocol (`file`, `status`), so no change to the graph or the tools will be needed | — |
 
-**What is left.** Two things can't be done from code alone:
-
-* running the LLM-extraction evaluation (F5), which needs an API key;
-* restoring the held-out split (F1), which needs the original data.
+**What is left.** Restoring the private `heldout/` split (`F1`) when evaluating against held-out data; the mock external insurer portal (`F12`) runs as `DryRunPortal` in local/demo environments so no live insurer filing is sent without consent.
 
 **Overall.** The system is sound where it matters most:
 
 * money is computed in one tested place (the settlement engine);
 * every agent is limited to its own tools;
 * every route comes from a tool result;
+* input guardrails (`security/`) screen and scrub uploads/chat before extraction;
 * the critic independently checks both the numbers and the words, including any rewritten text;
 * nothing reaches the insurer without a person approving the exact text, a guarantee enforced at the gate, in `portal_submit` and on the server.
 
-On all 42 development cases the multi-agent graph gives the same verdicts as Member 2's fixed workflow, with independent calls now running concurrently, and 62 tests cover every path described in this guide.
+On all 42 development cases the multi-agent graph matches Deepshikha's fixed workflow (`42/42` same verdicts as `C0`, `41/42` overall verdicts right, `31/31` payable, `40/40` disputable, `711` MCP calls), with independent calls running concurrently and regression suites covering every MCP server, toolkit, orchestration, security, and UI layer.
