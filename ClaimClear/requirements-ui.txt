@@ -3,3 +3,5 @@
 chainlit>=2.12,<3
 fastapi>=0.115
 prometheus_client>=0.20
+# traceloop-sdk (via chainlit -> literalai) imports opentelemetry.sdk._logs.export.LogExporter, removed in 1.46+
+opentelemetry-sdk<1.46
