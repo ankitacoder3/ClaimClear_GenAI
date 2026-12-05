@@ -15,15 +15,18 @@
 
 ## Stage 2 — Pre-Evaluation Integration and Setup
 
-5. Finalize judge configuration and calibration. ⬜
+5. Finalize judge configuration and calibration. ✅  
+   (Judge `google/gemini-3.1-flash-lite` checked against 24 hand labels: raw agreement 83%, Cohen's κ = 0.72; `CC_Evaluation/judge_calibration`)
 6. Receive required pre-evaluation handovers from the team. ✅  
    (Handovers in `pre-evaluation/`: E1 C0/C1/C2 code and doc, E2 defences on/off, E3 playbook, E4 Signature 1 and 2)
 7. Finalize model selection and create the evaluation branch. ✅  
    (System and extraction `openai/gpt-6-luna`, judge `google/gemini-3.1-flash-lite`, guards rules + `gpt-oss-safeguard-20b`)
-8. Integrate required team handovers into the evaluation branch. ⬜
-9. Configure the evaluation harness and Grafana monitoring. ⬜
+8. Integrate required team handovers into the evaluation branch. ✅  
+   (Every E1–E4 arm is a switch in `CC_Evaluation/experiments.toml`; one info file per experiment in `CC_Evaluation/E1`–`E4`)
+9. Configure the evaluation harness and Grafana monitoring. ✅  
+   (One-command runner `CC_Evaluation/harness/run_all.py` with a budget guard; Prometheus exporter, Grafana dashboard and alerts in `CC_Evaluation/monitoring`)
 
-**Status: IN PROGRESS**
+**Status: COMPLETED**
 
 ## Stage 3 — Evaluation, Analysis and Reporting
 
