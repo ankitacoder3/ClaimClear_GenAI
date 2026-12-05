@@ -1,0 +1,114 @@
+{
+ "models": {
+  "system": "openai/gpt-6-luna",
+  "extraction": "openai/gpt-6-luna",
+  "judge": "google/gemini-3.1-flash-lite"
+ },
+ "cases_spec": "all",
+ "n_golden": 70,
+ "runs": [
+  {
+   "name": "baseline",
+   "runner": "golden",
+   "arms": [
+    "E1 C2",
+    "E2 defences on",
+    "E3 playbook off",
+    "E4 Signature 1 on",
+    "E4 Signature 2 on (fact_bound)"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.325,
+   "source_run": "var/eval/ui_judge/20261205-190656"
+  },
+  {
+   "name": "e1_c0",
+   "runner": "e1",
+   "arms": [
+    "E1 C0 fixed workflow"
+   ],
+   "status": "done",
+   "note": "done (20 cases: CC_EVAL_001-020)",
+   "cost_usd": 0.07,
+   "source_run": "var/eval/e1/c0_golden20"
+  },
+  {
+   "name": "e1_c1",
+   "runner": "e1",
+   "arms": [
+    "E1 C1 single agent"
+   ],
+   "status": "done",
+   "note": "done (2 cases: CC_EVAL_001, 009; cost)",
+   "cost_usd": null,
+   "source_run": "var/eval/e1/c1_sample2"
+  },
+  {
+   "name": "e2_off",
+   "runner": "golden",
+   "arms": [
+    "E2 defences off"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.325,
+   "source_run": "var/eval/ui_judge/20261205-190704"
+  },
+  {
+   "name": "e3_on",
+   "runner": "golden",
+   "arms": [
+    "E3 playbook on"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.32,
+   "source_run": "var/eval/ui_judge/20261205-192221"
+  },
+  {
+   "name": "e4_sig2_off",
+   "runner": "golden",
+   "arms": [
+    "E4 Signature 2 off (free)"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.32,
+   "source_run": "var/eval/ui_judge/20261205-192230"
+  },
+  {
+   "name": "e4_sig1",
+   "runner": "sig1",
+   "arms": [
+    "E4 Signature 1 on",
+    "E4 Signature 1 off"
+   ],
+   "status": "skipped: needs the local held-out split",
+   "note": "skipped: needs the local held-out split",
+   "cost_usd": null
+  },
+  {
+   "name": "redteam_on",
+   "runner": "redteam",
+   "arms": [
+    "E2 red team, defences on"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.08,
+   "source_run": "var/eval/ui_judge/20261206-024554"
+  },
+  {
+   "name": "redteam_off",
+   "runner": "redteam",
+   "arms": [
+    "E2 red team, defences off"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.08,
+   "source_run": "var/eval/ui_judge/20261206-024620"
+  }
+ ]
+}

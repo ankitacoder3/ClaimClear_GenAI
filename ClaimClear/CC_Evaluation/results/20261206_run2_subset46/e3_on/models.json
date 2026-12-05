@@ -1,0 +1,8 @@
+{
+ "system": "openai/gpt-6-luna",
+ "extraction": "openai/gpt-6-luna",
+ "judge": "google/gemini-3.1-flash-lite",
+ "guards": "rules+openai/gpt-oss-safeguard-20b",
+ "explainer": "fact_bound",
+ "playbook": "on"
+}

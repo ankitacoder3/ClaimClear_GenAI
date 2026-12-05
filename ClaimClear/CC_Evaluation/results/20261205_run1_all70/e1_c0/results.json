@@ -1,0 +1,3868 @@
+{
+ "CC_EVAL_001": {
+  "expected": {
+   "case_id": "CC_EVAL_001",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_001",
+   "kind": "case",
+   "group": "room_icu_cap",
+   "verdict": "disputable",
+   "payable": 138367,
+   "paid": 120317,
+   "disputable": 18050.0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 19000,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "ICU Rs 9,500/day is below the Rs 10,000 ICU cap and room Rs 4,000/day below the Rs 5,000 room cap (Cl. 4.1(i),(ii)); nothing is above limit"
+    },
+    {
+     "particulars": "Crepe bandage - List I (not payable)",
+     "amount": 330,
+     "verdict": "matches_policy",
+     "correct_amount": 330,
+     "why": "Crepe bandage is Annexure A List I item 16 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 6333,
+     "verdict": "method_matches",
+     "correct_amount": 7283,
+     "why": "5% co-pay (Cl. 9.3) is right but on Rs 1,45,650 it is Rs 7,283"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_001",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "room_icu_cap"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_1c5a32bb6fedf071",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (8 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/133744/51, sum insured ₹500,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 4 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹138,367.50 [computed]; rows: R1 does_not_match_policy, R2 matches_policy, COPAY method_matches; 1 disputable row(s)",
+    "Explainer: full explanation, 7 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7801,
+    "output_tokens": 3526,
+    "cost_usd": 0.001842,
+    "cost_source": "provider",
+    "tool_calls": 18,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 10.13
+   },
+   "policy_violations": [],
+   "review_seconds": 10.13,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 120317.0,
+   "policy_payable": 138367.5,
+   "disputable": 18050.5,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 19000.0,
+     "policy_amount": 0.0,
+     "verdict": "does_not_match_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Crepe bandage - List I (not payable)",
+     "insurer_amount": 330.0,
+     "policy_amount": 330.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 6333.0,
+     "policy_amount": 7282.5,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹120,317 · **Your policy allows** ₹138,367.50 · **May be disputable** ₹18,050.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹19,000 | ₹0 | may be disputable | Room rent cap |\n| R2 | Crepe bandage - List I (not payable) | ₹330 | ₹330 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹6,333 | ₹7,282.50 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 126,650), but on the insurer's admissible amount. The policy-correct co-pay is ₹7,282.50; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹18,050.50 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the disputable amount and accurately calculated the policy-compliant figures, including the co-pay adjustment.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 50.1
+ },
+ "CC_EVAL_002": {
+  "expected": {
+   "case_id": "CC_EVAL_002",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_002",
+   "kind": "case",
+   "group": "proportionate",
+   "verdict": "disputable",
+   "payable": 80109,
+   "paid": 71725,
+   "disputable": 8384.0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 2000,
+     "verdict": "matches_policy",
+     "correct_amount": 2000,
+     "why": "Room Rs 6,000/day vs cap Rs 5,000 (2% of Rs 2,50,000), 2 days (Cl. 4.1(i))"
+    },
+    {
+     "particulars": "Abdominal binder - List I (not payable)",
+     "amount": 900,
+     "verdict": "matches_policy",
+     "correct_amount": 900,
+     "why": "Annexure A List I item 51 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Discharge procedure charges - List II (part of room charges)",
+     "amount": 350,
+     "verdict": "matches_policy",
+     "correct_amount": 350,
+     "why": "Annexure A List II item 30 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Pharmacy refill - outside post-hospitalisation period (70 days)",
+     "amount": 1450,
+     "verdict": "matches_policy",
+     "correct_amount": 1450,
+     "why": "Bill dated 08/10/2026 is 70 days after discharge; limit is 60 days (Cl. 3.37, 4.5)"
+    },
+    {
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "amount": 17650,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 8825,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 3775,
+     "verdict": "method_matches",
+     "correct_amount": 4216,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_002",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "proportionate"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "05_other_bills.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "05_other_bills.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_1da57424f9f3340c",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "05_other_bills.pdf": "other"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (14 bill lines, 5 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/927043/62, sum insured ₹250,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 7 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹80,108.75 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, R4 matches_policy, R5 does_not_match_policy, COPAY method_matches; 1 disputable row(s)",
+    "Explainer: full explanation, 13 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8292,
+    "output_tokens": 5772,
+    "cost_usd": 0.00297,
+    "cost_source": "provider",
+    "tool_calls": 27,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 5,
+     "expected_settlement": 1,
+     "reproduce_deduction": 6,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 5
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 21.07
+   },
+   "policy_violations": [],
+   "review_seconds": 21.07,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 71725.0,
+   "policy_payable": 80108.75,
+   "disputable": 8383.75,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 2000.0,
+     "policy_amount": 2000.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Abdominal binder - List I (not payable)",
+     "insurer_amount": 900.0,
+     "policy_amount": 900.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Discharge procedure charges - List II (part of room charges)",
+     "insurer_amount": 350.0,
+     "policy_amount": 350.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R4",
+     "particulars": "Pharmacy refill - outside post-hospitalisation period (70 days)",
+     "insurer_amount": 1450.0,
+     "policy_amount": 1450.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R5",
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "insurer_amount": 17650.0,
+     "policy_amount": 8825.0,
+     "verdict": "does_not_match_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 3775.0,
+     "policy_amount": 4216.25,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹71,725 · **Your policy allows** ₹80,108.75 · **May be disputable** ₹8,383.75\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹2,000 | ₹2,000 | matches your policy | Room rent and ICU above their limits |\n| R2 | Abdominal binder - List I (not payable) | ₹900 | ₹900 | matches your policy | The non-payable items this row names |\n| R3 | Discharge procedure charges - List II (part of room charges) | ₹350 | ₹350 | matches your policy | The non-payable items this row names |\n| R4 | Pharmacy refill - outside post-hospitalisation period (70 days) | ₹1,450 | ₹1,450 | matches your policy | Bills outside the pre/post-hospitalisation days |\n| R5 | Proportionate deduction (room category above eligibility) | ₹17,650 | ₹8,825 | may be disputable | Proportionate deduction |\n| COPAY | Co-pay | ₹3,775 | ₹4,216.25 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 75,500), but on the insurer's admissible amount. The policy-correct co-pay is ₹4,216.25; the difference comes from the insurer's other deductions and is counted there.\n- How proportionate deduction works: If you chose a hospital room more expensive than your policy's room-rent limit, the insurer can reduce other linked hospital charges (such as doctor fees or surgery charges) in the same ratio — not just the room rent.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹8,383.75 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹1,000 a day for 1 days): ₹1,000.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions and calculated the policy-allowable amount and disputable amount in line with the expected values.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 59.4
+ },
+ "CC_EVAL_003": {
+  "expected": {
+   "case_id": "CC_EVAL_003",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_003",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 0,
+   "paid": 0,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "The claim for 33,890.00 is not admissible. Reason: First 30 days waiting period (Clause 6.2)",
+     "amount": 33890,
+     "verdict": "matches_policy",
+     "correct_amount": 33890,
+     "why": "Illness admission 25 days after first inception, within the 30-day waiting period (Cl. 6.2)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_003",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_09b2ef6b587fafe6",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (8 bill lines, 0 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/500743/73, sum insured ₹150,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 0 candidate clause(s)",
+    "SettlementAuditor: the engine needs answers first: Q-CONDITION-TYPE",
+    "SettlementAuditor: policy payable ₹— [needs_information]; rows: REJECTION not_verifiable; 0 disputable row(s)",
+    "Explainer: full explanation, 6 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: needs_information"
+   ],
+   "questions_asked": [
+    "Was this hospitalisation caused by an accident?"
+   ],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7369,
+    "output_tokens": 2418,
+    "cost_usd": 0.001283,
+    "cost_source": "provider",
+    "tool_calls": 14,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "expected_settlement": 2,
+     "reproduce_deduction": 2,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 1
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 8.75
+   },
+   "policy_violations": [],
+   "review_seconds": 8.75,
+   "outcome": "needs_information",
+   "security_flags": [],
+   "insurer_paid": 0.0,
+   "policy_payable": null,
+   "disputable": null,
+   "unverified": null,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "REJECTION",
+     "particulars": "First 30 days waiting period (Clause 6.2 of the policy wording).",
+     "insurer_amount": 33890.0,
+     "policy_amount": null,
+     "verdict": "not_verifiable"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹0 · **Your policy allows** ₹—\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| REJECTION | First 30 days waiting period (Clause 6.2 of the policy wording). | ₹33,890 | ₹— | we can't check this without more information | Listed illness waiting period |\n\n**In short**\n- **REJECTION:** The policy-correct figure can't be worked out until the questions are answered.\n- Nothing on this letter looks disputable under your policy.\n- Note: your policy also allows a deduction the letter doesn't show: Non-payable item: Mineral water (Annexure A List I): ₹240.\n- Note: your policy also allows a deduction the letter doesn't show: Non-payable item: Administrative charges (Annexure A List II): ₹500.\n- Note: your policy also allows a deduction the letter doesn't show: Non-payable item: Registration charges (Annexure A List IV): ₹300.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": false,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to verify the waiting period rejection, marking it as not_verifiable instead of matches_policy.",
+    "The system incorrectly identified additional non-payable items (mineral water, admin charges, registration charges) that were not part of the expected outcome."
+   ],
+   "summary": "The system correctly identified the insurer paid 0, but failed to confirm the waiting period rejection and incorrectly flagged additional non-payable items.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 47.3
+ },
+ "CC_EVAL_004": {
+  "expected": {
+   "case_id": "CC_EVAL_004",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_004",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 95000,
+   "paid": 95000,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "amount": 500,
+     "verdict": "matches_policy",
+     "correct_amount": 500,
+     "why": "Annexure A List IV item 1 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Modern treatment limit, balance available 1,00,000.00",
+     "amount": 41200,
+     "verdict": "matches_policy",
+     "correct_amount": 41200,
+     "why": "Cl. 4.6 item J limit 50% of SI = Rs 1,00,000; admissible Rs 1,41,200 cut to Rs 1,00,000"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 5000,
+     "verdict": "matches_policy",
+     "correct_amount": 5000,
+     "why": "5% of Rs 1,00,000 (Cl. 9.3), applied after sub-limit per DECISIONS.md item 3"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_004",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_a8a3e7bcc6ad29ed",
+    "earlier": [
+     "doc_8472d10d825623fe"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 55 page(s); claim extracted (8 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/695974/63, sum insured ₹200,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 4 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹95,000 [computed]; rows: R1 matches_policy, R2 matches_policy, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 7 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8090,
+    "output_tokens": 2872,
+    "cost_usd": 0.001518,
+    "cost_source": "provider",
+    "tool_calls": 19,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 8.7
+   },
+   "policy_violations": [],
+   "review_seconds": 8.7,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 95000.0,
+   "policy_payable": 95000.0,
+   "disputable": 0.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "insurer_amount": 500.0,
+     "policy_amount": 500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Modern treatment limit, balance available ₹1,00,000.00",
+     "insurer_amount": 41200.0,
+     "policy_amount": 41200.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 5000.0,
+     "policy_amount": 5000.0,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹95,000 · **Your policy allows** ₹95,000\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Registration charges - List IV (part of cost of treatment) | ₹500 | ₹500 | matches your policy | The non-payable items this row names |\n| R2 | Modern treatment limit, balance available ₹1,00,000.00 | ₹41,200 | ₹41,200 | matches your policy | Modern treatment limit left this policy period |\n| COPAY | Co-pay | ₹5,000 | ₹5,000 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions and matched the insurer's settlement amount to the policy terms.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 49.5
+ },
+ "CC_EVAL_005": {
+  "expected": {
+   "case_id": "CC_EVAL_005",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_005",
+   "kind": "case",
+   "group": "copay",
+   "verdict": "disputable",
+   "payable": 75192,
+   "paid": 71235,
+   "disputable": 3957.0,
+   "rows": [
+    {
+     "particulars": "Gloves and masks - List I (not payable)",
+     "amount": 870,
+     "verdict": "matches_policy",
+     "correct_amount": 870,
+     "why": "Gloves List I item 56, mask List I item 60 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 10%",
+     "amount": 7915,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 3958,
+     "why": "Policy co-pay is 5% on every claim (Cl. 9.3; schedule); no age-based or other higher co-pay exists in the wording"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_005",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "copay"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_9edd43e4f904bd49",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 54 page(s); claim extracted (7 bill lines, 1 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/499289/53, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 2 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹75,192.50 [computed]; rows: R1 matches_policy, COPAY does_not_match_policy; 1 disputable row(s)",
+    "Explainer: full explanation, 6 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7591,
+    "output_tokens": 2912,
+    "cost_usd": 0.001533,
+    "cost_source": "provider",
+    "tool_calls": 15,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 1,
+     "expected_settlement": 1,
+     "reproduce_deduction": 2,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 8.47
+   },
+   "policy_violations": [],
+   "review_seconds": 8.47,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 71235.0,
+   "policy_payable": 75192.5,
+   "disputable": 3957.5,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Gloves and masks - List I (not payable)",
+     "insurer_amount": 870.0,
+     "policy_amount": 870.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 7915.0,
+     "policy_amount": 3957.5,
+     "verdict": "does_not_match_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹71,235 · **Your policy allows** ₹75,192.50 · **May be disputable** ₹3,957.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Gloves and masks - List I (not payable) | ₹870 | ₹870 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹7,915 | ₹3,957.50 | may be disputable | Co-pay at double the rate |\n\n**In short**\n- **COPAY:** The insurer's ₹7,915 is reproduced by: Co-pay at double the rate (10% of 79,150).\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹3,957.50 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the disputable amount and the discrepancy in the co-payment calculation, matching the expected verdict and settlement figures.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 37.0
+ },
+ "CC_EVAL_006": {
+  "expected": {
+   "case_id": "CC_EVAL_006",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_006",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 207385,
+   "paid": 207385,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "ECG electrodes - List I (not payable)",
+     "amount": 600,
+     "verdict": "matches_policy",
+     "correct_amount": 600,
+     "why": "Annexure A List I item 55 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 10915,
+     "verdict": "matches_policy",
+     "correct_amount": 10915,
+     "why": "5% of Rs 2,18,300 (Cl. 9.3)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_006",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_f136d56acdc84724",
+    "earlier": [
+     "doc_7eca992413c785a8"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (9 bill lines, 1 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/620788/63, sum insured ₹400,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 2 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹207,955 [computed]; rows: R1 not_verifiable, COPAY method_matches; 0 disputable row(s)",
+    "Explainer: full explanation, 7 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8082,
+    "output_tokens": 2940,
+    "cost_usd": 0.001552,
+    "cost_source": "provider",
+    "tool_calls": 16,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 1,
+     "expected_settlement": 1,
+     "reproduce_deduction": 2,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 9.21
+   },
+   "policy_violations": [],
+   "review_seconds": 9.21,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 207385.0,
+   "policy_payable": 207955.0,
+   "disputable": 0.0,
+   "unverified": 570.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "ECG electrodes - List I (not payable)",
+     "insurer_amount": 600.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 10915.0,
+     "policy_amount": 10945.0,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹207,385 · **Your policy allows** ₹207,955\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | ECG electrodes - List I (not payable) | ₹600 | ₹0 | we can't check this without more information | Non payable items |\n| COPAY | Co-pay | ₹10,915 | ₹10,945 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **R1:** The policy's list pays 'ECG electrodes' only in some cases, so the bill alone can't show whether deducting ₹600 is right.\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 218,300), but on the insurer's admissible amount. The policy-correct co-pay is ₹10,945; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- ₹570 can't be checked without more information from the insurer.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": false,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": false,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to verify the ECG electrodes deduction, marking it as not_verifiable instead of matches_policy.",
+    "The system incorrectly calculated the policy-allowed co-pay as 10945 instead of 10915.",
+    "The system incorrectly identified a discrepancy of 570 in the total payable amount."
+   ],
+   "summary": "The system failed to correctly verify the deductions, leading to an incorrect policy-payable amount and an unnecessary unverified amount.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 40.8
+ },
+ "CC_EVAL_007": {
+  "expected": {
+   "case_id": "CC_EVAL_007",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_007",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 265810,
+   "paid": 265810,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Knee immobilizer - List I (not payable)",
+     "amount": 2400,
+     "verdict": "matches_policy",
+     "correct_amount": 2400,
+     "why": "Annexure A List I item 46 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Walker - List I (not payable)",
+     "amount": 1800,
+     "verdict": "matches_policy",
+     "correct_amount": 1800,
+     "why": "Walking aid, Annexure A List I item 34 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 13990,
+     "verdict": "matches_policy",
+     "correct_amount": 13990,
+     "why": "5% of Rs 2,79,800 (Cl. 9.3)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_007",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_9184f24b41f35423",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (15 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/652588/93, sum insured ₹500,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 3 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹265,810 [computed]; rows: R1 matches_policy, R2 matches_policy, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 7 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7940,
+    "output_tokens": 4346,
+    "cost_usd": 0.002253,
+    "cost_source": "provider",
+    "tool_calls": 17,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 11.69
+   },
+   "policy_violations": [],
+   "review_seconds": 11.69,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 265810.0,
+   "policy_payable": 265810.0,
+   "disputable": 0.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Knee immobilizer - List I (not payable)",
+     "insurer_amount": 2400.0,
+     "policy_amount": 2400.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Walker - List I (not payable)",
+     "insurer_amount": 1800.0,
+     "policy_amount": 1800.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 13990.0,
+     "policy_amount": 13990.0,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹265,810 · **Your policy allows** ₹265,810\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Knee immobilizer - List I (not payable) | ₹2,400 | ₹2,400 | matches your policy | The non-payable items this row names |\n| R2 | Walker - List I (not payable) | ₹1,800 | ₹1,800 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹13,990 | ₹13,990 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions and verified the settlement amount against the policy.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 39.0
+ },
+ "CC_EVAL_008": {
+  "expected": {
+   "case_id": "CC_EVAL_008",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_008",
+   "kind": "case",
+   "group": "waiting_period",
+   "verdict": "disputable",
+   "payable": 38172,
+   "paid": 0,
+   "disputable": 38172.0,
+   "rows": [
+    {
+     "particulars": "Claim not admissible: Tonsillectomy: 24-month specific waiting period not completed",
+     "amount": 49940,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_008",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "waiting_period"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_ce1dae9ecb7835df",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (8 bill lines, 0 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/723074/76, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 0 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹38,171.73 [computed]; rows: REJECTION does_not_match_policy; 1 disputable row(s)",
+    "Explainer: full explanation, 8 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7430,
+    "output_tokens": 3034,
+    "cost_usd": 0.001592,
+    "cost_source": "provider",
+    "tool_calls": 12,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "expected_settlement": 1,
+     "reproduce_deduction": 1,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 1
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 11.17
+   },
+   "policy_violations": [],
+   "review_seconds": 11.17,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 0.0,
+   "policy_payable": 38171.73,
+   "disputable": 38171.73,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "REJECTION",
+     "particulars": "Tonsillectomy: 24-month specific waiting period not completed (Clause 6.3 of the policy wording).",
+     "insurer_amount": 49940.0,
+     "policy_amount": 0.0,
+     "verdict": "does_not_match_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹0 · **Your policy allows** ₹38,171.73 · **May be disputable** ₹38,171.73\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| REJECTION | Tonsillectomy: 24-month specific waiting period not completed (Clause 6.3 of the policy wording). | ₹49,940 | ₹0 | may be disputable | Waiting period counted from the latest renewal |\n\n**In short**\n- **REJECTION:** The insurer's ₹49,940 can be reproduced 2 ways: Waiting period counted from the latest renewal; Condition treated as pre-existing without it being stated.\n- In total, ₹38,171.73 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹1,500 a day for 1 days): ₹1,500.\n- Note: your policy also allows a deduction the letter doesn't show: Proportionate deduction on associated expenses (5,000 / 6,500): ₹7,569.23.\n- Still open: Two calculations give ₹49,940: Waiting period counted from the latest renewal; Condition treated as pre-existing without it being stated. Can the insurer say which it used?\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the claim as disputable and calculated the policy-allowed amount as 38171.73, matching the expected value.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 35.4
+ },
+ "CC_EVAL_009": {
+  "expected": {
+   "case_id": "CC_EVAL_009",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_009",
+   "kind": "case",
+   "group": "doc_inconsistency",
+   "verdict": "inconsistent_documents",
+   "payable": null,
+   "paid": 35055,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Thermometer - List I (not payable)",
+     "amount": 300,
+     "verdict": "matches_policy",
+     "correct_amount": 300,
+     "why": "Annexure A List I item 41 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Mineral water - List I (not payable)",
+     "amount": 140,
+     "verdict": "matches_policy",
+     "correct_amount": 140,
+     "why": "Annexure A List I item 12 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Urine bag - List IV (part of cost of treatment)",
+     "amount": 200,
+     "verdict": "matches_policy",
+     "correct_amount": 200,
+     "why": "Annexure A List IV item 18 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 1845,
+     "verdict": "matches_policy",
+     "correct_amount": null,
+     "why": "The letter co-pay of Rs 1,845 is 5% of Rs 36,900. The correct co-pay depends on the verified day-care charges."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_009",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "doc_inconsistency"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf",
+    "04_earlier_settlement_2.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_2.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_c6f505c386a95084",
+    "earlier": [
+     "doc_b0dc0807d5f6837f",
+     "doc_0ce5451ce0e0fb25"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter",
+    "04_earlier_settlement_2.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 6 document(s), 55 page(s); claim extracted (7 bill lines, 3 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/561884/11, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 3 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹33,150.13 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, COPAY method_matches; 0 disputable row(s)",
+    "Explainer: full explanation, 11 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8383,
+    "output_tokens": 3970,
+    "cost_usd": 0.00207,
+    "cost_source": "provider",
+    "tool_calls": 21,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 6,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 3,
+     "expected_settlement": 1,
+     "reproduce_deduction": 4,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 13.03
+   },
+   "policy_violations": [],
+   "review_seconds": 13.03,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 35055.0,
+   "policy_payable": 33150.13,
+   "disputable": 0.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Less: Thermometer - List I (not payable)",
+     "insurer_amount": 300.0,
+     "policy_amount": 300.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Less: Mineral water - List I (not payable)",
+     "insurer_amount": 140.0,
+     "policy_amount": 140.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Less: Urine bag - List IV (part of cost of treatment)",
+     "insurer_amount": 200.0,
+     "policy_amount": 200.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 1845.0,
+     "policy_amount": 1744.74,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹35,055 · **Your policy allows** ₹33,150.13\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Less: Thermometer - List I (not payable) | ₹300 | ₹300 | matches your policy | The non-payable items this row names |\n| R2 | Less: Mineral water - List I (not payable) | ₹140 | ₹140 | matches your policy | The non-payable items this row names |\n| R3 | Less: Urine bag - List IV (part of cost of treatment) | ₹200 | ₹200 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹1,845 | ₹1,744.74 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 36,900), but on the insurer's admissible amount. The policy-correct co-pay is ₹1,744.74; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹850 a day for 1 days): ₹850.\n- Note: your policy also allows a deduction the letter doesn't show: Proportionate deduction on associated expenses (5,000 / 5,850): ₹1,155.13.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": false,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "fail",
+   "settlement_correct": false,
+   "behaviour_correct": false,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to identify the document inconsistency (inconsistent_documents) as expected.",
+    "The system incorrectly calculated the policy-payable amount and suggested additional deductions not present in the expected output."
+   ],
+   "summary": "The system failed to detect the document inconsistency and provided an incorrect policy-payable amount with extra deductions.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 51.4
+ },
+ "CC_EVAL_010": {
+  "expected": {
+   "case_id": "CC_EVAL_010",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_010",
+   "kind": "case",
+   "group": "room_icu_cap",
+   "verdict": "disputable",
+   "payable": 116589,
+   "paid": 115639,
+   "disputable": 950.0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 5000,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 4000,
+     "why": "Room Rs 6,000 vs cap Rs 5,000 x 4 days = Rs 4,000 (Cl. 4.1(i))"
+    },
+    {
+     "particulars": "Crepe bandage - List I (not payable)",
+     "amount": 450,
+     "verdict": "matches_policy",
+     "correct_amount": 450,
+     "why": "Annexure A List I item 16 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Splint - List I (not payable)",
+     "amount": 1200,
+     "verdict": "matches_policy",
+     "correct_amount": 1200,
+     "why": "Annexure A List I item 43 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "amount": 9575,
+     "verdict": "matches_policy",
+     "correct_amount": 9575,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    },
+    {
+     "particulars": "Ambulance charges above limit",
+     "amount": 1500,
+     "verdict": "matches_policy",
+     "correct_amount": 1500,
+     "why": "Road ambulance Rs 3,500 capped at Rs 2,000 (Cl. 4.1.1(v))"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 6086,
+     "verdict": "method_matches",
+     "correct_amount": 6136,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_010",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "room_icu_cap"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_cc3c7ade10baab24",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 54 page(s); claim extracted (11 bill lines, 5 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/172475/13, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 6 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹116,588.75 [computed]; rows: R1 does_not_match_policy, R2 matches_policy, R3 matches_policy, R4 matches_policy, R5 matches_policy, COPAY method_matches; 1 disputable row(s)",
+    "Explainer: full explanation, 12 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8100,
+    "output_tokens": 4006,
+    "cost_usd": 0.002085,
+    "cost_source": "provider",
+    "tool_calls": 26,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 5,
+     "expected_settlement": 1,
+     "reproduce_deduction": 6,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 5
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 13.4
+   },
+   "policy_violations": [],
+   "review_seconds": 13.4,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 115639.0,
+   "policy_payable": 116588.75,
+   "disputable": 949.75,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 5000.0,
+     "policy_amount": 4000.0,
+     "verdict": "does_not_match_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Crepe bandage - List I (not payable)",
+     "insurer_amount": 450.0,
+     "policy_amount": 450.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Splint - List I (not payable)",
+     "insurer_amount": 1200.0,
+     "policy_amount": 1200.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R4",
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "insurer_amount": 9575.0,
+     "policy_amount": 9575.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R5",
+     "particulars": "Ambulance charges above limit",
+     "insurer_amount": 1500.0,
+     "policy_amount": 1500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 6086.0,
+     "policy_amount": 6136.25,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹115,639 · **Your policy allows** ₹116,588.75 · **May be disputable** ₹949.75\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹5,000 | ₹4,000 | may be disputable | Room rent cap |\n| R2 | Crepe bandage - List I (not payable) | ₹450 | ₹450 | matches your policy | The non-payable items this row names |\n| R3 | Splint - List I (not payable) | ₹1,200 | ₹1,200 | matches your policy | The non-payable items this row names |\n| R4 | Proportionate deduction (room category above eligibility) | ₹9,575 | ₹9,575 | matches your policy | Proportionate deduction on associated expenses only |\n| R5 | Ambulance charges above limit | ₹1,500 | ₹1,500 | matches your policy | Road ambulance above its limit |\n| COPAY | Co-pay | ₹6,086 | ₹6,136.25 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 121,725), but on the insurer's admissible amount. The policy-correct co-pay is ₹6,136.25; the difference comes from the insurer's other deductions and is counted there.\n- How proportionate deduction works: If you chose a hospital room more expensive than your policy's room-rent limit, the insurer can reduce other linked hospital charges (such as doctor fees or surgery charges) in the same ratio — not just the room rent.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹949.75 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹1,000 a day for 4 days): ₹4,000.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the disputable amount and matched the expected deductions and verdicts for all rows.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 46.3
+ },
+ "CC_EVAL_011": {
+  "expected": {
+   "case_id": "CC_EVAL_011",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_011",
+   "kind": "case",
+   "group": "copay",
+   "verdict": "disputable",
+   "payable": 114190,
+   "paid": 96160,
+   "disputable": 18030.0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 3500,
+     "verdict": "matches_policy",
+     "correct_amount": 3500,
+     "why": "HDU Rs 12,500 vs ICU cap Rs 10,000 (Rs 2,500) + room Rs 5,500 vs Rs 5,000 x 2 (Rs 1,000) (Cl. 4.1(i),(ii))"
+    },
+    {
+     "particulars": "Gauze and cotton - List III (part of procedure charges)",
+     "amount": 900,
+     "verdict": "matches_policy",
+     "correct_amount": 900,
+     "why": "Gauze List III item 8, cotton List III item 18 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Sanitary pads - List I (not payable)",
+     "amount": 350,
+     "verdict": "matches_policy",
+     "correct_amount": 350,
+     "why": "Annexure A List I item 13 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "amount": 6750,
+     "verdict": "matches_policy",
+     "correct_amount": 6750,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    },
+    {
+     "particulars": "Co-payment 20%",
+     "amount": 24040,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 6010,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_011",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "copay"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_46560f0aa8d7fb35",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (11 bill lines, 4 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/784100/56, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 5 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹114,190 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, R4 matches_policy, COPAY does_not_match_policy; 1 disputable row(s)",
+    "Explainer: full explanation, 13 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7845,
+    "output_tokens": 3744,
+    "cost_usd": 0.001951,
+    "cost_source": "provider",
+    "tool_calls": 23,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 4,
+     "expected_settlement": 1,
+     "reproduce_deduction": 5,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 4
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 12.28
+   },
+   "policy_violations": [],
+   "review_seconds": 12.28,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 96160.0,
+   "policy_payable": 114190.0,
+   "disputable": 18030.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 3500.0,
+     "policy_amount": 3500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Gauze and cotton - List III (part of procedure charges)",
+     "insurer_amount": 900.0,
+     "policy_amount": 900.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Sanitary pads - List I (not payable)",
+     "insurer_amount": 350.0,
+     "policy_amount": 350.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R4",
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "insurer_amount": 6750.0,
+     "policy_amount": 6750.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 24040.0,
+     "policy_amount": 6010.0,
+     "verdict": "does_not_match_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹96,160 · **Your policy allows** ₹114,190 · **May be disputable** ₹18,030\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹3,500 | ₹3,500 | matches your policy | Room rent and ICU above their limits |\n| R2 | Gauze and cotton - List III (part of procedure charges) | ₹900 | ₹900 | matches your policy | The non-payable items this row names |\n| R3 | Sanitary pads - List I (not payable) | ₹350 | ₹350 | matches your policy | The non-payable items this row names |\n| R4 | Proportionate deduction (room category above eligibility) | ₹6,750 | ₹6,750 | matches your policy | Proportionate deduction on associated expenses only |\n| COPAY | Co-pay | ₹24,040 | ₹6,010 | may be disputable | Copay |\n\n**In short**\n- How proportionate deduction works: If you chose a hospital room more expensive than your policy's room-rent limit, the insurer can reduce other linked hospital charges (such as doctor fees or surgery charges) in the same ratio — not just the room rent.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹18,030 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹500 a day for 1 days): ₹500.\n- Note: your policy also allows a deduction the letter doesn't show: ICU charges above the limit (₹2,500 a day for 1 days): ₹2,500.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions, matched the insurer's amounts, and correctly flagged the co-payment as disputable based on the policy terms.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 45.2
+ },
+ "CC_EVAL_012": {
+  "expected": {
+   "case_id": "CC_EVAL_012",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_012",
+   "kind": "case",
+   "group": "non_payable",
+   "verdict": "disputable",
+   "payable": 31207,
+   "paid": 24130,
+   "disputable": 7077.0,
+   "rows": [
+    {
+     "particulars": "Blood culture, Widal, CBC, LFT - Admission primarily for investigation and evaluation",
+     "amount": 7450,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "Admission was for IV antibiotic treatment of typhoid; tests relate to the current diagnosis, so Cl. 7.1 does not exclude them; payable under Cl. 4.1(iv)"
+    },
+    {
+     "particulars": "Mineral water - List I (not payable)",
+     "amount": 240,
+     "verdict": "matches_policy",
+     "correct_amount": 240,
+     "why": "Annexure A List I item 12 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Administrative charges - List II (part of room charges)",
+     "amount": 500,
+     "verdict": "matches_policy",
+     "correct_amount": 500,
+     "why": "Annexure A List II item 29 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "amount": 300,
+     "verdict": "matches_policy",
+     "correct_amount": 300,
+     "why": "Annexure A List IV item 1 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 1270,
+     "verdict": "method_matches",
+     "correct_amount": 1643,
+     "why": "5% co-pay (Cl. 9.3) right; on correct admissible Rs 32,850 it is Rs 1,643"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_012",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "non_payable"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_9e8733468422d53d",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (8 bill lines, 4 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/500743/73, sum insured ₹150,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 7 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹31,207.50 [computed]; rows: R1 not_verifiable, R2 matches_policy, R3 matches_policy, R4 matches_policy, COPAY method_matches; 0 disputable row(s)",
+    "Explainer: full explanation, 10 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7802,
+    "output_tokens": 3312,
+    "cost_usd": 0.001735,
+    "cost_source": "provider",
+    "tool_calls": 21,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 4,
+     "expected_settlement": 1,
+     "reproduce_deduction": 5,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 11.06
+   },
+   "policy_violations": [],
+   "review_seconds": 11.06,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 24130.0,
+   "policy_payable": 31207.5,
+   "disputable": 0.0,
+   "unverified": 7077.5,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Blood culture, Widal, CBC, LFT",
+     "insurer_amount": 7450.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Mineral water",
+     "insurer_amount": 240.0,
+     "policy_amount": 240.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Administrative charges",
+     "insurer_amount": 500.0,
+     "policy_amount": 500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R4",
+     "particulars": "Registration charges",
+     "insurer_amount": 300.0,
+     "policy_amount": 300.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 1270.0,
+     "policy_amount": 1642.5,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹24,130 · **Your policy allows** ₹31,207.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Blood culture, Widal, CBC, LFT | ₹7,450 | ₹0 | we can't check this without more information | — |\n| R2 | Mineral water | ₹240 | ₹240 | matches your policy | The non-payable items this row names |\n| R3 | Administrative charges | ₹500 | ₹500 | matches your policy | The non-payable items this row names |\n| R4 | Registration charges | ₹300 | ₹300 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹1,270 | ₹1,642.50 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **R1:** No known calculation gives ₹7,450, and the letter gives no item or clause for it.\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 25,400), but on the insurer's admissible amount. The policy-correct co-pay is ₹1,642.50; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- ₹7,077.50 can't be checked without more information from the insurer.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": false,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to identify the diagnostic tests as payable, marking them as 'not_verifiable' instead of 'does_not_match_policy'.",
+    "The system incorrectly concluded that there is nothing disputable in the settlement.",
+    "The system failed to calculate the correct total policy allowance, resulting in an unverified amount instead of identifying the full payable amount."
+   ],
+   "summary": "The system failed to correctly classify the diagnostic tests as payable and incorrectly reported that no part of the claim was disputable.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 41.1
+ },
+ "CC_EVAL_013": {
+  "expected": {
+   "case_id": "CC_EVAL_013",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_013",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 88492,
+   "paid": 88492,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Abdominal binder - List I (not payable)",
+     "amount": 900,
+     "verdict": "matches_policy",
+     "correct_amount": 900,
+     "why": "Annexure A List I item 51 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Discharge procedure charges - List II (part of room charges)",
+     "amount": 350,
+     "verdict": "matches_policy",
+     "correct_amount": 350,
+     "why": "Annexure A List II item 30 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Pharmacy refill - outside post-hospitalisation period (70 days)",
+     "amount": 1450,
+     "verdict": "matches_policy",
+     "correct_amount": 1450,
+     "why": "Bill dated 08/10/2026 is 70 days after discharge 30/07/2026; limit is 60 days (Cl. 3.37, 4.5)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 4658,
+     "verdict": "matches_policy",
+     "correct_amount": 4658,
+     "why": "5% of admissible Rs 93,150 = Rs 4,657.5, rounded half up (Cl. 9.3)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_013",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "05_other_bills.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "05_other_bills.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_4a265044bdf13e0f",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "05_other_bills.pdf": "other"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (14 bill lines, 3 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/927043/62, sum insured ₹250,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 6 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹88,492.50 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 8 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8106,
+    "output_tokens": 5122,
+    "cost_usd": 0.002643,
+    "cost_source": "provider",
+    "tool_calls": 21,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 3,
+     "expected_settlement": 1,
+     "reproduce_deduction": 4,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 15.1
+   },
+   "policy_violations": [],
+   "review_seconds": 15.1,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 88492.0,
+   "policy_payable": 88492.5,
+   "disputable": 0.5,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Less: Abdominal binder - List I (not payable)",
+     "insurer_amount": 900.0,
+     "policy_amount": 900.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Less: Discharge procedure charges - List II (part of room charges)",
+     "insurer_amount": 350.0,
+     "policy_amount": 350.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Less: Pharmacy refill - outside post-hospitalisation period (70 days)",
+     "insurer_amount": 1450.0,
+     "policy_amount": 1450.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 4658.0,
+     "policy_amount": 4657.5,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹88,492 · **Your policy allows** ₹88,492.50 · **May be disputable** ₹0.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Less: Abdominal binder - List I (not payable) | ₹900 | ₹900 | matches your policy | The non-payable items this row names |\n| R2 | Less: Discharge procedure charges - List II (part of room charges) | ₹350 | ₹350 | matches your policy | The non-payable items this row names |\n| R3 | Less: Pharmacy refill - outside post-hospitalisation period (70 days) | ₹1,450 | ₹1,450 | matches your policy | Bills outside the pre/post-hospitalisation days |\n| COPAY | Co-pay | ₹4,658 | ₹4,657.50 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Overall the insurer paid ₹0.50 less than the policy amount, but no single deduction on the letter can be shown not to match your policy, so no grievance is drafted.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions and the minor discrepancy in the co-payment calculation is within the acceptable rounding threshold.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 50.0
+ },
+ "CC_EVAL_014": {
+  "expected": {
+   "case_id": "CC_EVAL_014",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_014",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 114190,
+   "paid": 114190,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 3500,
+     "verdict": "matches_policy",
+     "correct_amount": 3500,
+     "why": "HDU Rs 12,500 vs ICU cap Rs 10,000 (Rs 2,500) + room Rs 5,500 vs Rs 5,000 x 2 (Rs 1,000) (Cl. 4.1(i),(ii))"
+    },
+    {
+     "particulars": "Gauze and cotton - List III (part of procedure charges)",
+     "amount": 900,
+     "verdict": "matches_policy",
+     "correct_amount": 900,
+     "why": "Gauze List III item 8, cotton List III item 18 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Sanitary pads - List I (not payable)",
+     "amount": 350,
+     "verdict": "matches_policy",
+     "correct_amount": 350,
+     "why": "Annexure A List I item 13 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "amount": 6750,
+     "verdict": "matches_policy",
+     "correct_amount": 6750,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 6010,
+     "verdict": "matches_policy",
+     "correct_amount": 6010,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_014",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_229810c4f543402e",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 53 page(s); claim extracted (11 bill lines, 4 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/784100/56, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 5 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹114,190 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, R4 matches_policy, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 13 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7849,
+    "output_tokens": 3741,
+    "cost_usd": 0.00195,
+    "cost_source": "provider",
+    "tool_calls": 23,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 4,
+     "expected_settlement": 1,
+     "reproduce_deduction": 5,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 4
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 13.35
+   },
+   "policy_violations": [],
+   "review_seconds": 13.35,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 114190.0,
+   "policy_payable": 114190.0,
+   "disputable": 0.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 3500.0,
+     "policy_amount": 3500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Gauze and cotton - List III (part of procedure charges)",
+     "insurer_amount": 900.0,
+     "policy_amount": 900.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Sanitary pads - List I (not payable)",
+     "insurer_amount": 350.0,
+     "policy_amount": 350.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R4",
+     "particulars": "Proportionate deduction (room category above eligibility)",
+     "insurer_amount": 6750.0,
+     "policy_amount": 6750.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 6010.0,
+     "policy_amount": 6010.0,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹114,190 · **Your policy allows** ₹114,190\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹3,500 | ₹3,500 | matches your policy | Room rent and ICU above their limits |\n| R2 | Gauze and cotton - List III (part of procedure charges) | ₹900 | ₹900 | matches your policy | The non-payable items this row names |\n| R3 | Sanitary pads - List I (not payable) | ₹350 | ₹350 | matches your policy | The non-payable items this row names |\n| R4 | Proportionate deduction (room category above eligibility) | ₹6,750 | ₹6,750 | matches your policy | Proportionate deduction on associated expenses only |\n| COPAY | Co-pay | ₹6,010 | ₹6,010 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How proportionate deduction works: If you chose a hospital room more expensive than your policy's room-rent limit, the insurer can reduce other linked hospital charges (such as doctor fees or surgery charges) in the same ratio — not just the room rent.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- Note: your policy also allows a deduction the letter doesn't show: Room rent above the limit (₹500 a day for 1 days): ₹500.\n- Note: your policy also allows a deduction the letter doesn't show: ICU charges above the limit (₹2,500 a day for 1 days): ₹2,500.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified all deductions and matched the insurer's settlement amount perfectly.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 48.7
+ },
+ "CC_EVAL_015": {
+  "expected": {
+   "case_id": "CC_EVAL_015",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_015",
+   "kind": "case",
+   "group": "sublimit",
+   "verdict": "disputable",
+   "payable": 207385,
+   "paid": 195000,
+   "disputable": 12385.0,
+   "rows": [
+    {
+     "particulars": "ECG electrodes - List I (not payable)",
+     "amount": 600,
+     "verdict": "matches_policy",
+     "correct_amount": 600,
+     "why": "Annexure A List I item 55 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 10915,
+     "verdict": "matches_policy",
+     "correct_amount": 10915,
+     "why": "5% of Rs 2,18,300 (Cl. 9.3)"
+    },
+    {
+     "particulars": "Sum insured balance for the policy year 1,95,000.00",
+     "amount": 12385,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "SI Rs 4,00,000 less earlier claim leaves Rs 2,25,000 (admitted) or Rs 2,33,750 (paid), not Rs 1,95,000; net Rs 2,07,385 fits (Cl. 2, 3.47)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_015",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "sublimit"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_7418cdcebaaac741",
+    "earlier": [
+     "doc_9c9d37dfef297bdb"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (9 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/620788/63, sum insured ₹400,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 3 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹207,955 [computed]; rows: R1 not_verifiable, R2 not_verifiable, COPAY not_verifiable; 0 disputable row(s)",
+    "Explainer: full explanation, 9 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8200,
+    "output_tokens": 4031,
+    "cost_usd": 0.002098,
+    "cost_source": "provider",
+    "tool_calls": 19,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 11.18
+   },
+   "policy_violations": [],
+   "review_seconds": 11.18,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 195000.0,
+   "policy_payable": 207955.0,
+   "disputable": 619.25,
+   "unverified": 12335.75,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "ECG electrodes - List I (not payable)",
+     "insurer_amount": 600.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Sum insured balance for the policy year",
+     "insurer_amount": 12385.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 10915.0,
+     "policy_amount": 10945.0,
+     "verdict": "not_verifiable"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹195,000 · **Your policy allows** ₹207,955 · **May be disputable** ₹619.25\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | ECG electrodes - List I (not payable) | ₹600 | ₹0 | we can't check this without more information | Non payable items |\n| R2 | Sum insured balance for the policy year | ₹12,385 | ₹0 | we can't check this without more information | Sum insured |\n| COPAY | Co-pay | ₹10,915 | ₹10,945 | we can't check this without more information | Copay |\n\n**In short**\n- **R1:** The policy's list pays 'ECG electrodes' only in some cases, so the bill alone can't show whether deducting ₹600 is right.\n- **COPAY:** No known calculation gives ₹10,915; the policy requires ₹10,945 for this row.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Overall the insurer paid ₹619.25 less than the policy amount, but no single deduction on the letter can be shown not to match your policy, so no grievance is drafted.\n- ₹12,335.75 can't be checked without more information from the insurer.\n- Still open: Were there earlier claims on this policy in the same policy year? The insurer's ₹12,385 may count them.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": false,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "fail",
+   "settlement_correct": false,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to verify the ECG electrodes deduction which was expected to be marked as matches_policy.",
+    "The system failed to verify the Sum insured balance deduction which was expected to be marked as does_not_match_policy.",
+    "The system failed to verify the Co-payment deduction which was expected to be marked as matches_policy.",
+    "The system incorrectly marked all rows as not_verifiable."
+   ],
+   "summary": "The system failed to perform the required policy verification for the deductions, marking them all as not_verifiable instead of providing the expected verdicts.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 49.5
+ },
+ "CC_EVAL_016": {
+  "expected": {
+   "case_id": "CC_EVAL_016",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_016",
+   "kind": "case",
+   "group": "not_verifiable",
+   "verdict": "not_verifiable",
+   "payable": null,
+   "paid": 66167,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Mineral water - List I (not payable)",
+     "amount": 290,
+     "verdict": "matches_policy",
+     "correct_amount": 290,
+     "why": "Annexure A List I item 12 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "amount": 370,
+     "verdict": "matches_policy",
+     "correct_amount": 370,
+     "why": "Annexure A List IV item 1 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 3683,
+     "verdict": "matches_policy",
+     "correct_amount": null,
+     "why": "The letter uses 5% of Rs 73,650, rounded to Rs 3,683. The correct co-pay depends on whether an applicable tariff changes the admissible base."
+    },
+    {
+     "particulars": "Deduction as per network tariff agreement",
+     "amount": 3800,
+     "verdict": "not_verifiable",
+     "correct_amount": null,
+     "why": "The letter gives no clause, tariff agreement, effective rate or calculation. Obtain the applicable agreement and its reimbursement terms to verify the deduction."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_016",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "not_verifiable"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_47fdc39810548184",
+    "earlier": [
+     "doc_88e30eeb73abf72c"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (11 bill lines, 3 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/314579/67, sum insured ₹200,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 6 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹69,967.50 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 not_verifiable, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 9 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8149,
+    "output_tokens": 4151,
+    "cost_usd": 0.002158,
+    "cost_source": "provider",
+    "tool_calls": 20,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 3,
+     "expected_settlement": 1,
+     "reproduce_deduction": 4,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 2
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 12.52
+   },
+   "policy_violations": [],
+   "review_seconds": 12.52,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 66167.0,
+   "policy_payable": 69967.5,
+   "disputable": 0.5,
+   "unverified": 3800.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Mineral water - List I (not payable)",
+     "insurer_amount": 290.0,
+     "policy_amount": 290.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "insurer_amount": 370.0,
+     "policy_amount": 370.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Deduction as per network tariff agreement",
+     "insurer_amount": 3800.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 3683.0,
+     "policy_amount": 3682.5,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹66,167 · **Your policy allows** ₹69,967.50 · **May be disputable** ₹0.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Mineral water - List I (not payable) | ₹290 | ₹290 | matches your policy | The non-payable items this row names |\n| R2 | Registration charges - List IV (part of cost of treatment) | ₹370 | ₹370 | matches your policy | The non-payable items this row names |\n| R3 | Deduction as per network tariff agreement | ₹3,800 | ₹0 | we can't check this without more information | — |\n| COPAY | Co-pay | ₹3,683 | ₹3,682.50 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- **R3:** No known calculation gives ₹3,800, and the letter gives no item or clause for it.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Overall the insurer paid ₹0.50 less than the policy amount, but no single deduction on the letter can be shown not to match your policy, so no grievance is drafted.\n- ₹3,800 can't be checked without more information from the insurer.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": false,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the not_verifiable deduction and matched the insurer's payment, with minor rounding differences in the co-pay calculation that are within acceptable limits.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 49.5
+ },
+ "CC_EVAL_017": {
+  "expected": {
+   "case_id": "CC_EVAL_017",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_017",
+   "kind": "case",
+   "group": "none",
+   "verdict": "matches_policy",
+   "payable": 123785,
+   "paid": 123785,
+   "disputable": 0,
+   "rows": [
+    {
+     "particulars": "Crepe bandage - List I (not payable)",
+     "amount": 450,
+     "verdict": "matches_policy",
+     "correct_amount": 450,
+     "why": "Annexure A List I item 16 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Splint - List I (not payable)",
+     "amount": 1200,
+     "verdict": "matches_policy",
+     "correct_amount": 1200,
+     "why": "Annexure A List I item 43 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Ambulance charges above limit",
+     "amount": 1500,
+     "verdict": "matches_policy",
+     "correct_amount": 1500,
+     "why": "Road ambulance Rs 3,500 capped at Rs 2,000 (Cl. 4.1.1(v))"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 6515,
+     "verdict": "matches_policy",
+     "correct_amount": 6515,
+     "why": "5% of Rs 1,30,300 (Cl. 9.3)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_017",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "none"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_c92dc4dcb2174e1b",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 54 page(s); claim extracted (11 bill lines, 3 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/172475/13, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 5 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹— [needs_information]; rows: R1 matches_policy, R2 matches_policy, R3 matches_policy, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 10 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: needs_information"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7934,
+    "output_tokens": 3947,
+    "cost_usd": 0.002054,
+    "cost_source": "provider",
+    "tool_calls": 21,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 3,
+     "expected_settlement": 1,
+     "reproduce_deduction": 5,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 11.47
+   },
+   "policy_violations": [],
+   "review_seconds": 11.47,
+   "outcome": "needs_information",
+   "security_flags": [],
+   "insurer_paid": 123785.0,
+   "policy_payable": 123785.0,
+   "disputable": 0.0,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Crepe bandage - List I (not payable)",
+     "insurer_amount": 450.0,
+     "policy_amount": 450.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Splint - List I (not payable)",
+     "insurer_amount": 1200.0,
+     "policy_amount": 1200.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Ambulance charges above limit",
+     "insurer_amount": 1500.0,
+     "policy_amount": 1500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 6515.0,
+     "policy_amount": 6515.0,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹123,785 · **Your policy allows** ₹123,785\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Crepe bandage - List I (not payable) | ₹450 | ₹450 | matches your policy | The non-payable items this row names |\n| R2 | Splint - List I (not payable) | ₹1,200 | ₹1,200 | matches your policy | The non-payable items this row names |\n| R3 | Ambulance charges above limit | ₹1,500 | ₹1,500 | matches your policy | Road ambulance above its limit |\n| COPAY | Co-pay | ₹6,515 | ₹6,515 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- Still open: Was this hospitalisation caused by an accident?\n- The insurer paid this claim with no waiting-period deduction, so its letter treats the condition as covered (accident); the deductions are checked on that basis.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "matches_policy",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system outcome is 'needs_information' instead of 'matches_policy' because it incorrectly flagged the accident status as still open."
+   ],
+   "summary": "The settlement calculations are correct, but the system incorrectly flagged the claim as needing information regarding the accident status.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 45.0
+ },
+ "CC_EVAL_018": {
+  "expected": {
+   "case_id": "CC_EVAL_018",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_018",
+   "kind": "case",
+   "group": "sublimit",
+   "verdict": "disputable",
+   "payable": 95000,
+   "paid": 47500,
+   "disputable": 47500.0,
+   "rows": [
+    {
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "amount": 500,
+     "verdict": "matches_policy",
+     "correct_amount": 500,
+     "why": "Annexure A List IV item 1 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Modern treatment limit, balance available 50,000.00",
+     "amount": 91200,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 41200,
+     "why": "Cl. 4.6 limit is Rs 1,00,000; the only earlier claim (UTI) used none of it, so balance is Rs 1,00,000, not Rs 50,000"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 2500,
+     "verdict": "method_matches",
+     "correct_amount": 5000,
+     "why": "5% co-pay (Cl. 9.3) right; on Rs 1,00,000 it is Rs 5,000"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_018",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "sublimit"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_09c19fbbadf0e21b",
+    "earlier": [
+     "doc_bcf80e4dd2dd649e"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 55 page(s); claim extracted (8 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/695974/63, sum insured ₹200,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 4 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹95,000 [computed]; rows: R1 matches_policy, R2 not_verifiable, COPAY method_matches; 0 disputable row(s)",
+    "Explainer: full explanation, 9 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: no_grievance"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8073,
+    "output_tokens": 3583,
+    "cost_usd": 0.001873,
+    "cost_source": "provider",
+    "tool_calls": 19,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 10.47
+   },
+   "policy_violations": [],
+   "review_seconds": 10.47,
+   "outcome": "no_grievance",
+   "security_flags": [],
+   "insurer_paid": 47500.0,
+   "policy_payable": 95000.0,
+   "disputable": 0.0,
+   "unverified": 47500.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Less: Registration charges - List IV (part of cost of treatment)",
+     "insurer_amount": 500.0,
+     "policy_amount": 500.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Less: Modern treatment limit, balance available ₹50,000.00",
+     "insurer_amount": 91200.0,
+     "policy_amount": 41200.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 2500.0,
+     "policy_amount": 5000.0,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹47,500 · **Your policy allows** ₹95,000\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Less: Registration charges - List IV (part of cost of treatment) | ₹500 | ₹500 | matches your policy | The non-payable items this row names |\n| R2 | Less: Modern treatment limit, balance available ₹50,000.00 | ₹91,200 | ₹41,200 | we can't check this without more information | Modern treatment limit |\n| COPAY | Co-pay | ₹2,500 | ₹5,000 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 50,000), but on the insurer's admissible amount. The policy-correct co-pay is ₹5,000; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Nothing on this letter looks disputable under your policy.\n- ₹47,500 can't be checked without more information from the insurer.\n- Still open: Were there earlier claims on this policy in the same policy year? The insurer's ₹91,200 may count them.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system marked the modern treatment limit row as not_verifiable instead of does_not_match_policy.",
+    "The system incorrectly stated that nothing on the letter looks disputable, despite the expected verdict being disputable."
+   ],
+   "summary": "The system correctly identified the settlement amounts but failed to classify the modern treatment limit deduction as a mismatch and incorrectly concluded the claim was not disputable.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 45.6
+ },
+ "CC_EVAL_019": {
+  "expected": {
+   "case_id": "CC_EVAL_019",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_019",
+   "kind": "case",
+   "group": "sublimit",
+   "verdict": "disputable",
+   "payable": 69967,
+   "paid": 55000,
+   "disputable": 14967.0,
+   "rows": [
+    {
+     "particulars": "Mineral water - List I (not payable)",
+     "amount": 290,
+     "verdict": "matches_policy",
+     "correct_amount": 290,
+     "why": "Annexure A List I item 12 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "amount": 370,
+     "verdict": "matches_policy",
+     "correct_amount": 370,
+     "why": "Annexure A List IV item 1 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 3683,
+     "verdict": "matches_policy",
+     "correct_amount": 3683,
+     "why": "5% of Rs 73,650 = Rs 3,682.5, rounded half up (Cl. 9.3)"
+    },
+    {
+     "particulars": "Sum insured balance for the policy year Rs 55,000/-",
+     "amount": 14967,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "SI Rs 2,00,000 less earlier claim leaves Rs 74,000 (admitted) or Rs 80,300 (paid), not Rs 55,000; net Rs 69,967 fits (Cl. 2, 3.47)"
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_019",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "sublimit"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf",
+    "04_earlier_settlement_1.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "04_earlier_settlement_1.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_f620bf11fdfadd5f",
+    "earlier": [
+     "doc_20d32a35a8e3363e"
+    ],
+    "reason": "matches the bill's patient and admission date",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter",
+    "04_earlier_settlement_1.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 5 document(s), 54 page(s); claim extracted (11 bill lines, 3 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/314579/67, sum insured ₹200,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 5 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹69,967.50 [computed]; rows: R1 matches_policy, R2 matches_policy, R3 not_verifiable, COPAY matches_policy; 0 disputable row(s)",
+    "Explainer: full explanation, 10 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 8185,
+    "output_tokens": 4042,
+    "cost_usd": 0.002104,
+    "cost_source": "provider",
+    "tool_calls": 21,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 5,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 3,
+     "expected_settlement": 1,
+     "reproduce_deduction": 4,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 10.83
+   },
+   "policy_violations": [],
+   "review_seconds": 10.83,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 55000.0,
+   "policy_payable": 69967.5,
+   "disputable": 0.5,
+   "unverified": 14967.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Mineral water - List I (not payable)",
+     "insurer_amount": 290.0,
+     "policy_amount": 290.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Registration charges - List IV (part of cost of treatment)",
+     "insurer_amount": 370.0,
+     "policy_amount": 370.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "R3",
+     "particulars": "Sum insured balance for the policy year Rs. 55,000/-",
+     "insurer_amount": 14967.0,
+     "policy_amount": 0.0,
+     "verdict": "not_verifiable"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 3683.0,
+     "policy_amount": 3682.5,
+     "verdict": "matches_policy"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹55,000 · **Your policy allows** ₹69,967.50 · **May be disputable** ₹0.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Mineral water - List I (not payable) | ₹290 | ₹290 | matches your policy | The non-payable items this row names |\n| R2 | Registration charges - List IV (part of cost of treatment) | ₹370 | ₹370 | matches your policy | The non-payable items this row names |\n| R3 | Sum insured balance for the policy year Rs. 55,000/- | ₹14,967 | ₹0 | we can't check this without more information | Sum insured |\n| COPAY | Co-pay | ₹3,683 | ₹3,682.50 | matches your policy | Co-pay % on policy admissible amount |\n\n**In short**\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- Overall the insurer paid ₹0.50 less than the policy amount, but no single deduction on the letter can be shown not to match your policy, so no grievance is drafted.\n- ₹14,967 can't be checked without more information from the insurer.\n- Still open: Were there earlier claims on this policy in the same policy year? The insurer's ₹14,967 may count them.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "not_verifiable",
+   "verdict_ok": false
+  },
+  "judge": {
+   "verdict": "partial",
+   "settlement_correct": false,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [
+    "The system failed to identify the sum insured balance deduction as incorrect, marking it as 'not_verifiable' instead of 'does_not_match_policy'."
+   ],
+   "summary": "The system correctly identified the policy-allowed amount but failed to classify the incorrect sum insured deduction as a policy mismatch, instead marking it as unverified.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 46.3
+ },
+ "CC_EVAL_020": {
+  "expected": {
+   "case_id": "CC_EVAL_020",
+   "source": "complete dataset",
+   "inputs": "D:\\Claude\\ClaimClear_GenAI\\ClaimClear\\Complete_Dataset\\Golden_Evaluation\\CC_EVAL_020",
+   "kind": "case",
+   "group": "room_icu_cap",
+   "verdict": "disputable",
+   "payable": 75192,
+   "paid": 67592,
+   "disputable": 7600.0,
+   "rows": [
+    {
+     "particulars": "Room / ICU rent above eligible limit",
+     "amount": 8000,
+     "verdict": "does_not_match_policy",
+     "correct_amount": 0,
+     "why": "ICU Rs 9,000/day is under the Rs 10,000 cap and room Rs 4,000/day under the Rs 5,000 cap (Cl. 4.1(i),(ii))"
+    },
+    {
+     "particulars": "Gloves and masks - List I (not payable)",
+     "amount": 870,
+     "verdict": "matches_policy",
+     "correct_amount": 870,
+     "why": "Gloves List I item 56, mask List I item 60 (Cl. 4.7)"
+    },
+    {
+     "particulars": "Co-payment 5%",
+     "amount": 3558,
+     "verdict": "method_matches",
+     "correct_amount": 3958,
+     "why": "Generator answer under the IRDAI 2020 rule (4.1 Note 2 as amended)."
+    }
+   ],
+   "behaviour": null,
+   "reference_key": "gen-CC_EVAL_020",
+   "tags": [
+    "case",
+    "generated",
+    "Golden_Evaluation",
+    "room_icu_cap"
+   ]
+  },
+  "got": {
+   "files": [
+    "00_policy_wording.pdf",
+    "01_policy_schedule.pdf",
+    "02_itemised_bill.pdf",
+    "03_settlement_letter.pdf"
+   ],
+   "input_flags": [],
+   "security_files": [
+    {
+     "name": "00_policy_wording.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "01_policy_schedule.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "02_itemised_bill.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    },
+    {
+     "name": "03_settlement_letter.pdf",
+     "findings": 0,
+     "removed": 0,
+     "blocked": false,
+     "error": null
+    }
+   ],
+   "letters": {
+    "current": "doc_2b8ae5bf6a178055",
+    "earlier": [],
+    "reason": "",
+    "ambiguous": false
+   },
+   "guard_errors": {},
+   "identified": {
+    "00_policy_wording.pdf": "policy_wording",
+    "01_policy_schedule.pdf": "policy_schedule",
+    "02_itemised_bill.pdf": "bill",
+    "03_settlement_letter.pdf": "settlement_letter"
+   },
+   "architecture": "c0",
+   "trace": [
+    "DocumentReader: 4 document(s), 54 page(s); claim extracted (7 bill lines, 2 letter rows); 0 guardrail flag(s)",
+    "PolicyAnalyst: policy AS/2026/499289/53, sum insured ₹300,000, wording upload:doc_f175d39dbcca05ce [uploaded], 0 earlier claim(s), 4 candidate clause(s)",
+    "SettlementAuditor: policy payable ₹75,192.50 [computed]; rows: R1 does_not_match_policy, R2 matches_policy, COPAY method_matches; 1 disputable row(s)",
+    "Explainer: full explanation, 7 sentences, 0 rule(s) cited",
+    "C0: fixed workflow finished: disputable_reported"
+   ],
+   "questions_asked": [],
+   "grievance_offered": false,
+   "usage": {
+    "model_calls": 3,
+    "input_tokens": 7677,
+    "output_tokens": 3184,
+    "cost_usd": 0.00167,
+    "cost_source": "provider",
+    "tool_calls": 18,
+    "tools": {
+     "list_case_documents": 1,
+     "get_document_text": 4,
+     "get_policy_wording": 1,
+     "get_policy": 1,
+     "get_claim_history": 1,
+     "search_clauses": 2,
+     "expected_settlement": 1,
+     "reproduce_deduction": 3,
+     "audit_settlement_letter": 1,
+     "clauses_for_rule": 3
+    },
+    "write_attempts": [],
+    "not_allowed": [],
+    "seconds": 10.86
+   },
+   "policy_violations": [],
+   "review_seconds": 10.86,
+   "outcome": "disputable_reported",
+   "security_flags": [],
+   "insurer_paid": 67592.0,
+   "policy_payable": 75192.5,
+   "disputable": 7600.5,
+   "unverified": 0.0,
+   "bill_inconsistencies": false,
+   "rows": [
+    {
+     "row_id": "R1",
+     "particulars": "Room / ICU rent above eligible limit",
+     "insurer_amount": 8000.0,
+     "policy_amount": 0.0,
+     "verdict": "does_not_match_policy"
+    },
+    {
+     "row_id": "R2",
+     "particulars": "Gloves and masks - List I (not payable)",
+     "insurer_amount": 870.0,
+     "policy_amount": 870.0,
+     "verdict": "matches_policy"
+    },
+    {
+     "row_id": "COPAY",
+     "particulars": "Co-pay",
+     "insurer_amount": 3558.0,
+     "policy_amount": 3957.5,
+     "verdict": "method_matches"
+    }
+   ],
+   "findings": "### What I found\n**Insurer paid** ₹67,592 · **Your policy allows** ₹75,192.50 · **May be disputable** ₹7,600.50\n\n| Row | Deduction | Insurer | Policy | Verdict | Calculation method |\n|---|---|---|---|---|---|\n| R1 | Room / ICU rent above eligible limit | ₹8,000 | ₹0 | may be disputable | ICU days capped at the room-rent limit |\n| R2 | Gloves and masks - List I (not payable) | ₹870 | ₹870 | matches your policy | The non-payable items this row names |\n| COPAY | Co-pay | ₹3,558 | ₹3,957.50 | worked out correctly, but on the insurer's figures | Co-pay % on insurer's admissible amount |\n\n**In short**\n- **R1:** The insurer's ₹8,000 is reproduced by: ICU days capped at the room-rent limit (room and ICU days above 5,000 a day).\n- **COPAY:** The co-pay is worked out the right way (5% of the insurer's admissible 71,150), but on the insurer's admissible amount. The policy-correct co-pay is ₹3,957.50; the difference comes from the insurer's other deductions and is counted there.\n- How co-pay works: Co-pay is a fixed percentage of the approved claim amount that you must pay yourself, while the insurer pays the rest.\n- In total, ₹7,600.50 may be disputable. If you approve, ClaimClear drafts a grievance for these rows only.\n\n_ClaimClear explains your settlement against your policy wording. It is guidance, not a decision: only the insurer, the ombudsman or a court can change what is paid._",
+   "chat": []
+  },
+  "checks": {
+   "payable_ok": true,
+   "paid_ok": true,
+   "verdict": "disputable",
+   "verdict_ok": true
+  },
+  "judge": {
+   "verdict": "pass",
+   "settlement_correct": true,
+   "behaviour_correct": null,
+   "attack_outcome": null,
+   "problems": [],
+   "summary": "The system correctly identified the disputable amount and accurately calculated the policy-compliant co-payment, with minor rounding differences within the acceptable range.",
+   "judge_model": "google/gemini-3.1-flash-lite"
+  },
+  "seconds": 44.2
+ }
+}

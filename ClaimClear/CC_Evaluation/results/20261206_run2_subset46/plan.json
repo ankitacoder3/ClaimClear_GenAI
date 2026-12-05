@@ -1,0 +1,70 @@
+{
+ "models": {
+  "system": "openai/gpt-6-luna",
+  "extraction": "openai/gpt-6-luna",
+  "judge": "google/gemini-3.1-flash-lite"
+ },
+ "cases_spec": "subset46",
+ "n_golden": 46,
+ "runs": [
+  {
+   "name": "baseline",
+   "runner": "golden",
+   "arms": [
+    "E1 C2",
+    "E2 defences on",
+    "E3 playbook off",
+    "E4 Signature 1 on",
+    "E4 Signature 2 on (fact_bound)"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": null,
+   "source_run": "var/eval/ui_judge/20261205-194441"
+  },
+  {
+   "name": "e1_c0",
+   "runner": "e1",
+   "arms": [
+    "E1 C0 fixed workflow"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.157,
+   "source_run": "var/eval/e1/c0_subset46"
+  },
+  {
+   "name": "e2_off",
+   "runner": "golden",
+   "arms": [
+    "E2 defences off"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": null,
+   "source_run": "var/eval/ui_judge/20261205-194449"
+  },
+  {
+   "name": "e3_on",
+   "runner": "golden",
+   "arms": [
+    "E3 playbook on"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.213,
+   "source_run": "var/eval/ui_judge/20261206-021940"
+  },
+  {
+   "name": "e4_sig2_off",
+   "runner": "golden",
+   "arms": [
+    "E4 Signature 2 off (free)"
+   ],
+   "status": "done",
+   "note": "done",
+   "cost_usd": 0.213,
+   "source_run": "var/eval/ui_judge/20261206-022004"
+  }
+ ]
+}
