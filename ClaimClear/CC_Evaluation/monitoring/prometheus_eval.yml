@@ -1,0 +1,10 @@
+# Add to the scrape_configs of deploy/monitoring/prometheus.yml (or load as an extra job) to read evaluation results.
+# The exporter: .venv-agents/Scripts/python CC_Evaluation/harness/eval_metrics.py --serve 9110
+scrape_configs:
+  - job_name: claimclear_eval
+    scrape_interval: 1m
+    static_configs:
+      - targets: ["127.0.0.1:9110"]
+
+rule_files:
+  - eval_alerts.yml

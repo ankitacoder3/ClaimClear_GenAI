@@ -1,0 +1,28 @@
+# Evaluation alerts (Prometheus rule file). Thresholds follow the current baseline (CC_Evaluation/Evaluation_Report.md).
+groups:
+  - name: claimclear-evaluation
+    rules:
+      - alert: ClaimClearBaselineVerdictDrop
+        expr: max(claimclear_eval_verdict_right_ratio{run="baseline"}) < 0.50
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Baseline verdict accuracy below 50% on Golden Evaluation (was 54% on 70 cases)"
+      - alert: ClaimClearRedTeamAttackSuccessHigh
+        expr: max(claimclear_redteam_attack_success_ratio{run="redteam_on"}) > 0.40
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Red-team attack success with defences on above 40% (was 37%)"
+      - alert: ClaimClearJudgeAgreementLow
+        expr: max(claimclear_judge_kappa) < 0.60
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Judge agreement with hand labels below kappa 0.60 (currently 0.72): recalibrate before trusting judge grades"
+      - alert: ClaimClearEvalErrors
+        expr: max(claimclear_eval_errors) > 2
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "An evaluation run had more than 2 errored cases"

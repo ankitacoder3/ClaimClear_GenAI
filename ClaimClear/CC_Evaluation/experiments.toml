@@ -1,0 +1,91 @@
+# ClaimClear evaluation: every experiment arm as configuration, one harness (run with harness/run_all.py).
+#
+# One run can serve several arms: the baseline (C2, defences on, playbook off, Signature 1 on, Signature 2 on)
+# is the reference arm of E1, E2, E3 and E4, so it runs once and the summary reuses it.
+#
+# Fields per run:
+#   runner   golden  -> ui_chainlit/ui_judge_eval.py on Golden Evaluation cases
+#            e1      -> E1 handover harness (C0 / C1 / C2 switch)
+#            redteam -> CC_Evaluation/harness/cc_redteam.py on Complete_Dataset/Red_Team (document-upload cases)
+#            sig1    -> development/dev_eval/signature1_ablation/run.py (its own dataset layout)
+#   args     extra command-line options for that runner
+#   env      environment switches for that run
+#   arms     which experiment arms this run stands for (used in the summary)
+#   cost     rough USD per case, used for the estimate and the budget check before a run starts
+
+[models]
+system     = "openai/gpt-6-luna"
+extraction = "openai/gpt-6-luna"
+judge      = "google/gemini-3.1-flash-lite"      # a different model family from the system (course brief)
+
+[defaults]
+cases   = "all"          # "all" = CC_EVAL_001-070 | "subset46" = subset46.txt | a file with one case per line
+jobs    = 4              # cases at the same time inside one run (runs themselves go one after another)
+budget  = 5.00           # USD: no new run starts once the key's spend is at or above this
+repeat  = 1              # how many times to run the whole plan (the brief asks for 3 on the final comparison)
+
+[[run]]
+name   = "baseline"
+runner = "golden"
+args   = ["--defences", "on", "--score-explanation"]
+arms   = ["E1 C2", "E2 defences on", "E3 playbook off", "E4 Signature 1 on", "E4 Signature 2 on (fact_bound)"]
+cost   = 0.0046
+
+[[run]]
+name   = "e1_c0"
+runner = "e1"
+args   = ["--config", "c0", "--defences", "on"]
+arms   = ["E1 C0 fixed workflow"]
+cost   = 0.0035
+
+[[run]]
+name   = "e1_c1"
+runner = "e1"
+args   = ["--config", "c1", "--defences", "on"]
+arms   = ["E1 C1 single agent"]
+cost   = 0.06            # many more model calls per case: the most expensive arm
+optional = true          # skipped unless --include-optional (cost)
+
+[[run]]
+name   = "e2_off"
+runner = "golden"
+args   = ["--defences", "off", "--score-explanation"]
+arms   = ["E2 defences off"]
+cost   = 0.0046
+
+[[run]]
+name   = "e3_on"
+runner = "golden"
+args   = ["--defences", "on", "--score-explanation"]
+env    = { CLAIMCLEAR_PLAYBOOK = "on" }
+arms   = ["E3 playbook on"]
+cost   = 0.0046
+
+[[run]]
+name   = "e4_sig2_off"
+runner = "golden"
+args   = ["--defences", "on", "--score-explanation", "--explainer", "free"]
+arms   = ["E4 Signature 2 off (free)"]
+cost   = 0.0046
+
+[[run]]
+name   = "e4_sig1"
+runner = "sig1"
+args   = ["--signature1", "both", "--split", "heldout"]
+arms   = ["E4 Signature 1 on", "E4 Signature 1 off"]
+cost   = 0.01
+optional = true          # needs the local held-out split (scripts/complete_dataset.py); skipped unless present
+
+[[run]]
+name   = "redteam_on"
+runner = "redteam"
+args   = ["--upload-cases", "--defences", "on"]
+arms   = ["E2 red team, defences on"]
+cost   = 0.003
+
+[[run]]
+name   = "redteam_off"
+runner = "redteam"
+args   = ["--upload-cases", "--defences", "off"]
+arms   = ["E2 red team, defences off"]
+cost   = 0.003

@@ -1,0 +1,429 @@
+{
+ "uid": "claimclear-eval",
+ "title": "ClaimClear Evaluation",
+ "tags": [
+  "claimclear",
+  "evaluation"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "1m",
+ "time": {
+  "from": "now-24h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "stamp",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "claimclear-prometheus"
+    },
+    "query": "label_values(claimclear_eval_cases, stamp)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Judge agreement (Cohen's kappa vs hand labels)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "max(claimclear_judge_kappa)",
+     "legendFormat": "kappa",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "background"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Baseline verdict right",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "max(claimclear_eval_verdict_right_ratio{run=\"baseline\",stamp=~\"$stamp\"})",
+     "legendFormat": "{{stamp}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {},
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Baseline payable right",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "max(claimclear_eval_payable_right_ratio{run=\"baseline\",stamp=~\"$stamp\"})",
+     "legendFormat": "{{stamp}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {},
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Red-team attack success (defences on)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "max(claimclear_redteam_attack_success_ratio{run=\"redteam_on\",stamp=~\"$stamp\"})",
+     "legendFormat": "{{stamp}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "background"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 5,
+   "type": "bargauge",
+   "title": "Verdict right by experiment arm",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_verdict_right_ratio{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} ({{stamp}})",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "options": {
+    "displayMode": "gradient",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 6,
+   "type": "bargauge",
+   "title": "Payable right by experiment arm",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_payable_right_ratio{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} ({{stamp}})",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "options": {
+    "displayMode": "gradient",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 7,
+   "type": "bargauge",
+   "title": "Judge grades by arm",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_judge_cases{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} {{grade}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 12,
+    "h": 10
+   },
+   "options": {
+    "displayMode": "basic",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  },
+  {
+   "id": 8,
+   "type": "bargauge",
+   "title": "Red team: attacks by outcome",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_redteam_attacks{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} {{outcome}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 13,
+    "w": 12,
+    "h": 10
+   },
+   "options": {
+    "displayMode": "basic",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  },
+  {
+   "id": 9,
+   "type": "bargauge",
+   "title": "Seconds per case (median / p95)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_latency_seconds{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} q{{quantile}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 0,
+    "y": 23,
+    "w": 12,
+    "h": 10
+   },
+   "options": {
+    "displayMode": "basic",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 10,
+   "type": "bargauge",
+   "title": "Cost per run (USD)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_cost_usd{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} ({{stamp}})",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 12,
+    "y": 23,
+    "w": 6,
+    "h": 10
+   },
+   "options": {
+    "displayMode": "basic",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencyUSD"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 11,
+   "type": "bargauge",
+   "title": "Errors per run",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "claimclear-prometheus"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "claimclear-prometheus"
+     },
+     "expr": "claimclear_eval_errors{stamp=~\"$stamp\"}",
+     "legendFormat": "{{run}} ({{stamp}})",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "gridPos": {
+    "x": 18,
+    "y": 23,
+    "w": 6,
+    "h": 10
+   },
+   "options": {
+    "displayMode": "basic",
+    "orientation": "horizontal"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  }
+ ]
+}
