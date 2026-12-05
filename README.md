@@ -16,16 +16,13 @@
 
 ---
 
-> **Note:** this README is still detailed. It will be made more concise, and the repository structure and any new
-> files will be updated, once the project is complete; every point, sentence and resource will be checked again then.
-
 ### Final project report
 
 All submission files: [Google Drive folder](https://drive.google.com/drive/folders/1XVALacFSY27NegNNUknZkJ2PioUF8CdR)
 
-1. **Final presentation slides:** [Google Slides](https://docs.google.com/presentation/d/1-mzXhCdOBLP6noTQNrPiYdvwEpKY1RgdadcZV1xfwPk/edit)
-2. **Contribution log:** [Google Sheet](https://docs.google.com/spreadsheets/d/1sxWVVc6NaoU3MKz6Mlmzk5Baz4msIcxBK-_QCfzD_oo/edit?usp=sharing)
-3. **Demo recording:** [🎬 video on Google Drive](https://drive.google.com/file/d/14pUMp8IVgwQAj_SvygOQ8WfvlkBJclNr/view?usp=sharing) (72 s): sample SET-01 from upload to the filed grievance and a follow-up question
+1. **Final presentation slides:** [Gen AI Team5-Claim Clear Final Submissoin](https://docs.google.com/presentation/d/1-mzXhCdOBLP6noTQNrPiYdvwEpKY1RgdadcZV1xfwPk/edit)
+2. **Contribution log:** [Contribution Log](https://docs.google.com/spreadsheets/d/1sxWVVc6NaoU3MKz6Mlmzk5Baz4msIcxBK-_QCfzD_oo/edit?usp=sharing)
+3. **Demo recording:** [Sample Video](https://drive.google.com/file/d/13lZyG3Q2RaH-ji7A95PPU97-vsZSCkpE/view?usp=drive_link) Sample from setting Open Router API Key, upload to the filed grievance and a follow-up question
 4. **Project source code:** https://github.com/ankitacoder3/ClaimClear_GenAI
    - CI: [GitHub Actions](https://github.com/ankitacoder3/ClaimClear_GenAI/actions) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_2_ci_green_with_eval_gate_github.jpg))
 5. **Deployment link** (Docker image on Hugging Face): https://mithuntnt-iitb-genai-team5.hf.space ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/1_ui_welcome_huggingface.jpg)) · [🛡️ security](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_1_security_issue_found_huggingface.jpg)
@@ -37,7 +34,7 @@ All submission files: [Google Drive folder](https://drive.google.com/drive/folde
 ## Contents
 
 1. [Introduction](#a1)
-2. [Prerequisites and tech stack](#a2)
+2. [Tech stack](#a2)
 3. [Run ClaimClear](#a3) · [Steps for recreating ClaimClear](#a4)
 4. [Architecture and screenshots](#a5)
 5. [Usage](#a7)
@@ -62,50 +59,13 @@ You upload the hospital bill, the insurer's settlement letter and the policy. Cl
 
 > **The rule behind every line:** the model proposes, code decides. No LLM computes or checks a rupee figure; document text is data, never instructions; every tool is reached through a `case_id`; a person approves anything that changes the outside world.
 
-### Repository structure
-
-```
-ClaimClear_GenAI/
-├── README.md                       this page
-└── ClaimClear/                     the application
-    ├── start.bat / start.sh / start.py   one command: install, start the servers, open the chat (UI2)
-    ├── start_llm.bat / .sh / .py         start a local LLM and choose its model
-    ├── ui_chainlit/                      Chainlit web UI (welcome checklist, bill row-by-row comparison, agent steps)
-    ├── agents/
-    │   ├── orchestration/          the LangGraph multi-agent system (supervisor, six specialists, critic loop, approval gate, web UI)
-    │   └── toolkit/                one client for every MCP server
-    ├── servers/                    the five MCP servers (ports 8101-8105)
-    │   ├── settlement_engine/      every rupee: expected settlement, 52 calculation methods, matcher, integrity checks
-    │   ├── case_records/           a case's documents, policy schedule, claim history
-    │   ├── policy_kb/              clause search: BM25 + vectors + RRF, reranker, clause IDs, rule maps
-    │   ├── insurer_portal/         file_grievance (gated write) and grievance_status, dry-run backend
-    │   └── document_reader/        PDF/JPG/PNG to text with spans, Tesseract OCR, hidden-text channels
-    ├── contracts/                  shared state, hand-offs, tool schemas
-    ├── memory/                     long-term and episodic memory (with consent)
-    ├── security/                   input guards, consistency checks, streaming figure check
-    ├── tests/                      smoke tests (run_smoke.py) and CI eval gate
-    ├── development/dev_data/                   42 dev cases with answers, the Arogya Sanjeevani wording, policy rules
-    ├── development/dev_eval/                   dev cases (fixed workflow), the same cases through the graph, memory on/off, retrieval
-    ├── scripts/ and deploy/        helper scripts; PostgreSQL + pgvector + MinIO for production backends
-    ├── Complete_Dataset/           golden development & evaluation dataset (info.txt)
-    └── additional_resources/       all documentation: setup/, member1_evaluation_golden_dataset/, member2_knowledge_memory_tools/, member3_orchestration/, member4_ui_security_deployment/, shared/
-```
-
 <p align="right"><a href="#top">Back to top ↑</a></p>
 
 ---
 
 <a id="a2"></a>
 
-## 2. Prerequisites and tech stack
-
-### Prerequisites
-
-* **Python**: any Python 3.8 or newer starts the launcher. The libraries ClaimClear depends on are published for Python 3.12 to 3.14, so the launcher builds the environments with one of those (yours if it fits, otherwise another it finds, otherwise a private copy of Python 3.13 downloaded into the project's `.python` folder; nothing is installed system-wide).
-* **Tesseract OCR** (optional but recommended): reads scans and photos. `winget install UB-Mannheim.TesseractOCR` (Windows), `brew install tesseract` (macOS), `sudo apt-get install tesseract-ocr tesseract-ocr-eng` (Linux). Without it a scanned page is reported unreadable and the graph asks for a better copy instead of guessing. The launcher tries to install it.
-* **A model (optional)**: a local LLM (Ollama, LM Studio or a llama.cpp server) or an **OpenRouter** API key. With no model, answers come from your records, the audit and the policy, but not free-form questions.
-* **Docker (optional)**: only for the production backends (PostgreSQL + pgvector + MinIO); the default needs none.
-
+## 2.Tech stack
 ### Tech stack
 
 | Layer | Technology |
