@@ -402,6 +402,49 @@ Results on the 42 development cases (1 December, scored by code): 41/42 overall 
 
 ## 7. Evidences
 
+Each member: a short table here, the full detail in their own folder. To add or update yours, use the
+[evidence prompt](ClaimClear/additional_resources/member4_ui_security_deployment/evidence_prompt.md).
+
+### Team Member 1: Ankita Sahoo
+
+Evaluation and the golden dataset. Checklist: [TM1_Checklist.md](ClaimClear/additional_resources/member1_evaluation_golden_dataset/TM1_Checklist.md).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **Golden dataset** | Complete_Dataset: 42 development, 70 evaluation and 39 red-team cases with gold files | [Complete_Dataset](ClaimClear/Complete_Dataset/info.md), [consolidation report](ClaimClear/Complete_Dataset/Dataset_Consolidation_Report.md), [gold file validation](ClaimClear/Complete_Dataset/Gold_File_Validation.md), [change log](ClaimClear/Complete_Dataset/Case_Change_Log.md) |
+| | Red-team plan, evaluation set expansion, reference sheets | [red-team plan](ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md), [replacement rationale](ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_replacement_rationale.md), [expansion](ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md), [Reference v3](ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v3.xlsx) |
+| **Evaluation** | Evaluation framework and its reasoning | [thought process](ClaimClear/additional_resources/member1_evaluation_golden_dataset/evaluation_docs/evaluation_thought_process.md), [guide (PDF)](ClaimClear/additional_resources/member1_evaluation_golden_dataset/evaluation_docs/ClaimClear_Evaluation_Guide.pdf), [cheat-sheet (PDF)](ClaimClear/additional_resources/member1_evaluation_golden_dataset/evaluation_docs/ClaimClear_Evaluation_Cheatsheet.pdf) |
+| | Pre-evaluation handover: each member's switches and a minimal doc (E1–E4) | [PRE_EVALUATION.md](ClaimClear/additional_resources/member1_evaluation_golden_dataset/PRE_EVALUATION.md), [handover docs](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E1_architecture_C0_C1_C2.md) |
+| | Experiment runs E1–E4; GPT-6 Luna on all 70 evaluation cases | [CC_Evaluation](ClaimClear/CC_Evaluation/info.md), [experiment guide](ClaimClear/CC_Evaluation/Experiment_creation_guide.md), [GPT-6 Luna report](ClaimClear/CC_Evaluation/GPT-6-Luna/20261204-120622/report.md) |
+| **Model choice** | Base LLM shortlist and domain-specific model review | [shortlist](ClaimClear/additional_resources/member1_evaluation_golden_dataset/project_research/Base_LLM_Shortlist_and_Evaluation_Proposal.md), [model review](ClaimClear/additional_resources/member1_evaluation_golden_dataset/project_research/ClaimClear_Domain_Specific_LLM_Review_and_Model_Selection.md) |
+
+### Team Member 2: Deepshikha Yadav
+
+Knowledge, memory and tools. Overview: [overview.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/overview.md) · handover: [technical_handover.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/technical_handover.md).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **Tools** | Five MCP servers and their integration | [servers](ClaimClear/servers/), [integration](ClaimClear/additional_resources/member2_knowledge_memory_tools/servers_integration.md), [contracts](ClaimClear/additional_resources/member2_knowledge_memory_tools/contracts.md) |
+| | Toolkit with a per-agent allow-list | [toolkit.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/toolkit.md), [code](ClaimClear/agents/toolkit/claimclear_tools/agents.py) |
+| | Settlement engine: sub-limits, cumulative bonus, document checks | [settlement_engine.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/settlement_engine.md), [code](ClaimClear/servers/settlement_engine/) |
+| | Document reader and integrity checks | [document_reader.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/document_reader.md), [case_records.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/case_records.md) |
+| **Knowledge** | Policy KB with a reranker, Precision@K and MAP@K, RAGAS | [policy_kb.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/policy_kb.md), [ragas_eval.py](ClaimClear/development/dev_eval/retrieval/ragas_eval.py) |
+| **Memory** | Episodic memory with consent; memory policy; memory on/off | [memory.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory.md), [memory policy](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory_policy.md), [on/off eval](ClaimClear/additional_resources/member2_knowledge_memory_tools/evaluation_memory_on_off.md), [code](ClaimClear/memory/claimclear_memory/__init__.py) |
+| **Evals** | Signature 1 ablation (E4); dev case book | [E4 Signature 1](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature1_ablation.md), [results](ClaimClear/development/dev_eval/signature1_ablation/results/history.csv), [case book](ClaimClear/additional_resources/member2_knowledge_memory_tools/dev_dataset_case_book.md) |
+| **CI and docs** | Member 2 CI suites; testing guide; code walkthrough | [member2.yml](.github/workflows/member2.yml), [testing guide](ClaimClear/additional_resources/member2_knowledge_memory_tools/testing_guide.md), [code walkthrough](ClaimClear/additional_resources/shared/code_walkthrough.md) |
+
+### Team Member 3: Shashwat Kashyap
+
+Orchestration. Overview: [orchestration.md](ClaimClear/additional_resources/member3_orchestration/orchestration.md) · architecture: [architecture.md](ClaimClear/additional_resources/member3_orchestration/architecture.md).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **Orchestration** | LangGraph review graph: supervisor, six specialists, critic loop | [graph.py](ClaimClear/agents/orchestration/claimclear_graph/graph.py), [agents](ClaimClear/agents/orchestration/claimclear_graph/agents/), [router.py](ClaimClear/agents/orchestration/claimclear_graph/router.py) |
+| | Two pauses: ask the user a question, approval before filing | [the two pauses](ClaimClear/additional_resources/member3_orchestration/orchestration.md#the-two-pauses), [📸 audit](ClaimClear/additional_resources/member3_orchestration/screenshots/2_audit.png) |
+| | Checked extraction for the document reader; chat answerer | [checked_extraction.py](ClaimClear/agents/orchestration/claimclear_graph/checked_extraction.py), [chat.py](ClaimClear/agents/orchestration/claimclear_graph/chat.py), [📸 chat](ClaimClear/additional_resources/member3_orchestration/screenshots/3_chat.png) |
+| **Tests** | A test suite per specialist agent, plus edge cases | [tests](ClaimClear/agents/orchestration/tests/), [testing.md](ClaimClear/additional_resources/member3_orchestration/testing.md) |
+| **Evals** | Architecture comparison C0 / C1 / C2 (E1) | [E1 doc](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E1_architecture_C0_C1_C2.md), [E1 code](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/e1_run.py), [brief (PDF)](ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/Orchestration_and_Servers_Evaluation_Brief.pdf) |
+
 ### Team Member 4: Mithun Dhali
 
 UI, security, deployment and evals. Every item with its details and screenshots:
