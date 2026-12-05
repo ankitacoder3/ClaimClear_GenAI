@@ -29,6 +29,22 @@
 
 One section per team member; each adds their own rows.
 
+### Team Member 2: Deepshikha Yadav (knowledge, memory and tools)
+
+**Full evidence:** [evidences.md](../additional_resources/member2_knowledge_memory_tools/evidences.md)
+
+| Dates | Area | Contribution | Evidence |
+|---|---|---|---|
+| 14 Nov | Core MCP servers & contracts | Built all 5 MCP servers (`settlement-engine` Decimal math, `case-records`, `policy-kb`, `insurer-portal`, `document-reader`), `contracts/`, `claimclear_tools`, `memory/`, and `dev_data` | [servers/](../servers/), [contracts/](../contracts/), [toolkit/](../agents/toolkit/), [evidences.md](../additional_resources/member2_knowledge_memory_tools/evidences.md#11-five-mcp-servers--shared-contracts) |
+| 18 Nov | Memory, extraction & integrity | Added episodic memory (`episodic.py`), `OpenRouter` key setup, LLM extraction format normaliser, document integrity checks (`40/42` dev cases) | [episodic.py](../agents/orchestration/claimclear_graph/episodic.py), [extraction.py](../agents/orchestration/claimclear_graph/extraction.py), [dev_cases.md](../development/dev_eval/dev_cases/results/dev_cases.md) |
+| 20 Nov | Policy KB retrieval | Multi-invoice bill reading, Precision@K / MAP@K metrics, reranker evaluation | [policy_kb.md](../additional_resources/member2_knowledge_memory_tools/policy_kb.md), [kb.py](../servers/policy_kb/policy_kb/kb.py) |
+| 23 Nov | CI & tests | Moved & wired `member2.yml` CI suites across all 5 MCP servers, memory, contracts, and toolkit | [member2.yml](../../.github/workflows/member2.yml), [1_1_mcp_servers_tests.txt](../additional_resources/member2_knowledge_memory_tools/evidence/1_1_mcp_servers_tests.txt) |
+| 25 Nov | E4 Signature 1 | Built and documented Signature 1 ablation (`ON: 40/42` vs `OFF: 20–24/42`, MAE `₹253` vs `₹13k`) | [E4_signature1_ablation.md](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature1_ablation.md), [history.csv](../development/dev_eval/signature1_ablation/results/history.csv) |
+| 29 Nov | UI comparison & RAGAS | Row-by-row bill comparison + rule guides in `findings.py`, explainer clarity, `ragas_eval.py`, architecture diagram | [findings.py](../ui_chainlit/findings.py), [ragas_eval.py](../development/dev_eval/retrieval/ragas_eval.py) |
+| 30 Nov | Engine rules & case books | Cumulative bonus, modern-treatment sub-limits, conditional items, per-split case books (`41/42` dev cases) | [dev_dataset_case_book.md](../additional_resources/member2_knowledge_memory_tools/dev_dataset_case_book.md), [settlement_engine.md](../additional_resources/member2_knowledge_memory_tools/settlement_engine.md) |
+| 1–2 Dec | Dataset & memory policy | IRDAI 2020 worksheets, user-facing privacy & retention policy (`memory-policy-v2`), `Complete_Dataset` loader | [memory_policy.md](../additional_resources/member2_knowledge_memory_tools/memory_policy.md), [complete_dataset.py](../scripts/complete_dataset.py) |
+| 4–5 Dec | Hardening, benchmarks & CI fix | Fixed extraction IDs/negative numbers/`qty` units (`Golden_Evaluation` `16→30/70` pass, `0` crashes), pinned `opentelemetry-sdk<1.46` for CI/Docker, ran 35-query RAGAS/OCR/reranker benchmarks, updated `code_walkthrough.md` & `README.md` | [4_1_extraction_auditor_tests.txt](../additional_resources/member2_knowledge_memory_tools/evidence/4_1_extraction_auditor_tests.txt), [testing_guide.md](../additional_resources/member2_knowledge_memory_tools/testing_guide.md), [code_walkthrough.md](../additional_resources/shared/code_walkthrough.md) |
+
 ### Team Member 4: Mithun Dhali (control, security and deployment)
 
 | Dates | Area | Contribution | Evidence |
