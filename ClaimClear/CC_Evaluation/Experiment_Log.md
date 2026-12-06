@@ -287,6 +287,9 @@ added as the revision, and `GPT-6-Luna.md` compares the two.
 
 ## Conclusion
 
+![E1–E4 at a glance](E1_E4_summary.png)
+
+
 | Question | What the runs showed |
 |---|---|
 | Is the baseline reliable? | verdict right 38/70, payable right 40/70, 0 errors; 73% of verdicts right on the common claim types, 12% on rare ones |

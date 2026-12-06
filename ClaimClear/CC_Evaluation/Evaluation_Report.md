@@ -18,6 +18,9 @@ system model and Gemini 3.1 Flash Lite as the judge (calibrated: Cohen's κ = 0.
 | E4: does the fact-bound explainer (Signature 2) help? | **no: free-form explanations scored better** in both runs (comprehension 4.1 vs 3.0–3.2, ≈ 35% fewer overclaims) |
 | Run-to-run noise | ±1–2 cases out of 46 between two identical runs |
 
+![E1–E4 at a glance](E1_E4_summary.png)
+
+
 ## 1. What is evaluated
 
 ClaimClear reads the bill, the insurer's settlement letter and the policy, recomputes what the policy allows (a
