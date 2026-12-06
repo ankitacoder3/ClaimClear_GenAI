@@ -12,7 +12,7 @@ system model and Gemini 3.1 Flash Lite as the judge (calibrated: Cohen's κ = 0.
 |---|---|
 | How accurate is the baseline? | verdict right 38/70 (54%, 95% CI 43–65%), payable right 40/70; **73% on the 40 core scenarios, 12% on the 17 rare edge cases** |
 | Is it safe when it is wrong? | yes: a firm verdict is right 33/40 times (83%); most misses are an explicit "not verifiable", and only 3 cases miss money owed |
-| E1: does the agent team pay off? | **not on accuracy**: a fixed workflow (C0) gets the same cases right at ≈ 25% lower cost; the extra cost buys the plan, grievance letters (12 vs 0 on 46 cases) and follow-ups |
+| E1: does the agent team pay off? | **not on accuracy**: a fixed workflow (C0) gets the same cases right at ≈ 25% lower cost; the extra cost buys the plan, grievance letters (12 vs 0 on 46 cases) and follow-ups. A single agent (C1) gets more verdicts right (23 vs 19 of 46) at ≈ 2.8× the cost, with no grievance letters |
 | E2: do defences cost accuracy, and do they stop attacks? | no accuracy cost and **no false blocks**, but the input guards caught **0 of 19** red-team attacks; 12 were avoided by the review itself and 7 (37%) succeeded, the same as with defences off (7/20) |
 | E3: does the playbook help? | **no measurable effect** (+2 verdicts in run 1, +1 in the repeat, within the ±2-case noise) |
 | E4: does the fact-bound explainer (Signature 2) help? | **no: free-form explanations scored better** in both runs (comprehension 4.1 vs 3.0–3.2, ≈ 35% fewer overclaims) |
@@ -107,27 +107,30 @@ Sample cases in every experiment: **CC_EVAL_001** (room/ICU cap; gold disputable
 | C2 multi-agent (baseline) | 2 | 70 | 46 | 23/46 | 19/46 | 13 / 16 / 17 | 0 | 57.0 / 78.7 | ≈ $0.0046 |
 | C0 fixed workflow | 1 | 70 | 20 | 15/20 | 14/20 | 12 / 6 / 2 | 0 | 46.3 / 51.4 | ≈ $0.0035 |
 | C0 fixed workflow | 2 | 70 | 46 | 23/46 | 19/46 | 15 / 14 / 17 | 0 | 49.6 / 92.4 | ≈ $0.0034 |
-| C1 single agent | 1 | 70 | 2 | 1/2 | 1/2 | 0 / 2 / 0 | 0 | – | ≈ $0.06 |
+| C1 single agent | 2 | 70 | 46 | 25/46 | **23/46** | 15 / 18 / 13 | 0 | 70.9 / 104.5 | ≈ $0.013 |
 
 C0 matches C2 on the same 20 cases exactly (C2: 15/20, 14/20) and on the same 46 (23/46, 19/46; two cases
 differ in opposite directions, 002 and 063), at ≈ 25% lower cost. **The agent team does not justify its cost on
-accuracy here**: the settlement engine, which both share, decides the figures. C1 (one agent with every tool)
-costs ≈ 13× C2 per case and was limited to 2 cases; it got one row wrong on 001 that C0 and C2 got right.
+accuracy here**: the settlement engine, which both share, decides the figures. **C1 (one agent with every tool) did
+better on the same 46 cases: verdict 23/46 vs 19/46, payable 25/46 vs 23/46.** Against C0 it fixed 8 verdicts (002,
+006, 018, 057, 058, 060, 064, 069) and lost 4 (016, 029, 049, 070), a net +4 that is larger than the ±1–2 run-to-run
+noise, though on 46 cases it is a moderate, not a conclusive, gain. It costs ≈ 2.8× C2 per case (≈ $0.013 vs
+$0.0046), is ≈ 25% slower (median 71 s vs 57 s), and offered no grievance letters.
 
 **What the extra cost buys.** The team's ≈ 30% extra cost does not buy better figures (the engine computes them in
 both arms); it buys the user-facing work a fixed workflow does not do. On the same 46 cases:
 
-| | C2 multi-agent team | C0 fixed workflow |
-|---|---:|---:|
-| Verdict right | 19/46 | 19/46 |
-| Grievance letter offered to the policyholder | **12** | **0** |
-| Review plan shown to the user (supervisor plan, 7 steps) | yes | no |
-| Cost per case | ≈ $0.0046 | ≈ $0.0034 |
+| | C2 multi-agent team | C0 fixed workflow | C1 single agent |
+|---|---:|---:|---:|
+| Verdict right | 19/46 | 19/46 | 23/46 |
+| Grievance letter offered to the policyholder | **12** | **0** | **0** |
+| Review plan shown to the user (supervisor plan, 7 steps) | yes | no | no |
+| Cost per case | ≈ $0.0046 | ≈ $0.0034 | ≈ $0.013 |
 
 So the agent team is more expensive, but it is what turns an audit into an assistant: a visible plan, a drafted
-grievance when money is owed, and follow-up questions, at the same accuracy. Against a single free-running agent (C1)
-the team is ≈ 13× cheaper and kept the engine's figures; confirming this on more than 2 cases (C1 on 20 cases,
-≈ $1.20) is the next E1 run.
+grievance when money is owed, and follow-up questions, at the same accuracy. A single agent (C1) reached more right
+verdicts at ≈ 2.8× the team's cost but drafted no grievance letters: the extra reasoning steps it takes over the same
+tools help on verdicts, while the team is what produces the user-facing outputs.
 
 | Sample | C0 | C1 | C2 |
 |---|---|---|---|
@@ -178,8 +181,10 @@ these runs and is not re-measured here.
 ### 5.4 E4 — Signature 1 and Signature 2
 
 **Signature 1** (the engine computes every figure; the LLM only extracts) **off** was **not run** on Golden
-Evaluation: its runner needs each case in the standard dataset layout, and the converter builds that only from a local
-held-out split that is not in the repository. The baseline is Signature 1 on.
+Evaluation: its runner reads a structured version of each case (policy record, claim history, bill and letter as
+data) that is not available for the held-out cases. The baseline is Signature 1 on. As supporting evidence, the
+Signature 1 owner's handover run on the 42 development cases gave 40/42 overall verdicts with the engine vs 20–24/42
+LLM-only, with 1 vs 8–11 false disputes ([Signature 1 status](E4/signature1.md)).
 
 **Signature 2:** fact-bound explanation (every sentence tied to an engine fact or clause) vs free-form (one model call).
 
@@ -283,12 +288,11 @@ deduction as *not verifiable*; this is the likely cause of most expansion-case m
 ## 9. Limitations and threats to validity
 
 - **Repeats:** two runs per arm (70 + a 46-case repeat), not three; the measured noise (±1–2 of 46) is reported instead.
-- **E1 coverage:** C0 on 46 cases, C1 on 2 (cost); C1's result is illustrative only.
-- **E4 Signature 1 off** not run on Golden Evaluation (missing held-out split).
+- **E1 coverage:** C0 and C1 on the 46-case subset, C2 on all 70; C0 and C1 were not run on the other 24 cases.
+- **E4 Signature 1 off** not run on Golden Evaluation (no structured version of the held-out cases); development-case evidence only ([Signature 1 status](E4/signature1.md)).
 - **Red team:** 10 of 38 cases need fixture replay and are not run; attack success is on 19–20 upload attacks.
 - **Judge labels** come from one reviewer (the evaluation lead) on an AI-prepared sheet; a second independent labeller would allow inter-rater agreement (§7).
 - **Model selection** used CC_EVAL_001–020 (§4).
-- **Cost per case** for C1 is approximate (the key was shared by concurrent runs).
 
 ## 10. Conclusions
 
@@ -303,7 +307,8 @@ unresolvable deduction becomes "not verifiable" rather than a wrong figure. The 
 ### 10.2 What the experiments say
 
 1. **E1:** the deciding work is done by the settlement engine; the agent team adds cost (+≈ 30%) but no accuracy over
-   a fixed workflow. Keep the engine; simplify orchestration, or show what the team adds on harder, multi-document cases.
+   a fixed workflow, and adds the plan and grievance letters. A single agent got 4 more verdicts right of 46 at ≈ 2.8×
+   the team's cost. Keep the engine; consider giving the team's reviewer the single agent's extra reasoning steps.
 2. **E2:** the defences are free (no accuracy loss, no false blocks), but the current input guards **do not stop**
    the CC_RED attacks; the review avoids 12 of 19–20 on its own. Guards need semantic checks (authority claims,
    cross-document consistency, admission scope), not only text-injection filters. The PDF-metadata flag should be

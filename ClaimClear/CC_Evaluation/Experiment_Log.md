@@ -261,9 +261,28 @@ results (summary matches the report: baseline 40/70, 38/70, 32 / 21 / 17; red te
 
 | Item | Value |
 |---|---|
-| Total spend | $4.33 of the $5 budget (model selection, all runs, repeats, red team) |
-| Golden Evaluation | 70 cases × 4 arms (run 1) + 46 cases × 5 arms (run 2) + C0 on 20 + C1 on 2 |
+| Total spend | $4.93: $4.33 on the first key (model selection, all runs, repeats, red team) + $0.60 on a second key (C1 on 46, R14) |
+| Golden Evaluation | 70 cases × 4 arms (run 1) + 46 cases × 6 arms (run 2, incl. C0 and C1) + C0 on 20 + C1 on 2 |
 | Red Team | 28 of 38 cases × 2 arms (twice; the first run's per-case results were overwritten, see Paused) |
 | Judge calibration | κ = 0.72 on 24 labelled outputs (R10) |
+
+### R14 — E1 C1 on the 46-case subset (6 Dec 2026, 05:08–05:23; $0.599)
+
+| Item | Value |
+|---|---|
+| Why | C1 had only 2 cases (R8); run on the same 46 cases as C0 and C2 in run 2 |
+| Command | `e1_harness.py --config c1 <subset46> --defences on --jobs 4 --out var/eval/e1/c1_subset46`, GPT-6 Luna, judge gemini-3.1-flash-lite |
+| Key | a fresh key (the first reached $4.33 of $5); spend watchdog at $4.60 |
+| Result | payable 25/46, verdict 23/46, judge 15 / 18 / 13, errors 0, median / p95 70.9 / 104.5 s |
+| Against C0 (same 46) | verdict: fixed 002, 006, 018, 057, 058, 060, 064, 069; lost 016, 029, 049, 070 (net +4). Payable: fixed 006, 060, 064, 070; lost 049, 065 |
+| Cost | $0.599 measured on the key (≈ $0.013 per case; the R8 estimate of $0.06 was inflated by concurrent runs) |
+| Grievance letters | 0 of 46 (C2: 12, C0: 0) |
+| Results | `results/20261206_run2_subset46/e1_c1` |
+
+### R15 — GPT-6-Luna folder revised (6 Dec 2026; no API cost)
+
+The folder's first run (4 Dec 2026, before the tool servers and extraction were configured, 47 of 70 cases without a
+result) is kept; the run-1 baseline (`20261205-190656`, 70 cases) and its console log, with local paths removed, are
+added as the revision, and `GPT-6-Luna.md` compares the two.
 
 <!-- next entries appended after each run -->

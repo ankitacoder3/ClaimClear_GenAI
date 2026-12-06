@@ -5,7 +5,7 @@
 | Arms | on (the baseline) · off (LLM decides every figure) | on, fact-bound (the baseline) · off, free-form |
 | Switch | [`development/dev_eval/signature1_ablation/run.py`](https://github.com/ankitacoder3/ClaimClear_GenAI/blob/MAIN/ClaimClear/development/dev_eval/signature1_ablation/run.py) `--signature1 on\|off` (run `e4_sig1`) | `--explainer fact_bound\|free` (run `e4_sig2_off`) |
 | Pre-evaluation handover | TM2: [`E4_signature1_ablation.md`](https://github.com/ankitacoder3/ClaimClear_GenAI/blob/MAIN/ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature1_ablation.md) | TM4: [`E4_signature2_TM4.md`](https://github.com/ankitacoder3/ClaimClear_GenAI/blob/MAIN/ClaimClear/additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E4_signature2_TM4.md) |
-| Status on Golden Evaluation | **not run**: needs the local held-out split ([`scripts/complete_dataset.py`](https://github.com/ankitacoder3/ClaimClear_GenAI/blob/MAIN/ClaimClear/scripts/complete_dataset.py)) | run 1 (70) and run 2 (46) |
+| Status on Golden Evaluation | **not run**, see [Signature 1 status](signature1.md) | run 1 (70) and run 2 (46) |
 
 Signature 2 results ([§5.4](../Evaluation_Report.md#54-e4--signature-1-and-signature-2)):
 

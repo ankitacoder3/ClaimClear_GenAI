@@ -126,6 +126,16 @@ claimclear_eval_errors{stamp="20261206_run2_subset46",run="e1_c0",arms="E1 C0 fi
 claimclear_eval_latency_seconds{stamp="20261206_run2_subset46",run="e1_c0",arms="E1 C0 fixed workflow",quantile="0.5"} 49.6
 claimclear_eval_latency_seconds{stamp="20261206_run2_subset46",run="e1_c0",arms="E1 C0 fixed workflow",quantile="0.95"} 92.4
 claimclear_eval_cost_usd{stamp="20261206_run2_subset46",run="e1_c0",arms="E1 C0 fixed workflow"} 0.157
+claimclear_eval_cases{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent"} 46
+claimclear_eval_payable_right_ratio{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent"} 0.5435
+claimclear_eval_verdict_right_ratio{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent"} 0.5
+claimclear_eval_judge_cases{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent",grade="pass"} 15
+claimclear_eval_judge_cases{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent",grade="partial"} 18
+claimclear_eval_judge_cases{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent",grade="fail"} 13
+claimclear_eval_errors{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent"} 0
+claimclear_eval_latency_seconds{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent",quantile="0.5"} 70.95
+claimclear_eval_latency_seconds{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent",quantile="0.95"} 104.5
+claimclear_eval_cost_usd{stamp="20261206_run2_subset46",run="e1_c1",arms="E1 C1 single agent"} 0.599
 claimclear_eval_cases{stamp="20261206_run2_subset46",run="e2_off",arms="E2 defences off"} 46
 claimclear_eval_payable_right_ratio{stamp="20261206_run2_subset46",run="e2_off",arms="E2 defences off"} 0.5217
 claimclear_eval_verdict_right_ratio{stamp="20261206_run2_subset46",run="e2_off",arms="E2 defences off"} 0.4348

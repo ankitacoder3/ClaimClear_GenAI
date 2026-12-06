@@ -43,7 +43,7 @@ name   = "e1_c1"
 runner = "e1"
 args   = ["--config", "c1", "--defences", "on"]
 arms   = ["E1 C1 single agent"]
-cost   = 0.06            # many more model calls per case: the most expensive arm
+cost   = 0.013           # many more model calls per case: the most expensive arm (measured, R14)
 optional = true          # skipped unless --include-optional (cost)
 
 [[run]]

@@ -12,10 +12,11 @@
 |---|---:|---:|---:|---:|
 | C2 (baseline) | 70 | 40/70 | 38/70 | ≈ $0.0046 |
 | C0 | 46 (repeat) | 23/46 (C2: 23/46) | 19/46 (C2: 19/46) | ≈ $0.0034 |
-| C1 | 2 | 1/2 | 1/2 | ≈ $0.06 |
+| C1 | 46 (repeat) | 25/46 (C2: 23/46) | 23/46 (C2: 19/46) | ≈ $0.013 |
 
 **Result:** C0 gets the same cases right as C2 for ≈ 25% less; the team adds no accuracy here (the engine computes
 the figures in both). **What the extra cost buys:** on the same 46 cases C2 offered a grievance letter in 12 cases
 (C0: 0) and shows the user a review plan (supervisor plan, 7 steps); C0 does neither. The team is more
-expensive, but it turns the audit into an assistant at the same accuracy. C1 (single agent) is ≈ 13× C2's cost and
-was limited to 2 cases; C1 on 20 cases is the next E1 run.
+expensive, but it turns the audit into an assistant at the same accuracy. **C1 (single agent)** got 4 more verdicts
+right of the same 46 (23 vs 19; 8 fixed, 4 lost against C0), more than the ±1–2 run-to-run noise, at ≈ 2.8× C2's cost
+and ≈ 25% slower, with no grievance letters.

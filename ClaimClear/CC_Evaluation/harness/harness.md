@@ -24,7 +24,7 @@ cd ClaimClear
 |---|---|
 | `baseline` | E1 C2 · E2 defences on · E3 playbook off · E4 Signature 1 on · E4 Signature 2 on (fact-bound) |
 | `e1_c0` | E1 C0 fixed workflow |
-| `e1_c1` (optional) | E1 C1 single agent (≈ $0.06 per case) |
+| `e1_c1` (optional) | E1 C1 single agent (≈ $0.013 per case) |
 | `e2_off` | E2 defences off |
 | `e3_on` | E3 playbook on |
 | `e4_sig2_off` | E4 Signature 2 off (free-form explanation) |
@@ -39,4 +39,4 @@ The baseline is the reference arm of all four experiments, so it runs once.
 - **One run at a time:** each run gets its own folder, so no two runs write the same results.
 - **Budget guard:** no new run starts once the OpenRouter key's spend reaches `budget`. The key is read from `.env` and is never printed or saved.
 - **Results:** `CC_Evaluation/results/<stamp>/<run>/` holds `results.json`, `report.md`, `models.json` and `run.log`, and `CC_Evaluation/results/<stamp>/summary.md` holds the summary.
-- **Estimated cost and time:** all 70 cases ≈ $1.70 and ≈ 1.5 h without the optional runs; with E1 C1, ≈ $4 more.
+- **Estimated cost and time:** all 70 cases ≈ $1.70 and ≈ 1.5 h without the optional runs; with E1 C1, ≈ $0.90 more.
