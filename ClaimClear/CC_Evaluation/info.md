@@ -30,5 +30,5 @@ Every arm is configuration in [experiments.toml](experiments.toml); details in [
 | [monitoring/](monitoring/monitoring.md) | metrics exporter, Grafana dashboard, Prometheus job, alerts | 9 (Grafana) |
 | [results/](results/) | the real runs: `20261205_run1_all70` (70 cases) and `20261206_run2_subset46` (repeat), each with `summary.md` | 10–11 |
 | [subset46.txt](subset46.txt) | the stratified 46-case repeat subset | – |
-| [GPT-6-Luna/](GPT-6-Luna/) | an earlier 70-case trial run with GPT-6 Luna (4 Dec), kept for reference; superseded by `results/` | – |
+| [GPT-6-Luna/](GPT-6-Luna/GPT-6-Luna.md) | GPT-6 Luna on all 70 Golden Evaluation cases: the first run (4 December, before the configuration was fixed) and the revised run (5 December, the baseline), each with its console log | 10 |
 | [Experiment_creation_guide.md](Experiment_creation_guide.md) (+ .docx) | the handover each team member provides for E1–E4 (switches and run instructions) | – |
