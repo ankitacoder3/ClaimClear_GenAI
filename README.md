@@ -21,13 +21,15 @@
 All submission files: [Google Drive folder](https://drive.google.com/drive/folders/1XVALacFSY27NegNNUknZkJ2PioUF8CdR)
 
 1. **Final presentation slides:** [Gen AI Team5-Claim Clear Final Submissoin](https://docs.google.com/presentation/d/1-mzXhCdOBLP6noTQNrPiYdvwEpKY1RgdadcZV1xfwPk/edit)
-2. **Contribution log:** [Contribution Log](https://docs.google.com/spreadsheets/d/1sxWVVc6NaoU3MKz6Mlmzk5Baz4msIcxBK-_QCfzD_oo/edit?usp=sharing) · [Meeting log](ClaimClear/Submission_Files/Meeting_Log.md) ([PDF](ClaimClear/Submission_Files/Meeting_Log.pdf))
+2. **Contribution log:** [Contribution Log](ClaimClear/Submission_Files/Contribution_Log.md) · [Meeting log](ClaimClear/Submission_Files/Meeting_Log.md) ([PDF](ClaimClear/Submission_Files/Meeting_Log.pdf))
 3. **Demo recording:** [Sample Video](https://drive.google.com/file/d/13lZyG3Q2RaH-ji7A95PPU97-vsZSCkpE/view?usp=drive_link) Sample from setting Open Router API Key, upload to the filed grievance and a follow-up question
 4. **Project source code:** https://github.com/ankitacoder3/ClaimClear_GenAI
    - CI: [GitHub Actions](https://github.com/ankitacoder3/ClaimClear_GenAI/actions) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_2_ci_green_with_eval_gate_github.jpg))
 5. **Deployment link** (Docker image on Hugging Face): https://mithuntnt-iitb-genai-team5.hf.space ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/1_ui_welcome_huggingface.jpg)) · [🛡️ security](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/2_1_security_issue_found_huggingface.jpg)
    - Grafana: [/grafana](https://mithuntnt-iitb-genai-team5.hf.space/grafana/) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_4_grafana_dashboard_huggingface.jpg))
    - Prometheus: [/prometheus](https://mithuntnt-iitb-genai-team5.hf.space/prometheus/) ([📸](ClaimClear/additional_resources/member4_ui_security_deployment/evidence/3_4_prometheus_target_up_huggingface.jpg))
+6. **Evaluation report:** [Evaluation Report](ClaimClear/Submission_Files/Evaluation_Report.md) ([PDF](ClaimClear/Submission_Files/Evaluation_Report.pdf))
+7. **Experiment log:** [Experiment Log](ClaimClear/Submission_Files/Experiment_Log.md) ([PDF](ClaimClear/Submission_Files/Experiment_Log.pdf))
 
 📸 = screenshot, in case the live service is down.
 
