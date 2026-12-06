@@ -297,6 +297,7 @@ figures.
 | Orchestration | Member 3 | LangGraph review graph: supervisor, six specialists, critic loop, `ask_user` and approval pauses; chat answerer with a stream guard |
 | Knowledge, memory and tools | Member 2 | Toolkit (per-agent allow-list), five MCP servers (settlement-engine :8101, case-records :8102, policy-kb :8103, insurer-portal :8104, document-reader :8105), memory with consent, shared contracts |
 | Stores | Member 2 | Case store (`var/` or MinIO + PostgreSQL), clause index (file or pgvector), wordings and rule files, memory DB, dry-run filings |
+| Evaluation and golden dataset | Member 1 | 150-case dataset (Golden Development, Golden Evaluation, Red Team) with validated gold files; one-command harness for E1–E4, calibrated LLM judge, monitoring |
 | Models | all | OpenRouter (`gpt-4.1-mini` by default, `bge-m3` embeddings, safeguard model, judge) or a local LLM; never used for figures |
 
 ### Multi-agent architecture
@@ -362,6 +363,10 @@ Results on the 42 development cases (1 December, scored by code): 41/42 overall 
 | [Memory policy](ClaimClear/additional_resources/member2_knowledge_memory_tools/memory_policy.md) | Consent-gated storage rules, retention/expiry windows, and PII exclusions |
 | [Threat model](ClaimClear/additional_resources/member4_ui_security_deployment/threat_model.md) | Security deliverable: assets, attackers, lethal trifecta, threats with defences and tests, security eval (E2) |
 | [Chat UI options](ClaimClear/additional_resources/member4_ui_security_deployment/ui_options.md) | Why the chat UI is built on Chainlit, and the options compared |
+| [Evaluation framework](ClaimClear/additional_resources/member1_evaluation_golden_dataset/evaluation_docs/evaluation_thought_process.md) | How ClaimClear is evaluated and why: experiments E1–E4, metrics, judge, datasets ([guide (PDF)](ClaimClear/additional_resources/member1_evaluation_golden_dataset/evaluation_docs/ClaimClear_Evaluation_Guide.pdf)) |
+| [Pre-evaluation handover](ClaimClear/additional_resources/member1_evaluation_golden_dataset/PRE_EVALUATION.md) | Each member's switches for E1–E4 and a minimal doc per experiment |
+| [Experiment creation guide](ClaimClear/CC_Evaluation/Experiment_creation_guide.md) | How to define and run an experiment with the one-command harness |
+| [Red-team plan](ClaimClear/additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md) | Attack categories and clean controls behind the Red Team cases |
 
 <p align="right"><a href="#top">Back to top ↑</a></p>
 
@@ -388,8 +393,9 @@ Evaluation and the golden dataset. Checklist: [TM1_Checklist.md](ClaimClear/addi
 | | One-command harness, judge calibration (Cohen's κ = 0.72, 83% agreement) and monitoring | [CC_Evaluation](ClaimClear/CC_Evaluation/info.md), [harness](ClaimClear/CC_Evaluation/harness/harness.md), [experiments.toml](ClaimClear/CC_Evaluation/experiments.toml), [judge calibration](ClaimClear/CC_Evaluation/judge_calibration/judge_calibration.md), [monitoring](ClaimClear/CC_Evaluation/monitoring/monitoring.md) |
 | | GPT-6 Luna on all 70 evaluation cases (first run and revised run); experiment guide | [GPT-6 Luna](ClaimClear/CC_Evaluation/GPT-6-Luna/GPT-6-Luna.md), [experiment guide](ClaimClear/CC_Evaluation/Experiment_creation_guide.md) |
 | **Model choice** | Base LLM shortlist and domain-specific model review | [shortlist](ClaimClear/additional_resources/member1_evaluation_golden_dataset/project_research/Base_LLM_Shortlist_and_Evaluation_Proposal.md), [model review](ClaimClear/additional_resources/member1_evaluation_golden_dataset/project_research/ClaimClear_Domain_Specific_LLM_Review_and_Model_Selection.md) |
-| **Problem framing** | Supporting case studies (five consumer disputes over settlement deductions) and conversations with an insurance agent and policyholders | [case studies](ClaimClear/Problem_Description/Supporting_Case_Studies.md) ([PDF](ClaimClear/Problem_Description/Supporting_Case_Studies.pdf)), [conversations](ClaimClear/Problem_Description/Insurance_Domain_Conversations.md) |
-| **Submission files** | Meeting log, project contribution log, and copies of the evaluation report and experiment log | [Submission_Files](ClaimClear/Submission_Files/), [meeting log](ClaimClear/Submission_Files/Meeting_Log.md) ([PDF](ClaimClear/Submission_Files/Meeting_Log.pdf)), [contribution log](ClaimClear/Submission_Files/Contribution_Log.md) |
+| **Problem statement** | Problem statement (midsem), supporting case studies (five consumer disputes over settlement deductions) and conversations with an insurance agent and policyholders | [problem statement (PDF)](ClaimClear/Problem_Description/Midsem_Problem_Statement_Team5.pdf), [case studies](ClaimClear/Problem_Description/Supporting_Case_Studies.md) ([PDF](ClaimClear/Problem_Description/Supporting_Case_Studies.pdf)), [conversations](ClaimClear/Problem_Description/Insurance_Domain_Conversations.md) |
+| **Team coordination** | Meeting log: twice-weekly Google Meet meetings, set up as team lead | [meeting log](ClaimClear/Submission_Files/Meeting_Log.md) ([PDF](ClaimClear/Submission_Files/Meeting_Log.pdf)) |
+| **Submission files** | Project contribution log and copies of the evaluation report and experiment log | [Submission_Files](ClaimClear/Submission_Files/), [contribution log](ClaimClear/Submission_Files/Contribution_Log.md) |
 
 Folders: [`ClaimClear/Complete_Dataset`](ClaimClear/Complete_Dataset/info.md) (the dataset) and [`ClaimClear/CC_Evaluation`](ClaimClear/CC_Evaluation/info.md) (E1–E4, harness, judge calibration, monitoring, results, GPT-6 Luna).
 
