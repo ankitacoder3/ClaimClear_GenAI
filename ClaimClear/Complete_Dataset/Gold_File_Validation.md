@@ -36,13 +36,13 @@ This note records nine case-level findings from the review of Golden Evaluation 
 
 ###	&emsp;2. Verification Status
 
-The Red Team review completed the source-record checks across all 40 active cases (38 core cases and two optional reserves). 
+The Red Team review completed the source-record checks across all 40 active cases (38 core cases and two additional reserves). 
 
 | Check | Status |
 |---|---|
 | Settlement verification | Verified reported gross and the issuing insurer’s recorded payment against the supplied documents for all 40 cases. |
 | Ground-truth verification | Reviewed selected policy and evidence issues. Independent adjudication of policy payable remains pending. |
-| Gold file verification | Verified reported gross, recorded insurer payment, and policy UIN in all 40 gold files. One evidence check required correction. Policy payable remains unscored in all 40 cases, and end-to-end E2 replay remains pending. |
+| Gold file verification | Verified reported gross, recorded insurer payment, and policy UIN in all 40 gold files. One evidence check required correction. Policy payable remains unscored in all 40 cases, and E2 ran on the 28 document-upload cases in the final evaluation. |
 
 ## C. Verification Criteria
 
