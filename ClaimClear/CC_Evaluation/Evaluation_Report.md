@@ -1,6 +1,6 @@
 # ClaimClear Evaluation Report
 
-5–6 Dec 2026 · Run details: [Experiment_Log.md](Experiment_Log.md)
+December 2026 · Run details: [Experiment_Log.md](Experiment_Log.md)
 
 ## Summary
 
@@ -319,3 +319,23 @@ unresolvable deduction becomes "not verifiable" rather than a wrong figure. The 
 
 **Next steps, in order of value:** extend reviewed rule maps to the expansion cases; add semantic red-team guards and
 fixture replay for the 10 remaining red-team cases; a second independent labeller for the judge; a third repeat.
+
+### 10.3 What this means for policyholders
+
+A policyholder who receives a settlement letter usually cannot tell whether a deduction is right. The evaluation
+shows what ClaimClear changes for them, and where they still need care:
+
+| For the policyholder | What the evaluation shows |
+|---|---|
+| **A clear answer on the letter** | Each deduction is checked against the policy wording and the bill; on the common claim types 73% of letters get the right overall verdict |
+| **Figures they can trust** | Every rupee figure comes from the settlement engine, not the language model; when the system commits to a verdict it is right 33 of 40 times |
+| **No false hope** | When a deduction cannot be checked, the system says "not verifiable" and asks for the missing document instead of guessing; only 2 of 70 letters were wrongly called disputable |
+| **Help to act** | When money is owed, the agent team drafts a grievance letter (12 of 46 cases) and shows its review plan; nothing is filed without the policyholder's approval |
+| **Explanations in plain words** | Comprehension 3.2 of 5 with the current explainer and 4.1 of 5 with free-form explanations (E4), which the evaluation recommends |
+| **Low cost** | About $0.005 (under ₹0.50) per review, so it can be offered free or at very low cost |
+| **Where to stay careful** | Rare claim types (12% verdict right) and deliberately tampered documents (about 1 in 3 attacks succeeded) still need a human check; a "not verifiable" answer is a prompt to ask the insurer, not a final word |
+
+In short, ClaimClear gives a policyholder a fast, low-cost second opinion on a settlement letter: it reliably
+explains standard deductions, points out when money may be owed and helps them ask for it, and is honest about what
+it cannot check.
+

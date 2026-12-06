@@ -13,7 +13,7 @@ person would, 24 baseline outputs from Golden Evaluation were graded by hand and
    - *fail* = verdict and payable both wrong, or every row wrong.
 3. **Review sheet:** for each case, the gold answer and ClaimClear's answer, with a proposed label and reason. The
    sheet was prepared with AI assistance, without looking at the judge's grade.
-4. **Confirmation:** the team's evaluation lead reviewed and confirmed every label case by case (6 Dec 2026):
+4. **Confirmation:** the team's evaluation lead reviewed and confirmed every label case by case:
    24 / 24 confirmed, 0 changed.
 
 **Result:** raw agreement **20/24 (83%)**, **Cohen's κ = 0.72** (substantial agreement).

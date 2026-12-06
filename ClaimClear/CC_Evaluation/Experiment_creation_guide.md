@@ -678,3 +678,11 @@ harness."**
 
 <img src="/mnt/data/Experiment_creation_guide_media/media/image1.png"
 style="width:6.26806in;height:4.86597in" />
+
+## Status
+
+**Evaluation setup completed (Stage 2) and evaluation completed (Stage 3).**
+
+- The "four experiments, one harness" approach above is built in [harness](harness/harness.md):
+  one command (`harness/run_all.py`) runs E1–E4 as set out in [experiments.toml](experiments.toml).
+- Results: [Evaluation_Report.md](Evaluation_Report.md) · run details: [Experiment_Log.md](Experiment_Log.md).

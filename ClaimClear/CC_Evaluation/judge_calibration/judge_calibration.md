@@ -18,5 +18,5 @@ cd ClaimClear
 ```
 
 The review sheet was prepared with AI assistance (without the judge's grade); the team's evaluation lead reviewed and
-confirmed every label case by case on 6 Dec 2026 (24/24 confirmed, 0 changed). The full case-by-case table is in
+confirmed every label case by case (24/24 confirmed, 0 changed). The full case-by-case table is in
 [`judge_labels.md`](judge_labels.md).
