@@ -7,7 +7,7 @@ guardrails, and writes the threat model. Also builds the FastAPI service and UI,
 evaluation gate, tracing, dashboards and alerts." The "Evidence the prof asks for" column is from the minimum-bar
 table (p. 3).
 
-**Work log:** [contribution log, Team Member 4](../../Problem_Description/contribution_log.md#team-member-4-mithun-dhali-control-security-and-deployment)
+**Work log:** [contribution log, Team Member 4](../../Submission_Files/Contribution_Log.md#team-member-4-mithun-dhali-control-security-and-deployment)
 (what I did, day by day, with links).
 
 ## Links

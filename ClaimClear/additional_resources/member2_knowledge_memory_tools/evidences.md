@@ -4,7 +4,7 @@ Knowledge, memory, MCP servers, shared contracts, toolkit, retrieval/RAGAS evalu
 
 **What role 2 owns:** All five MCP servers (`settlement-engine`, `case-records`, `policy-kb`, `insurer-portal`, `document-reader`), shared schemas/contracts (`claimclear_contracts`), agent toolkit with permission scoping (`claimclear_tools`), long-term and episodic memory (`claimclear_memory` + `memory_policy.md`), `start.py` / `start_llm.py`, and E4 Signature 1 evaluation.
 
-**Work log:** [contribution log, Team Member 2](../../Problem_Description/contribution_log.md#team-member-2-deepshikha-yadav-knowledge-memory-and-tools).
+**Work log:** [contribution log, Team Member 2](../../Submission_Files/Contribution_Log.md#team-member-2-deepshikha-yadav-knowledge-memory-and-tools).
 
 ## Links
 

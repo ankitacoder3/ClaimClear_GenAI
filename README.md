@@ -396,7 +396,7 @@ Folders: [`ClaimClear/Complete_Dataset`](ClaimClear/Complete_Dataset/info.md) (t
 Knowledge, memory and tools. Every item with metrics and test logs:
 [evidences.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/evidences.md) · overview:
 [overview.md](ClaimClear/additional_resources/member2_knowledge_memory_tools/overview.md) · work log:
-[contribution log](ClaimClear/Problem_Description/contribution_log.md#team-member-2-deepshikha-yadav-knowledge-memory-and-tools).
+[contribution log](ClaimClear/Submission_Files/Contribution_Log.md#team-member-2-deepshikha-yadav-knowledge-memory-and-tools).
 
 | Area | Item | Evidence |
 |---|---|---|
@@ -424,7 +424,7 @@ Orchestration. Overview: [orchestration.md](ClaimClear/additional_resources/memb
 
 UI, security, deployment and evals. Every item with its details and screenshots:
 [evidences.md](ClaimClear/additional_resources/member4_ui_security_deployment/evidences.md) · work log:
-[contribution log](ClaimClear/Problem_Description/contribution_log.md#team-member-4-mithun-dhali-control-security-and-deployment).
+[contribution log](ClaimClear/Submission_Files/Contribution_Log.md#team-member-4-mithun-dhali-control-security-and-deployment).
 
 | Area | Item | Evidence |
 |---|---|---|
