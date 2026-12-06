@@ -10,6 +10,23 @@ Twice-weekly team meetings and check-ins (week and date of each): [Meeting_Log.m
 
 One section per team member; each adds their own rows.
 
+### Team Member 1: Ankita Sahoo (evaluation and golden dataset)
+
+Evaluation and the golden dataset. Checklist: [TM1_Checklist.md](../additional_resources/member1_evaluation_golden_dataset/TM1_Checklist.md).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **Golden dataset** | Complete_Dataset: 42 development, 70 evaluation and 39 red-team cases with gold files; final split used in the evaluation: 150 cases (42 Golden Development, 70 Golden Evaluation, 38 Red Team; 2 additional reserves not used) | [Complete_Dataset](../Complete_Dataset/info.md), [dataset summary (PDF)](../Complete_Dataset/ClaimClear_Dataset.pdf), [consolidation report](../Complete_Dataset/Dataset_Consolidation_Report.md), [gold file validation](../Complete_Dataset/Gold_File_Validation.md), [change log](../Complete_Dataset/Case_Change_Log.md) |
+| | Red-team plan, evaluation set expansion, reference sheets | [red-team plan](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_plan.md), [replacement rationale](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/red_team_replacement_rationale.md), [expansion](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/evaluation_expansion.md), [Reference v3](../additional_resources/member1_evaluation_golden_dataset/golden_dataset_docs/Reference_v3.xlsx) |
+| **Evaluation** | Evaluation framework and its reasoning | [thought process](../additional_resources/member1_evaluation_golden_dataset/evaluation_docs/evaluation_thought_process.md), [guide (PDF)](../additional_resources/member1_evaluation_golden_dataset/evaluation_docs/ClaimClear_Evaluation_Guide.pdf), [cheat-sheet (PDF)](../additional_resources/member1_evaluation_golden_dataset/evaluation_docs/ClaimClear_Evaluation_Cheatsheet.pdf) |
+| | Pre-evaluation handover: each member's switches and a minimal doc (E1–E4) | [PRE_EVALUATION.md](../additional_resources/member1_evaluation_golden_dataset/PRE_EVALUATION.md), [handover docs](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E1_architecture_C0_C1_C2.md) |
+| | Final evaluation: E1–E4 on the 70 Golden Evaluation cases, a 46-case repeat, and the Red Team (E2) | [evaluation report](../CC_Evaluation/Evaluation_Report.md) ([PDF](../CC_Evaluation/Evaluation_Report.pdf)), [experiment log](../CC_Evaluation/Experiment_Log.md) ([PDF](../CC_Evaluation/Experiment_Log.pdf)), [E1](../CC_Evaluation/E1/expt_info.md) · [E2](../CC_Evaluation/E2/expt_info.md) · [E3](../CC_Evaluation/E3/expt_info.md) · [E4](../CC_Evaluation/E4/expt_info.md) |
+| | One-command harness, judge calibration (Cohen's κ = 0.72, 83% agreement) and monitoring | [CC_Evaluation](../CC_Evaluation/info.md), [harness](../CC_Evaluation/harness/harness.md), [experiments.toml](../CC_Evaluation/experiments.toml), [judge calibration](../CC_Evaluation/judge_calibration/judge_calibration.md), [monitoring](../CC_Evaluation/monitoring/monitoring.md) |
+| | GPT-6 Luna on all 70 evaluation cases (first run and revised run); experiment guide | [GPT-6 Luna](../CC_Evaluation/GPT-6-Luna/GPT-6-Luna.md), [experiment guide](../CC_Evaluation/Experiment_creation_guide.md) |
+| **Model choice** | Base LLM shortlist and domain-specific model review | [shortlist](../additional_resources/member1_evaluation_golden_dataset/project_research/Base_LLM_Shortlist_and_Evaluation_Proposal.md), [model review](../additional_resources/member1_evaluation_golden_dataset/project_research/ClaimClear_Domain_Specific_LLM_Review_and_Model_Selection.md) |
+
+Folders: [`ClaimClear/Complete_Dataset`](../Complete_Dataset/info.md) (the dataset) and [`ClaimClear/CC_Evaluation`](../CC_Evaluation/info.md) (E1–E4, harness, judge calibration, monitoring, results, GPT-6 Luna).
+
 ### Team Member 2: Deepshikha Yadav (knowledge, memory and tools)
 
 **Full evidence:** [evidences.md](../additional_resources/member2_knowledge_memory_tools/evidences.md)
@@ -25,6 +42,18 @@ One section per team member; each adds their own rows.
 | 30 Nov | Engine rules & case books | Cumulative bonus, modern-treatment sub-limits, conditional items, per-split case books (`41/42` dev cases) | [dev_dataset_case_book.md](../additional_resources/member2_knowledge_memory_tools/dev_dataset_case_book.md), [settlement_engine.md](../additional_resources/member2_knowledge_memory_tools/settlement_engine.md) |
 | 1–2 Dec | Dataset & memory policy | IRDAI 2020 worksheets, user-facing privacy & retention policy (`memory-policy-v2`), `Complete_Dataset` loader | [memory_policy.md](../additional_resources/member2_knowledge_memory_tools/memory_policy.md), [complete_dataset.py](../scripts/complete_dataset.py) |
 | 4–5 Dec | Hardening, benchmarks & CI fix | Fixed extraction IDs/negative numbers/`qty` units (`Golden_Evaluation` `16→30/70` pass, `0` crashes), pinned `opentelemetry-sdk<1.46` for CI/Docker, ran 35-query RAGAS/OCR/reranker benchmarks, updated `code_walkthrough.md` & `README.md` | [4_1_extraction_auditor_tests.txt](../additional_resources/member2_knowledge_memory_tools/evidence/4_1_extraction_auditor_tests.txt), [testing_guide.md](../additional_resources/member2_knowledge_memory_tools/testing_guide.md), [code_walkthrough.md](../additional_resources/shared/code_walkthrough.md) |
+
+### Team Member 3: Shashwat Kashyap (orchestration)
+
+Orchestration. Overview: [orchestration.md](../additional_resources/member3_orchestration/orchestration.md) · architecture: [architecture.md](../additional_resources/member3_orchestration/architecture.md).
+
+| Area | Item | Evidence |
+|---|---|---|
+| **Orchestration** | LangGraph review graph: supervisor, six specialists, critic loop | [graph.py](../agents/orchestration/claimclear_graph/graph.py), [agents](../agents/orchestration/claimclear_graph/agents/), [router.py](../agents/orchestration/claimclear_graph/router.py) |
+| | Two pauses: ask the user a question, approval before filing | [the two pauses](../additional_resources/member3_orchestration/orchestration.md#the-two-pauses), [📸 audit](../additional_resources/member3_orchestration/screenshots/2_audit.png) |
+| | Checked extraction for the document reader; chat answerer | [checked_extraction.py](../agents/orchestration/claimclear_graph/checked_extraction.py), [chat.py](../agents/orchestration/claimclear_graph/chat.py), [📸 chat](../additional_resources/member3_orchestration/screenshots/3_chat.png) |
+| **Tests** | A test suite per specialist agent, plus edge cases | [tests](../agents/orchestration/tests/), [testing.md](../additional_resources/member3_orchestration/testing.md) |
+| **Evals** | Architecture comparison C0 / C1 / C2 (E1) | [E1 doc](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/E1_architecture_C0_C1_C2.md), [E1 code](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_code/E1/e1_run.py), [brief (PDF)](../additional_resources/member1_evaluation_golden_dataset/pre-evaluation/handover_minimal_doc/Orchestration_and_Servers_Evaluation_Brief.pdf) |
 
 ### Team Member 4: Mithun Dhali (control, security and deployment)
 
